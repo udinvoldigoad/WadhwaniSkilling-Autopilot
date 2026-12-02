@@ -118,7 +118,7 @@ async function runLesson(manual: Set<string>): Promise<{ opened: number; auto: n
       }
       if (pending.size) log(`⚠ Masih belum tercentang: ${[...pending.keys()].join(", ")} → cek manual`);
       const post = page.locator('button.accordion-trigger:visible').filter({ hasText: /^\s*pasca[\s-]+kelas/i }).first();
-      if (await post.isVisible() && !/\b([1-9]\d*)\s*\/\s*\1\s*selesai/i.test(await post.innerText())) {
+      if (await post.isVisible() && !/\b([1-9]\d*)\s*\/\s*\1\s*(?:selesai|completed)/i.test(await post.innerText())) {
         log('Pasca kelas belum terkonfirmasi selesai → tetap di pelajaran ini');
         return { opened, auto: autoSeen.size, blocked: true };
       }
@@ -274,7 +274,7 @@ for (let visit = 1; visit <= MAX_VISITS; visit++) {
     break;
   }
   if (worked >= MAX_LESSONS) {
-    if (res.feedbackDone || await page.locator('button.accordion-trigger:visible').filter({ hasText: /^\s*pasca[\s-]+kelas\s*([1-9]\d*)\s*\/\s*\1\s*selesai/i }).count()) await goNextLesson();
+    if (res.feedbackDone || await page.locator('button.accordion-trigger:visible').filter({ hasText: /^\s*pasca[\s-]+kelas\s*([1-9]\d*)\s*\/\s*\1\s*(?:selesai|completed)/i }).count()) await goNextLesson();
     log(`Batas ${MAX_LESSONS} pelajaran dikerjakan tercapai (ubah lewat MAX_PELAJARAN di .env)`);
     break;
   }

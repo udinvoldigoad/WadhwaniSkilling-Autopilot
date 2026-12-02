@@ -3,7 +3,7 @@ import { sleep } from './log.js';
 
 export async function refreshAndOpenPost(page: Page, name: string) {
   await page.reload();
-  const sectionDone = /^\s*di[\s-]+kelas\s*([1-9]\d*)\s*\/\s*\1\s*selesai/i;
+  const sectionDone = /^\s*di[\s-]+kelas\s*([1-9]\d*)\s*\/\s*\1\s*(?:selesai|completed)/i;
   const checked = page.locator('.toc__children_container').filter({ hasText: name }).locator('.activityCheckIcon:visible');
   const complete = page.locator('button.accordion-trigger:visible').filter({ hasText: sectionDone });
   if (!await checked.or(complete).first().waitFor({ timeout: 20_000 }).then(() => true, () => false)) return false;

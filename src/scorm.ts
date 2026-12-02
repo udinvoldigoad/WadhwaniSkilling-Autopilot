@@ -14,9 +14,10 @@ import { log, sleep } from "./log.js";
 const NOISE = /^(Oval|Rectangle|Group|Untitled|©)|^(Pikirkan|Kirim|Sisa Percobaan|Close)$|^\d+$|^Think \d+$|\.(png|jpe?g|gif|svg|webp|mp4|mp3|wav|webm)$|^\d+…+\d+$/i;
 // Teks feedback setelah Kirim. Benar: "Benar!" / "Kerja bagus!". Salah: "Belum tepat!" (terverifikasi 12.07)
 // "Bagus! …" terverifikasi 14.44 (Pikirkan 2 course-lesson/144)
-const CORRECT = /^(benar|kerja bagus|bagus|mantap|luar biasa|hebat)/i;
-const WRONG = /^(belum tepat|salah|kurang tepat)/i;
-const FEEDBACK = /^(benar|kerja bagus|bagus|mantap|luar biasa|hebat|belum tepat|salah|kurang tepat|coba lagi|selesai|lanjutkan|perlu ditingkatkan)|klik selanjutnya/i;
+// "Benar" / "Salah" persis (tanpa tanda baca) = OPSI soal benar-salah (61 Pikirkan 2), bukan feedback → (?!…$)
+const CORRECT = /^(?!benar$)(benar|kerja bagus|bagus|mantap|luar biasa|hebat)/i;
+const WRONG = /^(?!salah$)(belum tepat|salah|kurang tepat)/i;
+const FEEDBACK = /^(?!(?:benar|salah)$)(benar|kerja bagus|bagus|mantap|luar biasa|hebat|belum tepat|salah|kurang tepat|coba lagi|selesai|lanjutkan|perlu ditingkatkan)|klik selanjutnya/i;
 // Layar hasil skenario bercabang (Pasca kelas "Praktikkan"): "Perlu ditingkatkan! … Kalah-Kalah" + Coba Lagi/Selesai
 // (terverifikasi 12.58). Teks hasil bagus belum kelihatan → apa pun hasilnya, klik "Selesai".
 const OUTCOME = /^perlu ditingkatkan|kalah-kalah|menang-menang/i;
@@ -91,7 +92,7 @@ export async function getScormFrame(page: Page): Promise<Frame | undefined> {
   return undefined;
 }
 
-async function visibleItems(frame: Frame): Promise<Item[]> {
+export async function visibleItems(frame: Frame): Promise<Item[]> {
   const out: Item[] = [];
   for (const el of await frame.$$("div[data-acc-text]")) {
     const info = await el.evaluate((e) => ({
@@ -150,8 +151,9 @@ export function questionKey(texts: string[]) {
   // Soal "Lakukan / Jangan Lakukan" (198 Pikirkan 1): opsi & instruksi sama di tiap slide, cuma pernyataannya
   // yang beda → pernyataan ikut jadi kunci (dulu slide 2–4 dikira soal yang sama → langsung Next)
   const quoted = quotedOptions(texts.filter(t => INSTRUCTION.test(t)));
+  if (isTrueFalse(texts)) { quoted.add("benar"); quoted.add("salah"); }
   if (quoted.size < 2) return base;
-  const statement = texts.find(t => !INSTRUCTION.test(t) && !quoted.has(norm(t)) && !/^pikirkan$|^kirim$/i.test(t));
+  const statement = texts.find(t => !INSTRUCTION.test(t) && !TRUE_FALSE_HINT.test(t) && !quoted.has(norm(t)) && !/^pikirkan$|^kirim$/i.test(t));
   return statement ? `${base}|${statement}` : base;
 }
 // Gambar soal bernomor ("Question-1.png", "Question-2.png" — 235) ikut jadi kunci: teks slide situasi identik,
@@ -459,6 +461,9 @@ async function ensureRadio(frame: Frame, idx: number[]) {
 // Instruksi/petunjuk, bukan opsi ("Reviu setiap pernyataan…", "Silahkan klik ikon audio…" → 198 Pikirkan 1)
 const INSTRUCTION = /^(?:bacalah|baca|pilih(?:lah)?|klik|identifikasi|tinjau(?:lah)?|reviu|review|silah?kan|tentukan)\b/i;
 const norm = (t: string) => t.toLowerCase().replace(/\s+/g, " ").trim();
+// Soal benar-salah (61 Pikirkan 2): pernyataan + "Pernyataan tersebut Benar atau Salah?" + opsi "Benar" / "Salah"
+const TRUE_FALSE_HINT = /\bbenar atau salah\b/i;
+export const isTrueFalse = (texts: string[]) => ["benar", "salah"].every(o => texts.some(t => norm(t) === o));
 /** Teks dalam tanda kutip di instruksi: ‘Lakukan’, "Jangan Lakukan", “…”. */
 export function quotedOptions(texts: string[]) {
   const out = new Set<string>();
@@ -490,13 +495,19 @@ async function dismissFeedback(frame: Frame, items: Item[]) {
 // Soal terakhir yang dijawab per array konteks (buat buang konteks feedback soal sebelumnya)
 const lastAnswered = new WeakMap<string[], string>();
 
-async function answerPikirkan(
+export async function answerPikirkan(
   frame: Frame,
   items: Item[],
   wrong: Map<string, string[][]>,
   done: Set<string>,
   context: string[],
+  pick = pickAnswers,
 ) {
+  // Opsi Benar/Salah muncul belakangan (animasi) → tunggu maks 5 dtk sebelum menjawab
+  for (let i = 0; i < 5 && items.some(t => TRUE_FALSE_HINT.test(t.text)) && !isTrueFalse(items.map(t => t.text)); i++) {
+    await sleep(1000);
+    items = await visibleItems(frame);
+  }
   const key = keyOf(items);
   const cands = candidatesOf(items);
   const texts = items.map((i) => i.text);
@@ -527,6 +538,7 @@ async function answerPikirkan(
   // Instruksi menyebut opsinya dalam tanda kutip ("mana yang ‘Lakukan’ … atau ‘Jangan Lakukan’", 198 Pikirkan 1)
   // → cuma teks itu yang boleh diklik; pernyataan lain jadi konteks (dulu AI milih pernyataannya → Kirim kosong)
   const quoted = quotedOptions(instructions.map(c => c.text));
+  if (isTrueFalse(pool.map(c => c.text))) { quoted.add("benar"); quoted.add("salah"); }
   const named = pool.filter(c => quoted.has(norm(c.text)));
   const useNamed = named.length >= 2 && named.length >= n;
   // Opsi berupa GAMBAR (198 Praktikkan, 02.38: tabel "Rencana A/B" = Picture1.jpg / Picture2.jpg + radio di
@@ -549,7 +561,7 @@ async function answerPikirkan(
   const lesson = await lessonTitle(frame);
   // Yang pernah ❌ di run sebelumnya (story-dump/teramati.json) ikut dihindari AI
   const avoid = [...tried, ...seenWrong(lesson, choices.map(c => c.text), key)];
-  const ask = () => pickAnswers(choices.map(c => c.text), n, avoid, [...context, ...instructions.map(c => c.text), ...statements]);
+  const ask = () => pick(choices.map(c => c.text), n, avoid, [...context, ...instructions.map(c => c.text), ...statements]);
   // Kunci jawaban (story-dump/) dulu, dicocokkan ke SEMUA teks kandidat; nggak cocok/ragu → AI
   const fromKey = keyAnswer(cands.map(c => c.text), tried, undefined, lesson, undefined, key);
   let picked: Item[];

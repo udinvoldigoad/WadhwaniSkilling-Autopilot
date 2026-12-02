@@ -20,16 +20,20 @@ const VISION_PROMPT =
 const MEDIA_STATE = `(() => {
   const SEL = ".caption, [class*=caption], [id*=caption]";
   const vis = (e) => !!(e.offsetWidth || e.offsetHeight);
+  // Bukan subtitle: tombol CC ("Show captions (Ctrl+Alt+C)") dan wadah seluruh slide ("slide: Pick One Rectangle…").
+  // Pembanding per elemen: dulu satu untuk semua → tombol & subtitle bergantian "berubah" → ribuan baris log (61, 12.28)
+  const skip = (e) => e.closest("button,[role=button],[role=switch]") || e.querySelector("button,[role=button],video,input,[data-acc-text]," + SEL);
   const read = () => {
     for (const e of document.querySelectorAll(SEL)) {
-      if (!vis(e)) continue;
+      if (!vis(e) || skip(e)) continue;
       const t = (e.innerText || "").replace(/\\s+/g, " ").trim();
-      if (t && t !== window.__wnLast) { window.__wnLast = t; window.__wnCC.push(t); }
+      if (!t || /\\(Ctrl\\+Alt\\+/i.test(t)) continue;
+      if (t !== window.__wnLast.get(e)) { window.__wnLast.set(e, t); window.__wnCC.push(t); }
     }
   };
   if (!window.__wnCC) {
     window.__wnCC = [];
-    window.__wnLast = "";
+    window.__wnLast = new WeakMap();
     new MutationObserver(read).observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["style", "class"] });
   }
   read();
@@ -104,7 +108,7 @@ export class Narration {
     if (src === "cc") this.ccSeen = this.ccEverSeen = true;
     // Subtitle tampil beberapa detik → baca berulang; teks yang sama/bagian dari baris terakhir dilewati
     const last = this.lines.at(-1) ?? "";
-    if (last === text || last.includes(text)) return;
+    if (this.lines.slice(-4).some((l) => l.includes(text))) return;
     if (text.includes(last) && last) this.lines[this.lines.length - 1] = text;
     else this.lines.push(text);
     log(`[narasi] (${src}) ${text.slice(0, 160)}`);

@@ -55,7 +55,7 @@ export async function activeItemDone(page: Page) {
  * (14.17: "[nav] 3 bagian pelajaran, 2 item di DOM") → centangnya nggak bisa dicek.
  */
 export async function expandLessonSections(page: Page) {
-  const triggers = page.locator("button.accordion-trigger").filter({ hasNotText: /Pelajaran.*Diselesaika/i });
+  const triggers = page.locator("button.accordion-trigger").filter({ hasNotText: /Pelajaran.*Diselesaika|Lessons?.*Completed/i });
   const n = await triggers.count();
   for (let s = 0; s < n; s++) {
     const t = triggers.nth(s);
@@ -74,7 +74,7 @@ export async function expandLessonSections(page: Page) {
 export async function itemDoneAnySection(page: Page, name: string): Promise<boolean | null> {
   const direct = await itemDone(page, name).catch(() => null);
   if (direct !== null) return direct;
-  const triggers = page.locator("button.accordion-trigger").filter({ hasNotText: /Pelajaran.*Diselesaika/i });
+  const triggers = page.locator("button.accordion-trigger").filter({ hasNotText: /Pelajaran.*Diselesaika|Lessons?.*Completed/i });
   const n = await triggers.count().catch(() => 0);
   for (let s = 0; s < n; s++) {
     const t = triggers.nth(s);
@@ -131,7 +131,7 @@ export async function openNextScormItem(
   // Bagian dipindai BERURUTAN (Pra-Kelas → Di kelas → Pasca kelas). Dulu yang kelihatan dulu yang dipindai: Pasca kelas
   // kebetulan terbuka → "Pelajari lebih lanjut" diklik sebelum Pikirkan 2 selesai → item nggak kebuka (dugaan: terkunci
   // berurutan), konten Pikirkan 1 yang jalan & dicentang atas nama item lain (214, 05.02)
-  const triggersAll = page.locator("button.accordion-trigger").filter({ hasNotText: /Pelajaran.*Diselesaika/i });
+  const triggersAll = page.locator("button.accordion-trigger").filter({ hasNotText: /Pelajaran.*Diselesaika|Lessons?.*Completed/i });
   if (!(await triggersAll.count())) {
     const only = await scanVisible(page, skip, autoSeen); // tampilan tanpa accordion bagian
     if (only) return only;
@@ -143,7 +143,7 @@ export async function openNextScormItem(
     return null;
   }
   // Accordion MODUL ("x/y Pelajaran Telah Diselesaikan") jangan disentuh, cuma bagian pelajaran ("x/y Selesai")
-  const triggers = page.locator("button.accordion-trigger").filter({ hasNotText: /Pelajaran.*Diselesaika/i });
+  const triggers = page.locator("button.accordion-trigger").filter({ hasNotText: /Pelajaran.*Diselesaika|Lessons?.*Completed/i });
   const sections = await triggers.count();
   log(`[nav] ${sections} bagian pelajaran, ${allItems} item di DOM`);
 

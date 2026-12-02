@@ -5,7 +5,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { chromium } from 'playwright';
 import { runAssessment } from '../src/quiz.ts';
-import { alignedGroup, questionKey, quotedOptions } from '../src/scorm.ts';
+import { alignedGroup, answerPikirkan, questionKey, quotedOptions, visibleItems } from '../src/scorm.ts';
+import { Narration } from '../src/narration.ts';
 import { dropdownAnswer, keyAnswer, parseKatalog, parseStatements, sameLesson } from '../src/answer-key.ts';
 import { openNextScormItem, redoActiveItem } from '../src/nav.ts';
 import { readGroups } from '../src/feedback.ts';
@@ -345,4 +346,39 @@ test('alamat pelajaran versi UI Inggris (/en/) tetap dikenali', () => {
   assert.equal(lessonURL(u('id')), u('id'));
   assert.equal(lessonURL(u('en')), u('en'));
   assert.equal(lessonURL('https://contoh.com/en/courses/abc/course-lesson/53/174032'), undefined);
+});
+
+test('UI Inggris: bagian "1/1 Completed" dianggap selesai (61, 12.30)', async t => {
+  const p = await fixture(t, () => '<button class=accordion-trigger>Di kelas<br>1/1 Completed</button><button class=accordion-trigger aria-expanded=false onclick="this.setAttribute(\'aria-expanded\',\'true\')">Pasca kelas<br>0/2 Completed</button>');
+  await p.goto('https://fixture.test/');
+  assert.equal(await refreshAndOpenPost(p, 'Berkolaborasi'), true);
+});
+
+test('soal Benar/Salah: opsi dikenali, diklik, dan feedback dibedakan dari opsi (61 Pikirkan 2)', async t => {
+  const s = 'Komunikasi nonverbal melibatkan sinyal dan pesan yang disampaikan kepada orang lain.';
+  const d = (x, a = '') => '<div data-acc-text="' + x + '" ' + a + '>' + x + '</div>';
+  const p = await fixture(t, () => d('Pikirkan') + d(s) + d('Pernyataan tersebut Benar atau Salah? Pilih respons yang tepat dan klik Kirim.') +
+    '<section id=o hidden>' + d('Benar', 'onclick="window.pick=1"') + d('Salah', 'onclick="window.pick=2"') + '</section>' +
+    d('Kirim', 'onclick="fb.hidden=false"') + '<section id=fb hidden>' + d('Salah! Coba pikirkan kembali.') + '</section><script>setTimeout(()=>o.hidden=false,1500)</script>');
+  await p.goto('https://fixture.test/');
+  const wrong = new Map(), done = new Set(), seen = [];
+  await answerPikirkan(p.mainFrame(), await visibleItems(p.mainFrame()), wrong, done, [], async (o) => { seen.push(...o); return [1]; });
+  assert.deepEqual(seen, ['Benar', 'Salah']);
+  assert.equal(await p.evaluate('window.pick'), 1);
+  assert.equal(done.size, 0);
+  assert.deepEqual([...wrong.values()], [[['Benar']]]); // feedback "Salah! …" menang, opsi "Benar" bukan feedback
+  const k = x => questionKey(['Benar', 'Salah', 'Pernyataan tersebut Benar atau Salah?', x]);
+  assert.notEqual(k('Pernyataan A.'), k('Pernyataan B.'));
+});
+
+test('narasi: tombol CC & wadah slide bukan subtitle, subtitle nggak berulang (61, 12.28)', async t => {
+  const p = await fixture(t, () => '<div class="slide captions-on"><button id=captions class=captions>Show captions (Ctrl+Alt+C)</button><div class="tip caption-tip">Show captions (Ctrl+Alt+C)</div><div data-acc-text=x>Rectangle 1</div><div class=caption id=c>Baris satu.</div></div>');
+  await p.goto('https://fixture.test/');
+  const n = new Narration(), ctx = [];
+  await n.tick(p.mainFrame(), 's');
+  for (let i = 0; i < 20; i++) await p.evaluate('document.body.className = "a' + i + '"');
+  await p.evaluate('c.textContent = "Baris dua."');
+  await n.tick(p.mainFrame(), 's');
+  await n.flush(ctx, p.mainFrame());
+  assert.deepEqual(ctx, ['[narasi video] Baris satu. Baris dua.']);
 });
