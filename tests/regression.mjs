@@ -164,7 +164,11 @@ test('soal Lakukan/Jangan Lakukan: opsi dari tanda kutip, tiap pernyataan = soal
   const kris = 'Kris dan Omar bertemu setelah sekian lama. Selama percakapan mereka, Omar bertanya apakah Kris masih mengunjungi toko.';
   assert.notEqual(questionKey(sc(salon)), questionKey(sc(kris)));
   assert.equal(questionKey([...sc(salon), 'Benar! Mereka adalah pelanggan potensial karena belum pernah membeli apa pun di salon ini.']), questionKey(sc(salon)));
-// 243 Pikirkan 2: pengantar panjang yang sama di depan, skenario beda di belakang → kunci tetap beda  const intro = 'Berikut adalah beberapa skenario kantor yang mengikuti pola pikir yang berfokus pada pelanggan. Bacalah skenario ini.';  const sk = s => [intro, 'Membangun hubungan yang kuat dengan pelanggan', 'Menunjukkan empati kepada pelanggan', s];  assert.notEqual(questionKey(sk('Skenario 2 Karyawan: Terima kasih atas pembelian Anda. Silakan datang lagi. Pelanggan: Tentu saja.')),    questionKey(sk('Skenario 3 Karyawan 1: Masukan pelanggan mengatakan bahwa mereka mengalami kesulitan menavigasi situs web.')));
+  // 243 Pikirkan 2: pengantar panjang yang sama di depan, skenario beda di belakang → kunci tetap beda
+  const intro = 'Berikut adalah beberapa skenario kantor yang mengikuti pola pikir yang berfokus pada pelanggan. Bacalah skenario ini.';
+  const sk = s => [intro, 'Membangun hubungan yang kuat dengan pelanggan', 'Menunjukkan empati kepada pelanggan', s];
+  assert.notEqual(questionKey(sk('Skenario 2 Karyawan: Terima kasih atas pembelian Anda. Silakan datang lagi. Pelanggan: Tentu saja.')),
+    questionKey(sk('Skenario 3 Karyawan 1: Masukan pelanggan mengatakan bahwa mereka mengalami kesulitan menavigasi situs web.')));
 });
 
 test('opsi = teks dengan tepi kiri sejajar; label gambar "Kode Etik" dibuang (210 Pikirkan 2)', async t => {
