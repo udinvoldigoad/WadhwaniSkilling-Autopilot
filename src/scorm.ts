@@ -1,5 +1,13 @@
 import type { ElementHandle, Frame, Page } from "playwright";
 import { describeImage, pickAnswers, pickDropdowns } from "./ai.js";
+import { Narration } from "./narration.js";
+import { dropdownAnswer, hasKey, keyAnswer, recordDropdown, recordResult, seenWrong } from "./answer-key.js";
+
+/** Judul pelajaran di breadcrumb (`.breadcrum-text-sec p`: [modul, pelajaran], recon 05.3x) atau "". */
+async function lessonTitle(frame: Frame) {
+  const ps = await frame.page().locator(".breadcrum-text-sec p").allInnerTexts().catch(() => [] as string[]);
+  return (ps.at(-1) ?? "").trim();
+}
 import { log, sleep } from "./log.js";
 
 // Teks bawaan Storyline yang bukan soal/opsi
@@ -49,6 +57,17 @@ const NUM_WORDS: Record<string, number> = {
 
 type Item = { text: string; el: ElementHandle };
 
+/** Dialog koneksi Moodle (player SCORM gagal simpan) kelihatan? Kalau iya, klik OK-nya. */
+async function netDialog(page: Page) {
+  for (const f of page.frames()) {
+    const msg = f.getByText(/koneksi Internet Anda tidak dapat diandalkan|connection to the server.*(unreliable|interrupted)|tidak dapat diandalkan atau telah terputus/i).first();
+    if (!(await msg.isVisible().catch(() => false))) continue;
+    await f.getByRole("button", { name: /^(OK|Oke)$/i }).first().click({ timeout: 3000 }).catch(() => {});
+    return true;
+  }
+  return false;
+}
+
 /** Konten SCORM sudah keluar sendiri ("Konten sudah habis. Anda boleh menutup jendela ini.") */
 async function contentExited(page: Page) {
   for (const f of page.frames()) {
@@ -95,7 +114,14 @@ const isPikirkan = (t: string[]) => t.some((x) => /^pikirkan$/i.test(x)) && t.so
 function isQuestion(items: Item[]) {
   const c = candidatesOf(items).map((i) => i.text);
   const q = c.filter((t) => /\?$/.test(t) || /^pilih\s/i.test(t));
-  return q.length > 0 && c.length - q.length >= 2;
+  // Instruksi ("Silakan klik ikon audio…") bukan opsi: slide transisi "scene 2" + 2 instruksi dulu dianggap soal &
+  // AI disuruh milih instruksinya (243 Praktikkan, 06.25)
+  const opts = c.filter((t) => !q.includes(t) && !INSTRUCTION.test(t) && !/^scene\s*\d+$/i.test(t));
+  if (q.length > 0 && opts.length >= 2) return true;
+  // Opsi berupa kalimat tanya ("…Mau pesan apa?", 239 Praktikkan 06.18) ikut kehitung "pertanyaan" → dulu slide ini
+  // nggak dianggap soal & dilewati "Slide selesai → Next". Ada tombol Kirim + instruksi "Pilih …" + ≥3 teks → soal.
+  const kirim = items.some((i) => /^kirim$/i.test(i.text));
+  return kirim && c.some((t) => /^pilih\s/i.test(t)) && c.length >= 4;
 }
 
 /** Teks yang relevan buat AI: buang noise & feedback. */
@@ -111,11 +137,30 @@ export function dropdownKey(texts: string[]) {
   const prompts = texts.filter(t => /\?\s*$/.test(t) || /^\d+\.\s/.test(t));
   if (prompts.length) return JSON.stringify(['dropdown', ...prompts]);
 }
-const keyOf = (items: Item[]) =>
-  dropdownKey(candidatesOf(items).map(i => i.text)) ?? candidatesOf(items)
-    .slice(0, 3)
-    .map((i) => i.text)
-    .join("|");
+export function questionKey(texts: string[]) {
+  let base = dropdownKey(texts) ?? texts.slice(0, 3).join("|");
+  // Skenario panjang pertama (urutan DOM) ikut jadi kunci: beberapa slide berturut-turut bisa punya opsi & instruksi
+  // SAMA, cuma skenarionya beda (235 Pikirkan 2, 06.05: salon / Kris & Omar / Anya, opsi "Pelanggan Saat Ini/Lama/
+  // Potensial") → dulu skenario 2–3 dikira "sudah dijawab" & dilewati. Feedback muncul belakangan di DOM, jadi teks
+  // panjang PERTAMA tetap skenarionya (kunci nggak berubah setelah Kirim).
+  // Teks panjang pertama yang BELUM ada di kunci dasar: pengantar sama ("Berikut adalah beberapa skenario kantor…", 243
+  // Pikirkan 2) bisa sudah masuk base → dulu skenario 3 dianggap sama dengan skenario 2 & nggak dijawab
+  const scenario = texts.find(t => t.length >= 60 && !INSTRUCTION.test(t) && !base.includes(t));
+  if (scenario && !base.includes(scenario)) base = `${base}|${scenario}`;
+  // Soal "Lakukan / Jangan Lakukan" (198 Pikirkan 1): opsi & instruksi sama di tiap slide, cuma pernyataannya
+  // yang beda → pernyataan ikut jadi kunci (dulu slide 2–4 dikira soal yang sama → langsung Next)
+  const quoted = quotedOptions(texts.filter(t => INSTRUCTION.test(t)));
+  if (quoted.size < 2) return base;
+  const statement = texts.find(t => !INSTRUCTION.test(t) && !quoted.has(norm(t)) && !/^pikirkan$|^kirim$/i.test(t));
+  return statement ? `${base}|${statement}` : base;
+}
+// Gambar soal bernomor ("Question-1.png", "Question-2.png" — 235) ikut jadi kunci: teks slide situasi identik,
+// bedanya cuma gambar → tanpa ini situasi ke-2 dst. dikira "sudah dijawab" lalu dilewati
+const keyOf = (items: Item[]) => {
+  const base = questionKey(candidatesOf(items).map(i => i.text));
+  const pics = items.map(i => i.text).filter(t => /^(question|soal|situasi|scenario)[-_ ]?\d+\.(png|jpe?g)$/i.test(t));
+  return pics.length ? `${base}|${pics.join(",")}` : base;
+};
 
 function countToPick(texts: string[]) {
   for (const t of texts) {
@@ -131,6 +176,23 @@ async function canNext(frame: Frame) {
   return (await next.isVisible().catch(() => false)) &&
     (await next.isEnabled().catch(() => false)) &&
     (await next.getAttribute("aria-disabled").catch(() => null)) !== "true";
+}
+
+/**
+ * Lewati video/audio slide (pengguna, 02-12: jawaban sudah ada di story-dump → nggak perlu nonton).
+ * Default nyala kalau kunci jawaban ada; SKIP_VIDEO=1 paksa nyala, SKIP_VIDEO=0 matikan.
+ * Tanpa kunci, narasi video = konteks AI (narration.ts) → sebaiknya jangan dilewati.
+ */
+const skipMedia = () => process.env.SKIP_VIDEO === "1" || (process.env.SKIP_VIDEO !== "0" && hasKey());
+
+/** Geser progress bar ke ujung (seperti pengguna menarik slider). Player yang mengunci seek → nggak bergerak. */
+async function seekToEnd(frame: Frame) {
+  const bar = frame.locator(`#seek, ${PROGRESS_SEL}`).first();
+  const b = await bar.boundingBox().catch(() => null);
+  if (!b || b.width < 20) return;
+  log("Lewati video → geser progress ke ujung");
+  await bar.click({ position: { x: b.width - 3, y: b.height / 2 }, force: true }).catch(() => {});
+  await sleep(800);
 }
 
 async function clickNext(frame: Frame, why: string) {
@@ -152,18 +214,32 @@ async function answerDropdown(
   blocked: Set<string>,
   context: string[],
   tried: Map<string, string[][]>,
+  narration?: Narration,
 ) {
   const key = keyOf(items);
   done.add(key); // dibuka lagi kalau salah & masih ada "Coba Lagi" (lihat bawah)
   const prev = tried.get(key) ?? [];
-  const cands = candidatesOf(items).map((c) => c.text);
-  const question = cands.find((t) => /\?$/.test(t)) ?? cands[0] ?? "";
-  const rowsText = cands.filter((t) => /^\d+\.\s/.test(t)).sort((a, b) => parseInt(a) - parseInt(b));
+  // "Klik setiap gambar untuk membaca detail situasinya" (235): detail situasi baru muncul setelah gambar diklik
+  // (berupa video + subtitle). Setelah selesai, baca ulang slide (elemen lama bisa basi).
+  if (await readSituations(frame, items, context, narration)) items = await visibleItems(frame);
+  // Placeholder kotak dropdown ("Klik di sini untuk membuat pilihan.") bukan soal / label / opsi (210 Pikirkan 2)
+  // "membuat pilihan" (210) / "menentukan pilihan" (235) / variasi lain
+  const PLACEHOLDER = /^klik di sini untuk (membuat|menentukan|memilih)\b|^pilih\.*$|^select\.*$/i;
+  const cands = candidatesOf(items).map((c) => c.text).filter((t) => !PLACEHOLDER.test(t));
+  const question = cands.find((t) => /\?$/.test(t))
+    ?? cands.find((t) => /^(cocokkan|urutkan|pasangkan|tentukan|pilih)\b/i.test(t) && !/klik kirim$/i.test(t))
+    ?? cands.reduce((a, t) => (t.length > a.length ? t : a), "");
+  let rowsText = cands.filter((t) => /^\d+\.\s/.test(t)).sort((a, b) => parseInt(a) - parseInt(b));
+  // Satu kotak per slide (mis. "Matriks" + 1 dropdown): label = teks pendek yang bukan instruksi/soal
+  if (!rowsText.length) {
+    const labels = cands.filter((t) => t.length <= 40 && t !== question && !INSTRUCTION.test(t) && !/^(cocokkan|urutkan)\b/i.test(t));
+    if (labels.length) rowsText = [labels.join(" / ")];
+  }
 
   const withY = async (list: Item[]) =>
     (await Promise.all(list.map(async (it) => ({ it, box: await it.el.boundingBox().catch(() => null) }))))
       .filter((x) => x.box)
-      .map((x) => ({ it: x.it, y: x.box!.y, x: x.box!.x }));
+      .map((x) => ({ it: x.it, y: x.box!.y, x: x.box!.x, w: x.box!.width }));
   const arrows = (await withY(items.filter((i) => /^down arrow icon/i.test(i.text)))).sort((a, b) => a.y - b.y);
   log(`[dropdown] soal: ${question.slice(0, 90)} | baris: ${rowsText.length} | panah: ${arrows.length}`);
 
@@ -175,10 +251,17 @@ async function answerDropdown(
 
   // Opsi daftar = elemen tepat di bawah panah & sejajar kotak dropdown (panah di ujung kanan kotak).
   // Pakai posisi, bukan teks: opsinya "1".."4" (terverifikasi 13.59) yang kena filter noise angka.
-  const listUnder = async (arrow: { y: number; x: number }) => {
-    const near = (await withY(await visibleItems(frame)))
-      .filter((o) => o.x >= arrow.x - 320 && o.x <= arrow.x + 30)
-      .filter((o) => !/^down arrow icon/i.test(o.it.text) && !/\.(png|jpe?g|svg)$|^(Rectangle|Group|Oval)/i.test(o.it.text));
+  // Sejajar kotak: kiri dekat panah (kotak sempit, 128: opsi "1".."4") ATAU tepi kanan sejajar tepi kanan panah
+  // (kotak lebar, 210 04.03: opsi mulai ±560 px di kiri panah → dulu kelewat, yang kebaca malah "Sisa Percobaan")
+  const listUnder = async (arrow: { y: number; x: number; w: number }) => {
+    const all = await withY(await visibleItems(frame));
+    // Tepi kiri kotak = teks placeholder di baris panah (recon 04.05: kotak x=298, panah x=736, opsi x=298–301)
+    const ph = all.find((o) => PLACEHOLDER.test(o.it.text) && Math.abs(o.y - arrow.y) < 30 && o.x < arrow.x);
+    const left = ph ? ph.x - 20 : arrow.x - 320;
+    const near = all
+      .filter((o) => (o.x >= left && o.x <= arrow.x + 30) || Math.abs(o.x + o.w - (arrow.x + arrow.w)) <= 90)
+      // NOISE juga: "© 2025, Wadhwani Foundation…" sempat kebaca jadi opsi (235, 05.47)
+      .filter((o) => !/^down arrow icon/i.test(o.it.text) && !/\.(png|jpe?g|svg)$|^(Rectangle|Group|Oval)|^kirim$|^sisa percobaan$/i.test(o.it.text) && !PLACEHOLDER.test(o.it.text) && !NOISE.test(o.it.text));
     const below = near.filter((o) => o.y > arrow.y + 5 && o.y < arrow.y + 260);
     // Baris paling bawah: daftar bisa kebuka ke ATAS kalau ruang di bawah nggak cukup
     const list = below.length ? below : near.filter((o) => o.y < arrow.y - 5 && o.y > arrow.y - 260);
@@ -187,19 +270,32 @@ async function answerDropdown(
 
   // Buka dropdown baris 1 → baca opsinya
   await arrows[0].it.el.click({ force: true });
-  await sleep(1000);
-  const options = [...new Set((await listUnder(arrows[0])).map((o) => o.it.text))];
+  // Daftar bisa kebuka lambat (210, 03.46: 1 dtk masih kosong, opsi muncul ±2 dtk) → tunggu sampai ≥2 opsi, maks 5 dtk
+  let options: string[] = [];
+  for (let t = 0; t < 10 && options.length < 2; t++) {
+    await sleep(500);
+    options = [...new Set((await listUnder(arrows[0])).map((o) => o.it.text))];
+  }
   log(`[dropdown] opsi setelah klik panah 1: ${JSON.stringify(options).slice(0, 300)}`);
   await arrows[0].it.el.click({ force: true }).catch(() => {}); // tutup lagi
   await sleep(600);
   if (options.length < 2) return fail("opsi daftar nggak kebaca (bukan teks data-acc-text?)");
 
   const rows = arrows.map((_, k) => ({ label: rowsText[k] ?? `Baris ${k + 1}`, options }));
+  // Hasil teramati (pelajaran + id soal: nama gambar "Question-N.png", atau teks soal) → dipakai sebelum AI
+  const lesson = await lessonTitle(frame);
+  const pics = items.map((i) => i.text).filter((t) => /^(question|soal|situasi|scenario)[-_ ]?\d+\.(png|jpe?g)$/i.test(t));
+  const ddId = pics.length ? pics.join(",") : `${question}|${rows.map((r) => r.label).join("|")}`.slice(0, 300);
   let ans: string[];
-  try {
-    ans = await pickDropdowns(question, rows, context, prev);
-  } catch (e) {
-    return fail(String(e).slice(0, 120));
+  const known = dropdownAnswer(lesson, ddId, options, rows.length === 1 ? prev : []);
+  if (known && known.length === rows.length) {
+    ans = known;
+  } else {
+    try {
+      ans = await pickDropdowns(question, rows, context, prev);
+    } catch (e) {
+      return fail(String(e).slice(0, 120));
+    }
   }
 
   for (let k = 0; k < arrows.length; k++) {
@@ -208,9 +304,12 @@ async function answerDropdown(
     )[k];
     if (!cur) return fail(`panah baris ${k + 1} hilang`);
     await cur.it.el.click({ force: true });
-    await sleep(800);
-    // Opsi yang cocok di daftar bawah panah ini
-    const opts = (await listUnder(cur)).filter((o) => o.it.text === ans[k]);
+    // Opsi yang cocok di daftar bawah panah ini (tunggu daftar kebuka, maks 5 dtk)
+    let opts: Awaited<ReturnType<typeof listUnder>> = [];
+    for (let t = 0; t < 10 && !opts.length; t++) {
+      await sleep(500);
+      opts = (await listUnder(cur)).filter((o) => o.it.text === ans[k]);
+    }
     if (!opts.length) return fail(`opsi "${ans[k]}" nggak muncul di baris ${k + 1}`);
     log(`[dropdown] ${rows[k].label.slice(0, 50)} → ${ans[k]}`);
     await opts[0].it.el.click({ force: true });
@@ -223,11 +322,15 @@ async function answerDropdown(
   for (let t = 0; t < 6; t++) {
     await sleep(1000);
     const after = await visibleItems(frame);
-    if (after.some((a) => CORRECT.test(a.text))) return log("✅ Benar");
+    if (after.some((a) => CORRECT.test(a.text))) {
+      recordDropdown(lesson, ddId, options, ans, true);
+      return log("✅ Benar");
+    }
     const w = after.find((a) => WRONG.test(a.text));
     if (w) {
       log(`❌ Salah (${w.text.slice(0, 80)})`);
       tried.set(key, [...prev, ans]);
+      recordDropdown(lesson, ddId, options, ans, false);
       // Feedback salah sering ngasih petunjuk, tapi teks lengkapnya cuma di gambar (data-acc-text kepotong,
       // 14.06: "…yang harusd") → baca layar sebelum overlay ditutup
       await readScreenIntoContext(frame, context, `feedback salah percobaan ${prev.length + 1}`);
@@ -237,6 +340,140 @@ async function answerDropdown(
     }
   }
   fail('umpan balik setelah Kirim belum terkonfirmasi');
+}
+
+/** Kelompok terbesar (≥3, ≥n) teks dengan x kiri & lebar hampir sama = tumpukan tombol opsi. Nggak ada → []. */
+export async function alignedGroup(pool: Item[], n: number): Promise<Item[]> {
+  const boxes = await Promise.all(pool.map(async (it) => ({ it, b: await it.el.boundingBox().catch(() => null) })));
+  let best: Item[] = [];
+  for (const a of boxes) {
+    if (!a.b) continue;
+    // Cuma tepi kiri: lebar elemen teks ikut panjang tulisan (recon 04.05: 479/392/512 px) → syarat lebar dulu bikin gagal
+    const g = boxes.filter((o) => o.b && Math.abs(o.b.x - a.b!.x) <= 6).map((o) => o.it);
+    if (g.length > best.length) best = g;
+  }
+  // Semua teks sejajar (mis. layout satu kolom) → nggak ada yang bisa dibuang, pakai cara lama
+  return best.length >= Math.max(3, n) && best.length < pool.length ? best : [];
+}
+
+// ── Gambar situasi (235 Pikirkan 1, recon 05.4x) ──────────────────────────────────
+// "Berikut ada beberapa situasi. Klik setiap gambar untuk membaca detail situasinya." + gambar "Question-1.png"
+// (171×167, tombol di shadow DOM) + 1 dropdown (Efektif/Efisien/Ekonomis). Tanpa klik gambar AI nggak tahu situasinya.
+// Klik gambar → VIDEO situasi diputar (dengan CC) menutupi dropdown → selesai → popup "Klik untuk menutup" (X =
+// wrong.png) → balik ke slide soal (05.51). Dulu bot langsung cari dropdown pas video baru mulai → "panah nggak ketemu".
+// Sekarang: tunggu sampai panah dropdown kelihatan lagi (maks 2 mnt), sambil baca CC & tutup popup. Return true kalau
+// ada gambar yang diklik (slide perlu dibaca ulang).
+const SITUATION_HINT = /klik (setiap |tiap |pada )?gambar/i;
+async function readSituations(frame: Frame, items: Item[], context: string[], narration?: Narration) {
+  if (!items.some((i) => SITUATION_HINT.test(i.text))) return false;
+  let clicked = false;
+  for (const img of items.filter((i) => IMAGE_FILE.test(i.text))) {
+    const b = await img.el.boundingBox().catch(() => null);
+    if (!b || b.width < 80 || b.height < 80) continue; // ikon audio dll.
+    const before = new Set((await visibleItems(frame)).map((i) => i.text));
+    log(`[situasi] klik gambar ${img.text} → tunggu detail situasi selesai`);
+    await img.el.click({ force: true }).catch(() => {});
+    clicked = true;
+    await sleep(1500);
+    const seenText = new Set<string>();
+    const start = Date.now(), end = start + 120_000;
+    let covered = false;
+    while (Date.now() < end) {
+      const now = await visibleItems(frame);
+      // Teks situasi yang muncul di DOM (kalau bukan video)
+      for (const i of now) {
+        if (!before.has(i.text) && !NOISE.test(i.text) && i.text.length > 15 && !/^klik untuk menutup/i.test(i.text)) seenText.add(i.text);
+      }
+      if (narration) await narration.tick(frame, `situasi|${img.text}`);
+      // Popup penutup setelah video
+      if (now.some((i) => /^klik untuk menutup/i.test(i.text))) {
+        const x = now.find((i) => CLOSE_ICON.test(i.text) || /^(tutup|close|x)$/i.test(i.text));
+        if (x) { await x.el.click({ force: true }).catch(() => {}); await sleep(1200); continue; }
+      }
+      // Balik ke slide soal: panah dropdown kelihatan lagi
+      // (baru dihitung kalau panah sempat hilang = video sempat menutupi, atau klik nggak memunculkan apa-apa 6 dtk)
+      const arrow = now.some((i) => /^down arrow icon/i.test(i.text));
+      if (!arrow) covered = true;
+      else if (covered || Date.now() - start > 6000) break;
+      await sleep(800);
+    }
+    if (seenText.size) {
+      const t = `[situasi ${img.text}] ${[...seenText].join(" ")}`.slice(0, 1500);
+      if (!context.includes(t)) context.push(t);
+      log(`[situasi] ${t.slice(0, 200)}`);
+    }
+    if (narration) await narration.flush(context, frame); // CC video situasi → "[narasi video] …"
+    if (!seenText.size && !context.some((c) => c.startsWith("[narasi video]"))) {
+      await readScreenIntoContext(frame, context, `detail situasi ${img.text}`); // nggak ada teks/CC → screenshot
+    }
+  }
+  if (context.length > 8) context.splice(0, context.length - 8);
+  return clicked;
+}
+
+// ── Opsi gambar ────────────────────────────────────────────────────────────────
+const IMAGE_FILE = /\.(png|jpe?g|gif|svg|webp)$/i;
+const OPTION_PROMPT =
+  "Ini gambar salah satu opsi jawaban kuis (bisa berupa tabel/rencana/jadwal). Tulis ulang SEMUA isinya apa adanya " +
+  "(judul, kolom, baris), ringkas dalam satu paragraf. Tanpa komentar.";
+const imageText = new Map<string, string>(); // per soal+gambar → teks stabil antar percobaan (buat `avoid`)
+
+/** Gambar besar di slide soal (bukan ikon audio kecil "Untitled-2.png") → dibaca AI jadi teks opsi. */
+async function imageOptions(items: Item[], key: string): Promise<Item[]> {
+  const out: { item: Item; y: number; x: number }[] = [];
+  for (const it of items) {
+    if (!IMAGE_FILE.test(it.text)) continue;
+    const b = await it.el.boundingBox().catch(() => null);
+    if (!b || b.width < 120 || b.height < 80) continue;
+    out.push({ item: it, x: b.x, y: b.y });
+  }
+  if (out.length < 2) return [];
+  out.sort((a, b) => a.y - b.y || a.x - b.x); // urutan baca = urutan radio
+  const res: Item[] = [];
+  for (const [i, o] of out.entries()) {
+    const k = `${key}|${o.item.text}|${i}`;
+    if (!imageText.has(k)) {
+      const png = await o.item.el.screenshot().catch(() => null);
+      const desc = png ? (await describeImage(png, OPTION_PROMPT)).replace(/\s+/g, " ").trim().slice(0, 900) : "";
+      imageText.set(k, `Opsi gambar ${i + 1}: ${desc || o.item.text}`);
+      log(`[gambar] opsi ${i + 1} (${o.item.text}): ${desc.slice(0, 160)}`);
+    }
+    res.push({ text: imageText.get(k)!, el: o.item.el });
+  }
+  return res;
+}
+
+/** Setelah klik gambar: pastikan radio (shadow DOM aksesibilitas Storyline) ikut terpilih; kalau belum, klik radionya. */
+async function ensureRadio(frame: Frame, idx: number[]) {
+  const RADIOS = ".acc-shadow-dom input[type=radio], .acc-shadow-dom input[type=checkbox]";
+  const checked = () => frame.evaluate(`document.querySelectorAll(${JSON.stringify(RADIOS.split(", ").map(s => s + ":checked").join(", "))}).length`).catch(() => -1) as Promise<number>;
+  const before = await checked();
+  if (before !== 0) return; // terpilih (atau nggak bisa dicek)
+  const radios = frame.locator(RADIOS);
+  const total = await radios.count().catch(() => 0);
+  for (const i of idx) if (i >= 0 && i < total) await radios.nth(i).evaluate((el: any) => el.click()).catch(() => {});
+  await sleep(400);
+  log(`[gambar] klik gambar belum memilih radio → klik radio ${idx.map(i => i + 1).join(",")} dari ${total}: ${(await checked()) > 0 ? "terpilih" : "masih kosong"}`);
+}
+
+// Instruksi/petunjuk, bukan opsi ("Reviu setiap pernyataan…", "Silahkan klik ikon audio…" → 198 Pikirkan 1)
+const INSTRUCTION = /^(?:bacalah|baca|pilih(?:lah)?|klik|identifikasi|tinjau(?:lah)?|reviu|review|silah?kan|tentukan)\b/i;
+const norm = (t: string) => t.toLowerCase().replace(/\s+/g, " ").trim();
+/** Teks dalam tanda kutip di instruksi: ‘Lakukan’, "Jangan Lakukan", “…”. */
+export function quotedOptions(texts: string[]) {
+  const out = new Set<string>();
+  for (const t of texts) for (const m of t.matchAll(/[‘'“"]([^‘’'“”"]{2,60})[’'”"]/g)) out.add(norm(m[1]));
+  return out;
+}
+
+/** Dialog bawaan Storyline "Jawaban Tidak Valid – Anda harus menyelesaikan pertanyaan sebelum dikirim." → klik OK. */
+async function dismissInvalid(frame: Frame) {
+  const msg = frame.getByText(/Jawaban Tidak Valid|harus menyelesaikan pertanyaan|Invalid Answer|must complete the question/i).first();
+  if (!(await msg.isVisible().catch(() => false))) return false;
+  const ok = frame.getByRole("button", { name: /^(OK|Oke)$/i }).or(frame.getByText(/^(OK|Oke)$/i)).first();
+  await ok.click({ force: true, timeout: 3000 }).catch(() => {});
+  await sleep(800);
+  return true;
 }
 
 /** Layer feedback (Benar/Belum tepat) lagi tampil? Tutup dulu sebelum baca soal. Return true kalau ada yang ditutup. */
@@ -249,6 +486,9 @@ async function dismissFeedback(frame: Frame, items: Item[]) {
   await sleep(1500);
   return true;
 }
+
+// Soal terakhir yang dijawab per array konteks (buat buang konteks feedback soal sebelumnya)
+const lastAnswered = new WeakMap<string[], string>();
 
 async function answerPikirkan(
   frame: Frame,
@@ -274,27 +514,65 @@ async function answerPikirkan(
     return;
   }
 
+  // Tangkapan layar feedback salah (memuat teks skenario soal itu) cuma relevan untuk soal yang sama. 243 Pikirkan 2
+  // (06.22): feedback skenario 1 nyangkut di konteks → AI menalar skenario 1 saat menjawab skenario 2 → ❌.
+  if (lastAnswered.get(context) !== key) {
+    for (let i = context.length - 1; i >= 0; i--) if (/^\[feedback salah/.test(context[i])) context.splice(i, 1);
+    lastAnswered.set(context, key);
+  }
   const tried = wrong.get(key) ?? [];
   log(`Soal: ${label} | ${cands.length} teks, pilih ${n}, sisa ${attempts}`);
-  const instructions = cands.filter(c => /^(?:bacalah|pilih(?:lah)?|klik|identifikasi|tinjaulah)\b/i.test(c.text));
+  const instructions = cands.filter(c => INSTRUCTION.test(c.text));
   const pool = cands.filter(c => !instructions.includes(c));
-  const choices = pool.length >= n && pool.length >= 2 ? pool : cands;
-  const ask = () => pickAnswers(choices.map(c => c.text), n, tried, [...context, ...instructions.map(c => c.text)]);
-  let chosen = await ask();
-  const repeatsWrong = (indices: number[]) => tried.some(group => group.length === indices.length && indices.every(i => group.includes(choices[i-1]?.text)));
-  if (repeatsWrong(chosen)) {
-    log('AI mengulang kombinasi yang sudah salah → evaluasi ulang sebelum klik');
-    chosen = await ask();
-    if (repeatsWrong(chosen)) throw new Error('AI mengulang jawaban salah; percobaan tidak digunakan');
+  // Instruksi menyebut opsinya dalam tanda kutip ("mana yang ‘Lakukan’ … atau ‘Jangan Lakukan’", 198 Pikirkan 1)
+  // → cuma teks itu yang boleh diklik; pernyataan lain jadi konteks (dulu AI milih pernyataannya → Kirim kosong)
+  const quoted = quotedOptions(instructions.map(c => c.text));
+  const named = pool.filter(c => quoted.has(norm(c.text)));
+  const useNamed = named.length >= 2 && named.length >= n;
+  // Opsi berupa GAMBAR (198 Praktikkan, 02.38: tabel "Rencana A/B" = Picture1.jpg / Picture2.jpg + radio di
+  // shadow DOM; teksnya nggak ada di DOM → dulu AI milih teks soal → "Jawaban Tidak Valid")
+  const images = !useNamed && pool.length < 2 ? await imageOptions(items, key) : [];
+  const useImages = images.length >= Math.max(2, n);
+  // Tombol opsi = tumpukan teks dengan tepi kiri sama (210 Pikirkan 2: 4 kotak oranye; label gambar "Kode Etik" beda
+  // posisi → dulu sempat dipilih AI). ≥3 teks sejajar → cuma itu pilihannya, sisanya konteks.
+  const aligned = !useNamed && !useImages ? await alignedGroup(pool, n) : [];
+  const base = useImages ? images : useNamed ? named : aligned.length ? aligned
+    : pool.length >= n && pool.length >= 2 ? pool : cands;
+  // Teks pertanyaan ("…?") bukan jawaban (210 04.05: AI milih "Tindakan apa yang mungkin…?" → jawaban kosong)
+  const noQuestion = base.filter(c => !/\?\s*$/.test(c.text));
+  const choices = noQuestion.length >= Math.max(2, n) ? noQuestion : base;
+  const statements = useNamed ? pool.filter(c => !named.includes(c)).map(c => `Pernyataan yang dinilai (bukan opsi): ${c.text}`)
+    : useImages ? pool.map(c => `Soal: ${c.text}`)
+    : aligned.length ? pool.filter(c => !aligned.includes(c)).map(c => `Teks soal/slide (bukan opsi): ${c.text}`)
+    : base.filter(c => !choices.includes(c)).map(c => `Pertanyaan: ${c.text}`);
+  // Judul pelajaran (breadcrumb) → pilih versi katalog dari materi yang sama & cari hasil teramati sebelumnya
+  const lesson = await lessonTitle(frame);
+  // Yang pernah ❌ di run sebelumnya (story-dump/teramati.json) ikut dihindari AI
+  const avoid = [...tried, ...seenWrong(lesson, choices.map(c => c.text), key)];
+  const ask = () => pickAnswers(choices.map(c => c.text), n, avoid, [...context, ...instructions.map(c => c.text), ...statements]);
+  // Kunci jawaban (story-dump/) dulu, dicocokkan ke SEMUA teks kandidat; nggak cocok/ragu → AI
+  const fromKey = keyAnswer(cands.map(c => c.text), tried, undefined, lesson, undefined, key);
+  let picked: Item[];
+  if (fromKey) {
+    picked = fromKey.map(i => cands[i - 1]);
+  } else {
+    let chosen = await ask();
+    const repeatsWrong = (indices: number[]) => avoid.some(group => group.length === indices.length && indices.every(i => group.includes(choices[i-1]?.text)));
+    if (repeatsWrong(chosen)) {
+      log('AI mengulang kombinasi yang sudah salah → evaluasi ulang sebelum klik');
+      chosen = await ask();
+      if (repeatsWrong(chosen)) throw new Error('AI mengulang jawaban salah; percobaan tidak digunakan');
+    }
+    picked = chosen.map(i => choices[i - 1]);
   }
-  const picks = chosen.map(i => cands.indexOf(choices[i-1]) + 1);
-  const pickedTexts = picks.map((p) => cands[p - 1].text);
-  log(`AI pilih: ${pickedTexts.join(" | ")}`);
+  const pickedTexts = picked.map((c) => c.text);
+  log(`${fromKey ? "Kunci" : "AI"} pilih: ${pickedTexts.map((t) => t.slice(0, 160)).join(" | ")}`);
 
-  for (const p of picks) {
-    await cands[p - 1].el.click({ force: true });
+  for (const c of picked) {
+    await c.el.click({ force: true });
     await sleep(400);
   }
+  if (useImages) await ensureRadio(frame, picked.map((c) => images.indexOf(c)));
   const kirim = items.find((i) => /^kirim$/i.test(i.text));
   if (!kirim) {
     // Slide pilihan skenario: klik opsi langsung lanjut ke cabang berikutnya, nggak ada feedback benar/salah
@@ -321,13 +599,20 @@ async function answerPikirkan(
   if (result === "benar") {
     log(`✅ Benar (${after.find((a) => CORRECT.test(a.text))?.text.slice(0, 60)})`);
     done.add(key);
+    recordResult(lesson, choices.map(c => c.text), pickedTexts, true, key);
   } else if (result === "salah") {
     log(`❌ Salah (${after.find((a) => WRONG.test(a.text))?.text})`);
     wrong.set(key, [...tried, pickedTexts]);
+    recordResult(lesson, choices.map(c => c.text), pickedTexts, false, key);
     if (after.some((a) => /^coba lagi$/i.test(a.text))) {
       // Masih ada percobaan → baca teks feedback lengkap (gambar) buat petunjuk
       await readScreenIntoContext(frame, context, `feedback salah`);
     }
+  } else if (await dismissInvalid(frame)) {
+    // Kirim tanpa pilihan yang sah → jangan anggap terjawab; pilihan ini dihindari di percobaan berikut
+    log(`⚠ "Jawaban Tidak Valid" (pilihan: ${pickedTexts.join(" | ")}) → OK, jawab ulang`);
+    wrong.set(key, [...tried, pickedTexts]);
+    return;
   } else {
     log(`❔ Feedback nggak kebaca → anggap terjawab (jangan klik ulang opsi). Teks: ${JSON.stringify(after.map((a) => a.text).slice(0, 12)).slice(0, 300)}`);
     done.add(key);
@@ -539,7 +824,10 @@ async function openMenuItem(frame: Frame, items: Item[], visited: Set<string>, f
   if (menu.length < 2) return false;
   const menuKey = menu.map((m) => m.text).join("|");
   if (failed.has(menuKey)) return false;
-  const next = menu.find((i) => !visited.has(i.text));
+  // Urut sesuai NOMOR situasi, bukan urutan DOM (214 Praktikkan, 04.51: DOM "Situasi 1, Situasi 3, Situasi 2" → bot buka
+  // 1 lalu 3, konten langsung ke Hasil tanpa Situasi 2 → 66,66%, lulus 70%)
+  const num = (t: string) => Number(t.match(/\d+/)?.[0] ?? 99);
+  const next = [...menu].sort((a, b) => num(a.text) - num(b.text)).find((i) => !visited.has(i.text));
   if (!next) return false; // semua situasi sudah dikerjakan → boleh Next
   log(`Menu skenario → buka "${next.text.slice(0, 80)}" (${visited.size + 1}/${menu.length})`);
   await next.el.click({ force: true });
@@ -577,6 +865,8 @@ export async function runScorm(
   isDone: () => Promise<boolean>,
   stuckMs = 90_000,
   endMs = 15_000,
+  // false = jangan lewati video sama sekali (Praktikkan: pilihan skenario muncul di akhir video & faktanya ada di dialog)
+  allowSkip = true,
 ): Promise<"done" | "end" | "stuck"> {
   const wrong = new Map<string, string[][]>();
   const done = new Set<string>();
@@ -595,14 +885,30 @@ export async function runScorm(
   const menuFailed = new Set<string>(); // menu yang kliknya nggak berfungsi
   const triedDropdown = new Map<string, string[][]>(); // jawaban dropdown yang sudah salah
   let lastV = -1;
+  let seekTried = ""; // slide yang progress-nya sudah dicoba digeser ke ujung (lewati video)
   let vSince = Date.now(); // sejak kapan nilai progress nggak berubah
   // Teks cerita/skenario dari slide non-soal (mis. "Monica bekerja di SDM…") → konteks buat AI
   const context: string[] = [];
+  const narration = new Narration(); // CC / teks di layar selama video & audio diputar
 
+  let netResets = 0;
   while (true) {
     if (await contentExited(page)) {
       log("Konten keluar (konten sudah habis)");
       return "end";
+    }
+    // Dialog Moodle "Pemutar SCORM telah memutuskan bahwa koneksi Internet Anda tidak dapat diandalkan…" (243, 07.45):
+    // simpan progres ke server gagal (internet sempat putus). Dulu bot macet di sini. Sekarang: OK → tunggu → muat
+    // ulang halaman → aktivitas diulang dari awal (maks 2×; jawaban ✅ diambil lagi dari teramati.json).
+    if (await netDialog(page)) {
+      if (++netResets > 2) { log("✖ Koneksi ke server SCORM terus putus → item dilewati, cek internet lalu ulangi"); return "stuck"; }
+      log(`⚠ Koneksi ke server SCORM terputus, progres mungkin nggak tersimpan → muat ulang & ulangi aktivitas (${netResets}/2)`);
+      await sleep(10_000);
+      await page.reload().catch(() => {});
+      await sleep(4000);
+      done.clear(); wrong.clear(); context.length = 0;
+      lastChange = Date.now();
+      continue;
     }
     const frame = await getScormFrame(page);
     if (!frame) {
@@ -685,6 +991,7 @@ export async function runScorm(
         if (c.text.length > 60 && !/^(klik|pilih|silah?kan)\s/i.test(c.text) && !context.includes(c.text)) context.push(c.text);
       }
       if (context.length > 8) context.splice(0, context.length - 8);
+      await narration.tick(frame, textsKey);
     }
 
     let atEnd = false;
@@ -713,6 +1020,8 @@ export async function runScorm(
       await sleep(2000);
     } else if (await dismissFeedback(frame, items)) {
       // overlay feedback ditutup, baca ulang slide di putaran berikutnya
+    } else if (pik && (await dismissInvalid(frame))) {
+      log('Dialog "Jawaban Tidak Valid" masih terbuka → OK, baca ulang soal');
     } else if (!pik && (await clickHintIcon(frame, items, iconClicked, hintLogged, context, described, eachState))) {
       // ikon dari petunjuk "Klik ikon …" sudah diklik, baca ulang slide
     } else if (!pik && (await openMenuItem(frame, items, menuVisited, menuFailed))) {
@@ -732,7 +1041,8 @@ export async function runScorm(
       await clickNext(frame, "Konten minta SELANJUTNYA");
     } else if (pik) {
       if (!done.has(keyOf(items))) {
-        if (texts.some((t) => DROPDOWN_HINT.test(t) || /^down arrow icon/i.test(t))) await answerDropdown(frame, items, done, blocked, context, triedDropdown);
+        await narration.flush(context, frame);
+        if (texts.some((t) => DROPDOWN_HINT.test(t) || /^down arrow icon/i.test(t))) await answerDropdown(frame, items, done, blocked, context, triedDropdown, narration);
         else await answerPikirkan(frame, items, wrong, done, context);
       }
       else if (blocked.has(keyOf(items))) {
@@ -743,6 +1053,14 @@ export async function runScorm(
       // masih ada target "Klik pada setiap …" yang belum dibuka (mungkin ketutup popup) → JANGAN Next
     } else if (!pik && menuBlocked(items, menuVisited)) {
       // menu skenario belum beres & klik situasi gagal → tunggu manual, JANGAN Next
+    } else if (!finished && allowSkip && skipMedia() && prog.found && prog.v > 0 && !texts.some((t) => /kirim/i.test(t) || START_BTN.test(t))
+      && seekTried !== textsKey) {
+      // Lewati video/audio = geser progress ke UJUNG (sekali per slide), BUKAN klik Next. 235 Praktikkan (06.05):
+      // pilihan skenario muncul di akhir timeline tiap slide, Next aktif dari awal → dulu "Lewati → Next" 12× tanpa
+      // jawab apa pun → nilai 0%. Di ujung timeline soal/petunjuk tampil dan ditangani putaran berikutnya; Next baru
+      // diklik lewat cabang `finished`. Seek dikunci player → tunggu normal.
+      seekTried = textsKey;
+      await seekToEnd(frame);
     } else if (finished) {
       // Jangan klik Play di sini: di akhir timeline Play = putar ulang slide (loop tanpa akhir)
       if (await canNext(frame)) await clickNext(frame, "Slide selesai");
