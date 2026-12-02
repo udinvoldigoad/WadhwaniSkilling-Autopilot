@@ -164,8 +164,22 @@ async function runLesson(manual: Set<string>): Promise<{ opened: number; auto: n
     // dalam 4 dtk tanpa ngerjain apa-apa). Biarin konten sampai Hasil / keluar sendiri.
     // Centang dicek per NAMA item, bukan "item yang disorot": sorotan bisa nyangkut di item lain yang sudah ✔
     // (214 05.06: "✔ Pikirkan 2 tercentang" padahal belum)
-    const res = await runScorm(page, redo ? async () => false : async () => (await itemDone(page, name)) === true,
-      undefined, undefined, !/^praktikkan/i.test(name));
+    // Error di satu item (jawaban AI nggak valid, elemen basi) dulu menghentikan SELURUH sesi → kelihatan seperti "cuma
+    // satu pelajaran". Sekarang: coba sekali lagi, lalu lewati item ini. AI mati / browser ditutup tetap berhenti.
+    let res: Awaited<ReturnType<typeof runScorm>> | null = null;
+    for (let attempt = 1; attempt <= 2 && !res; attempt++) {
+      try {
+        res = await runScorm(page, redo ? async () => false : async () => (await itemDone(page, name)) === true,
+          undefined, undefined, !/^praktikkan/i.test(name));
+      } catch (e) {
+        if (e instanceof AiDownError || page.isClosed()) throw e;
+        const why = e instanceof Error ? e.message.split('\n')[0] : String(e);
+        if (attempt === 1 && !/AI mengulang/.test(why)) { log(`${name}: ${why.slice(0, 150)} → coba sekali lagi`); await sleep(2000); continue; }
+        await diagnose(page, name, `${why.slice(0, 150)} → dilewati, cek manual`);
+        break;
+      }
+    }
+    if (!res) continue;
     if (res === "done") { note(page.url(), name, 'terkonfirmasi'); log(`✔ ${name} tercentang`); }
     else if (res === "end") {
       // Centang nggak muncul di tempat; baru setelah pindah item / refresh → langsung lanjut
@@ -180,6 +194,8 @@ async function runLesson(manual: Set<string>): Promise<{ opened: number; auto: n
 async function goNextLesson(): Promise<boolean> {
   const btn = page.locator("button.arrow-btns", { hasText: "Pelajaran Selanjutnya" });
   const missing = async () => !(await btn.count()) || (await btn.first().isDisabled().catch(() => true));
+  // Perangkat baru (02-12 11.5x): langsung menyerah di detik yang sama setelah kuis/umpan balik → tunggu tombol dulu
+  for (let t = 0; t < 10 && (await missing()); t++) await sleep(1000);
   if (await missing()) {
     // 16.32: habis Berkolaborasi halaman masih di aktivitas kolaborasi (tanpa tombol) → buka Praktikkan dulu
     const opened = await clickItemByName(page, /^praktikkan$/i);
@@ -199,7 +215,12 @@ async function goNextLesson(): Promise<boolean> {
       checkpoint(page.url(), 'Modul berikutnya terbuka');
       return true;
     }
-    log('Tidak ada tujuan berikutnya yang terkonfirmasi');
+    // Recon: breadcrumb + tombol panah yang ada (dugaan: tampilan bagian, bukan tampilan pelajaran)
+    const crumbs = await page.locator('.breadcrum-text-sec p').allInnerTexts().catch(() => [] as string[]);
+    const arrows = await page.locator('button.arrow-btns').evaluateAll((els) =>
+      els.map((e) => `"${(e.textContent || '').trim()}"${(e as HTMLButtonElement).disabled ? ' (mati)' : ''}`)).catch(() => [] as string[]);
+    log(`[diag] pindah pelajaran: ${page.url()} breadcrumb=[${crumbs.join(' > ')}] tombol panah=[${arrows.join(', ')}]`);
+    log('✖ Pelajaran berikutnya nggak ketemu → buka pelajaran berikutnya di Chrome, lalu klik Lanjutkan');
     return false;
   }
   const from = page.url();

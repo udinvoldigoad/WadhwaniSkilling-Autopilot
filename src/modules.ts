@@ -8,6 +8,7 @@ export async function nextModule(page: Page): Promise<boolean> {
   if (!lesson) return false;
   const course = lesson.split('/course-lesson/')[0];
   const catalog = await page.context().newPage();
+  const no = (why: string) => { log(`[modul] gagal cari modul berikutnya: ${why}`); return false; };
   try {
     await catalog.goto(course);
     const modules = catalog.locator('button.accordion-trigger:visible');
@@ -18,18 +19,18 @@ export async function nextModule(page: Page): Promise<boolean> {
     for (const [i, text] of titles.entries()) {
       const title = text.replace(progress, '').trim();
       if (title && await page.getByText(title, {exact:true}).and(page.locator(':visible')).count()) {
-        if (current !== -1) return false;
+        if (current !== -1) return no(`judul modul cocok lebih dari satu (${title})`);
         current = i;
       }
     }
-    if (current < 0) return false;
+    if (current < 0) return no(`judul modul nggak ada di halaman pelajaran (${titles.length} modul di daftar)`);
     for (let i = current; i < titles.length; i++) {
       const m = titles[i].match(progress);
-      if (!m || +m[2] <= 0 || +m[1] > +m[2]) return false;
+      if (!m || +m[2] <= 0 || +m[1] > +m[2]) return no(`progres nggak kebaca: ${titles[i].replace(/\s+/g, ' ').slice(0, 100)}`);
       if (+m[1] === +m[2]) continue;
-      if (i === current) return false;
+      if (i === current) return no(`modul ini belum selesai: ${titles[i].replace(/\s+/g, ' ').slice(0, 100)}`);
       const trigger = modules.nth(i), id = await trigger.getAttribute('aria-controls');
-      if (!id) return false;
+      if (!id) return no('accordion tanpa aria-controls');
       if (await trigger.getAttribute('aria-expanded') !== 'true') await trigger.click();
       const panel = catalog.locator(`[id=${JSON.stringify(id)}]`);
       const links = panel.locator('a[href*="/course-lesson/"]:visible');
@@ -38,14 +39,14 @@ export async function nextModule(page: Page): Promise<boolean> {
         const row = link.locator('xpath=ancestor-or-self::*[self::li or contains(@class,"toc__children_container")][1]');
         if (await row.locator('.activityCheckIcon').count() || await link.locator('.activityCheckIcon').count()) continue;
         const target = lessonURL(await link.evaluate(a => (a as HTMLAnchorElement).href));
-        if (!target?.startsWith(course + '/course-lesson/') || target === lesson) return false;
+        if (!target?.startsWith(course + '/course-lesson/') || target === lesson) return no('tautan pelajaran nggak valid');
         await page.goto(target);
-        if (lessonURL(page.url()) !== target) return false;
+        if (lessonURL(page.url()) !== target) return no('halaman tujuan nggak terbuka');
         log(`[modul] Buka ${titles[i].replace(progress,'').trim()}`);
         return true;
       }
-      return false;
+      return no('nggak ada pelajaran yang belum selesai di modul berikutnya');
     }
-    return false;
-  } catch { return false; } finally { await catalog.close(); }
+    return no('semua modul sesudahnya sudah selesai');
+  } catch (e) { return no(String(e).split('\n')[0].slice(0, 150)); } finally { await catalog.close(); }
 }
