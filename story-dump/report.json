@@ -1,0 +1,2341 @@
+[
+ {
+  "plugin": "2156208",
+  "content": "11",
+  "courseId": "Compare Features and Benefits of Products & Services_Explore",
+  "projectId": "6eW0lBrVAOk",
+  "slideCount": 3,
+  "questions": []
+ },
+ {
+  "plugin": "2156216",
+  "content": "14",
+  "courseId": "Tipe-Tipe Kepribadian di Tempat Kerja - Melakukan",
+  "projectId": "5cdqx0TUdBf",
+  "slideCount": 13,
+  "questions": [
+   {
+    "slideId": "5crqpMqgqtR",
+    "title": "Pick One",
+    "slideFound": true,
+    "interactions": [
+     {
+      "type": "multiplechoice",
+      "lmsId": "FreeFormPickOne",
+      "lmstext": "Pick One",
+      "choices": [
+       {
+        "id": "choice_6WCGmcoDATs",
+        "text": null,
+        "label": "A 1"
+       },
+       {
+        "id": "choice_6BQq5G8d0lL",
+        "text": null,
+        "label": "C"
+       },
+       {
+        "id": "choice_6qI8v908hek",
+        "text": null,
+        "label": "B"
+       }
+      ],
+      "correct": [
+       {
+        "id": "6WCGmcoDATs",
+        "text": null
+       }
+      ]
+     }
+    ],
+    "texts": [],
+    "questionCandidates": []
+   },
+   {
+    "slideId": "6FlQKQJPJCV",
+    "title": "Pick One",
+    "slideFound": true,
+    "interactions": [
+     {
+      "type": "multiplechoice",
+      "lmsId": "FreeFormPickOne",
+      "lmstext": "Pick One",
+      "choices": [
+       {
+        "id": "choice_5eDS02u4eLw",
+        "text": null,
+        "label": "A 1"
+       },
+       {
+        "id": "choice_6ANqArFDIv1",
+        "text": null,
+        "label": "B 1"
+       },
+       {
+        "id": "choice_6p9eUgHJN2n",
+        "text": null,
+        "label": "C 1"
+       }
+      ],
+      "correct": [
+       {
+        "id": "5eDS02u4eLw",
+        "text": null
+       }
+      ]
+     }
+    ],
+    "texts": [],
+    "questionCandidates": []
+   },
+   {
+    "slideId": "5zmOAC19kxm",
+    "title": "Pick One",
+    "slideFound": true,
+    "interactions": [
+     {
+      "type": "multiplechoice",
+      "lmsId": "FreeFormPickOne",
+      "lmstext": "Pick One",
+      "choices": [
+       {
+        "id": "choice_6XO4D2086lh",
+        "text": null,
+        "label": "B"
+       },
+       {
+        "id": "choice_5iIWX5hHsrv",
+        "text": null,
+        "label": "C"
+       },
+       {
+        "id": "choice_6F2QhJGfSsl",
+        "text": null,
+        "label": "A"
+       }
+      ],
+      "correct": [
+       {
+        "id": "6F2QhJGfSsl",
+        "text": null
+       }
+      ]
+     }
+    ],
+    "texts": [],
+    "questionCandidates": []
+   },
+   {
+    "slideId": "61VqsZ7Ntcb",
+    "title": "Pick One",
+    "slideFound": true,
+    "interactions": [
+     {
+      "type": "multiplechoice",
+      "lmsId": "FreeFormPickOne",
+      "lmstext": "Pick One",
+      "choices": [
+       {
+        "id": "choice_6Y5TW7E853b",
+        "text": null,
+        "label": "A 1"
+       },
+       {
+        "id": "choice_6g7ZdXwRn3P",
+        "text": null,
+        "label": "C"
+       },
+       {
+        "id": "choice_6cU4AJxM4tp",
+        "text": null,
+        "label": "B"
+       }
+      ],
+      "correct": [
+       {
+        "id": "6Y5TW7E853b",
+        "text": null
+       }
+      ]
+     }
+    ],
+    "texts": [],
+    "questionCandidates": []
+   },
+   {
+    "slideId": "6rGujfolJgV",
+    "title": "Pick One",
+    "slideFound": true,
+    "interactions": [
+     {
+      "type": "multiplechoice",
+      "lmsId": "FreeFormPickOne",
+      "lmstext": "Pick One",
+      "choices": [
+       {
+        "id": "choice_5yJivA0XlSt",
+        "text": null,
+        "label": "A 1"
+       },
+       {
+        "id": "choice_5yGH5Kkth2N",
+        "text": null,
+        "label": "B 1"
+       },
+       {
+        "id": "choice_6aIOoPAPe3s",
+        "text": null,
+        "label": "C 1"
+       }
+      ],
+      "correct": [
+       {
+        "id": "5yJivA0XlSt",
+        "text": null
+       }
+      ]
+     }
+    ],
+    "texts": [],
+    "questionCandidates": []
+   }
+  ]
+ },
+ {
+  "plugin": "2156217",
+  "content": "11",
+  "courseId": "Personality Types at Work_Explore",
+  "projectId": "6a6Vb8izuaf",
+  "slideCount": 3,
+  "questions": []
+ },
+ {
+  "plugin": "2156223",
+  "content": "15",
+  "courseId": "Berkolaborasi Antarpihak - Melakukan",
+  "projectId": "6HYKF0NunhN",
+  "slideCount": 9,
+  "questions": [
+   {
+    "slideId": "6HYuTWt0HYR",
+    "title": "Pick Many",
+    "slideFound": true,
+    "interactions": [
+     {
+      "type": "multipleresponse",
+      "lmsId": "FreeFormPickMany",
+      "lmstext": "Pick Many",
+      "choices": [
+       {
+        "id": "choice_5zs7Tl5DIpH",
+        "text": null,
+        "label": "a"
+       },
+       {
+        "id": "choice_696rEf3cDAo",
+        "text": null,
+        "label": "b"
+       },
+       {
+        "id": "choice_6c26NgQovYD",
+        "text": null,
+        "label": "c"
+       },
+       {
+        "id": "choice_6KRu9k9M1dY",
+        "text": null,
+        "label": "d"
+       },
+       {
+        "id": "choice_5ie18DkQlbB",
+        "text": null,
+        "label": "e"
+       },
+       {
+        "id": "choice_6OHLYrqyAYo",
+        "text": null,
+        "label": "f"
+       },
+       {
+        "id": "choice_6hRqxZ4Kio0",
+        "text": null,
+        "label": "g"
+       }
+      ],
+      "correct": [
+       {
+        "id": "5zs7Tl5DIpH",
+        "text": null
+       },
+       {
+        "id": "696rEf3cDAo",
+        "text": null
+       },
+       {
+        "id": "6c26NgQovYD",
+        "text": null
+       },
+       {
+        "id": "6KRu9k9M1dY",
+        "text": null
+       },
+       {
+        "id": "5ie18DkQlbB",
+        "text": null
+       }
+      ]
+     }
+    ],
+    "texts": [],
+    "questionCandidates": []
+   },
+   {
+    "slideId": "63pph514Z8s",
+    "title": "Pick Many",
+    "slideFound": true,
+    "interactions": [
+     {
+      "type": "multipleresponse",
+      "lmsId": "FreeFormPickMany",
+      "lmstext": "Pick Many",
+      "choices": [
+       {
+        "id": "choice_6AGdFqe2PqL",
+        "text": null,
+        "label": "a"
+       },
+       {
+        "id": "choice_6Gbcd2e2AfW",
+        "text": null,
+        "label": "b"
+       },
+       {
+        "id": "choice_6p2BImZWVYf",
+        "text": null,
+        "label": "c"
+       },
+       {
+        "id": "choice_6mAx7s2eH1i",
+        "text": null,
+        "label": "f"
+       },
+       {
+        "id": "choice_5WyPyOaq0CQ",
+        "text": null,
+        "label": "e"
+       },
+       {
+        "id": "choice_6mtuQEy4MyX",
+        "text": null,
+        "label": "d"
+       },
+       {
+        "id": "choice_6DVsK6VuMIB",
+        "text": null,
+        "label": "g"
+       }
+      ],
+      "correct": [
+       {
+        "id": "6AGdFqe2PqL",
+        "text": null
+       },
+       {
+        "id": "6Gbcd2e2AfW",
+        "text": null
+       },
+       {
+        "id": "6p2BImZWVYf",
+        "text": null
+       },
+       {
+        "id": "5WyPyOaq0CQ",
+        "text": null
+       },
+       {
+        "id": "6mtuQEy4MyX",
+        "text": null
+       }
+      ]
+     }
+    ],
+    "texts": [],
+    "questionCandidates": []
+   },
+   {
+    "slideId": "5wFEY69pC6t",
+    "title": "Pick Many",
+    "slideFound": true,
+    "interactions": [
+     {
+      "type": "multipleresponse",
+      "lmsId": "FreeFormPickMany",
+      "lmstext": "Pick Many",
+      "choices": [
+       {
+        "id": "choice_5q1hu9Q9DOF",
+        "text": null,
+        "label": "a"
+       },
+       {
+        "id": "choice_62FAcxM3TXl",
+        "text": null,
+        "label": "h"
+       },
+       {
+        "id": "choice_5zyPorrNHcl",
+        "text": null,
+        "label": "c"
+       },
+       {
+        "id": "choice_6MB4vuX9zlw",
+        "text": null,
+        "label": "d"
+       },
+       {
+        "id": "choice_6DIRyFAC1HW",
+        "text": null,
+        "label": "e"
+       },
+       {
+        "id": "choice_62xvgqgysVF",
+        "text": null,
+        "label": "f"
+       },
+       {
+        "id": "choice_6TGrr9aR0jL",
+        "text": null,
+        "label": "g"
+       },
+       {
+        "id": "choice_5fpHtsZfK0K",
+        "text": null,
+        "label": "b"
+       }
+      ],
+      "correct": [
+       {
+        "id": "5q1hu9Q9DOF",
+        "text": null
+       },
+       {
+        "id": "5zyPorrNHcl",
+        "text": null
+       },
+       {
+        "id": "6MB4vuX9zlw",
+        "text": null
+       },
+       {
+        "id": "6DIRyFAC1HW",
+        "text": null
+       },
+       {
+        "id": "62xvgqgysVF",
+        "text": null
+       },
+       {
+        "id": "5fpHtsZfK0K",
+        "text": null
+       }
+      ]
+     }
+    ],
+    "texts": [],
+    "questionCandidates": []
+   }
+  ]
+ },
+ {
+  "plugin": "2156224",
+  "content": "11",
+  "courseId": "Collaborate Across Different Teams_Explore",
+  "projectId": "6q1qG1eJBPE",
+  "slideCount": 3,
+  "questions": []
+ },
+ {
+  "plugin": "2156231",
+  "content": "15",
+  "courseId": "Berkolaborasi untuk Mencapai Tujuan Bersama - Melakukan",
+  "projectId": "62WXHtiyXEw",
+  "slideCount": 9,
+  "questions": [
+   {
+    "slideId": "5crqpMqgqtR",
+    "title": "Pick One",
+    "slideFound": true,
+    "interactions": [
+     {
+      "type": "multiplechoice",
+      "lmsId": "FreeFormPickOne",
+      "lmstext": "Pick One",
+      "choices": [
+       {
+        "id": "choice_6WCGmcoDATs",
+        "text": null,
+        "label": "A 1"
+       },
+       {
+        "id": "choice_6BQq5G8d0lL",
+        "text": null,
+        "label": "B 1"
+       },
+       {
+        "id": "choice_6qI8v908hek",
+        "text": null,
+        "label": "C 1"
+       }
+      ],
+      "correct": [
+       {
+        "id": "6WCGmcoDATs",
+        "text": null
+       }
+      ]
+     }
+    ],
+    "texts": [],
+    "questionCandidates": []
+   },
+   {
+    "slideId": "6FlQKQJPJCV",
+    "title": "Pick One",
+    "slideFound": true,
+    "interactions": [
+     {
+      "type": "multiplechoice",
+      "lmsId": "FreeFormPickOne",
+      "lmstext": "Pick One",
+      "choices": [
+       {
+        "id": "choice_5eDS02u4eLw",
+        "text": null,
+        "label": "A 1"
+       },
+       {
+        "id": "choice_6ANqArFDIv1",
+        "text": null,
+        "label": "B 1"
+       },
+       {
+        "id": "choice_6p9eUgHJN2n",
+        "text": null,
+        "label": "C 1"
+       }
+      ],
+      "correct": [
+       {
+        "id": "5eDS02u4eLw",
+        "text": null
+       }
+      ]
+     }
+    ],
+    "texts": [],
+    "questionCandidates": []
+   },
+   {
+    "slideId": "5zmOAC19kxm",
+    "title": "Pick One",
+    "slideFound": true,
+    "interactions": [
+     {
+      "type": "multiplechoice",
+      "lmsId": "FreeFormPickOne",
+      "lmstext": "Pick One",
+      "choices": [
+       {
+        "id": "choice_6XO4D2086lh",
+        "text": null,
+        "label": "A 1"
+       },
+       {
+        "id": "choice_5iIWX5hHsrv",
+        "text": null,
+        "label": "B 1"
+       },
+       {
+        "id": "choice_6F2QhJGfSsl",
+        "text": null,
+        "label": "C 1"
+       }
+      ],
+      "correct": [
+       {
+        "id": "6XO4D2086lh",
+        "text": null
+       }
+      ]
+     }
+    ],
+    "texts": [],
+    "questionCandidates": []
+   }
+  ]
+ },
+ {
+  "plugin": "2156232",
+  "content": "11",
+  "courseId": "Berkolaborasi untuk Mencapai Tujuan Bersama - Eksplorasi",
+  "projectId": "5pNpuSG9ywU",
+  "slideCount": 3,
+  "questions": []
+ },
+ {
+  "plugin": "2156279",
+  "content": "18",
+  "courseId": "Proses Desain Pemikiran",
+  "projectId": "6O0wIDeC8QX",
+  "slideCount": 1,
+  "questions": [
+   {
+    "slideId": "5cjtztZlPNy",
+    "title": "THINK 2",
+    "slideFound": true,
+    "interactions": [
+     {
+      "type": "multipleresponse",
+      "lmsId": "FreeFormPickMany",
+      "lmstext": "Pick Many",
+      "choices": [
+       {
+        "id": "choice_68HfpNBJwCw",
+        "text": null,
+        "label": "Manajemen hubungan pelanggan"
+       },
+       {
+        "id": "choice_67ygLqNFpJV",
+        "text": null,
+        "label": "Survei pelanggan"
+       },
+       {
+        "id": "choice_62y3tE2S5Co",
+        "text": null,
+        "label": "Wawancara pelanggan"
+       },
+       {
+        "id": "choice_5mA5EJj2j2K",
+        "text": null,
+        "label": "Analisis perilaku pelanggan"
+       },
+       {
+        "id": "choice_6nvWjKOhVcG",
+        "text": null,
+        "label": "Analisis pesaing pelanggan"
+       }
+      ],
+      "correct": [
+       {
+        "id": "67ygLqNFpJV",
+        "text": null
+       },
+       {
+        "id": "62y3tE2S5Co",
+        "text": null
+       }
+      ]
+     }
+    ],
+    "texts": [],
+    "questionCandidates": []
+   }
+  ]
+ },
+ {
+  "plugin": "2156309",
+  "content": "15",
+  "courseId": "Pengantar Orientasi pada Hasil - Melakukan",
+  "projectId": "6qY7SvZZOjw",
+  "slideCount": 11,
+  "questions": [
+   {
+    "slideId": "5W660AbSxes",
+    "title": "Pick One",
+    "slideFound": true,
+    "interactions": [
+     {
+      "type": "multiplechoice",
+      "lmsId": "FreeFormPickOne",
+      "lmstext": "Pick One",
+      "choices": [
+       {
+        "id": "choice_6WQu3ho4qVA",
+        "text": null,
+        "label": "A"
+       },
+       {
+        "id": "choice_5jZK7tj2M1D",
+        "text": null,
+        "label": "B"
+       },
+       {
+        "id": "choice_65dewf1RZHF",
+        "text": null,
+        "label": "C"
+       },
+       {
+        "id": "choice_6XuCpXWnpf4",
+        "text": null,
+        "label": "D"
+       },
+       {
+        "id": "choice_5iANS5aY6Gf",
+        "text": null,
+        "label": "E"
+       }
+      ],
+      "correct": [
+       {
+        "id": "6WQu3ho4qVA",
+        "text": null
+       }
+      ]
+     }
+    ],
+    "texts": [],
+    "questionCandidates": []
+   },
+   {
+    "slideId": "6IW25k55PbE",
+    "title": "Pick One",
+    "slideFound": true,
+    "interactions": [
+     {
+      "type": "multiplechoice",
+      "lmsId": "FreeFormPickOne",
+      "lmstext": "Pick One",
+      "choices": [
+       {
+        "id": "choice_68t8gfRfbAd",
+        "text": null,
+        "label": "A"
+       },
+       {
+        "id": "choice_5wWBazxjdWT",
+        "text": null,
+        "label": "B"
+       },
+       {
+        "id": "choice_6YutwlB5tmP",
+        "text": null,
+        "label": "C"
+       },
+       {
+        "id": "choice_6LkCzm5DKqa",
+        "text": null,
+        "label": "D"
+       }
+      ],
+      "correct": [
+       {
+        "id": "6YutwlB5tmP",
+        "text": null
+       }
+      ]
+     }
+    ],
+    "texts": [],
+    "questionCandidates": []
+   },
+   {
+    "slideId": "5vri5Sh2CyT",
+    "title": "Pick One",
+    "slideFound": true,
+    "interactions": [
+     {
+      "type": "multiplechoice",
+      "lmsId": "FreeFormPickOne",
+      "lmstext": "Pick One",
+      "choices": [
+       {
+        "id": "choice_5qf9Ud5A8P6",
+        "text": null,
+        "label": "A"
+       },
+       {
+        "id": "choice_6lkJdnzfOyl",
+        "text": null,
+        "label": "B"
+       },
+       {
+        "id": "choice_6CTeWMNR199",
+        "text": null,
+        "label": "C"
+       },
+       {
+        "id": "choice_5jdEt9K2tXO",
+        "text": null,
+        "label": "D"
+       }
+      ],
+      "correct": [
+       {
+        "id": "5qf9Ud5A8P6",
+        "text": null
+       }
+      ]
+     }
+    ],
+    "texts": [],
+    "questionCandidates": []
+   },
+   {
+    "slideId": "6joSRkPZoYT",
+    "title": "Sequence Drop-down",
+    "slideFound": true,
+    "interactions": [
+     {
+      "type": "sequence",
+      "lmsId": "SequenceDropDown",
+      "lmstext": "Sequence Drop-down",
+      "choices": [
+       {
+        "id": "choice_60NGnySFmQH",
+        "text": null,
+        "label": "1"
+       },
+       {
+        "id": "choice_6V4LwHg0n0i",
+        "text": null,
+        "label": "4"
+       },
+       {
+        "id": "choice_65VrnbTv29X",
+        "text": null,
+        "label": "6"
+       },
+       {
+        "id": "choice_6ZgGGw0Busk",
+        "text": null,
+        "label": "2"
+       },
+       {
+        "id": "choice_68ribLdqFsv",
+        "text": null,
+        "label": "3"
+       },
+       {
+        "id": "choice_63xSfmIhWES",
+        "text": null,
+        "label": "5"
+       }
+      ],
+      "correct": [
+       {
+        "id": "60NGnySFmQH",
+        "text": null
+       },
+       {
+        "id": "6V4LwHg0n0i",
+        "text": null
+       },
+       {
+        "id": "65VrnbTv29X",
+        "text": null
+       },
+       {
+        "id": "6ZgGGw0Busk",
+        "text": null
+       },
+       {
+        "id": "68ribLdqFsv",
+        "text": null
+       },
+       {
+        "id": "63xSfmIhWES",
+        "text": null
+       }
+      ]
+     }
+    ],
+    "texts": [],
+    "questionCandidates": []
+   }
+  ]
+ },
+ {
+  "plugin": "2156310",
+  "content": "12",
+  "courseId": "Pengantar Orientasi pada Hasil - Eksplorasi",
+  "projectId": "6PaJaKtNwpo",
+  "slideCount": 3,
+  "questions": []
+ },
+ {
+  "plugin": "2156312",
+  "content": "14",
+  "courseId": "Pendekatan Berorientasi Hasil untuk Perencanaan Tugas yang Efektif",
+  "projectId": "6Q0RlXUykSy",
+  "slideCount": 4,
+  "questions": [
+   {
+    "slideId": "6dnCh2sJTOE",
+    "title": "Pick One",
+    "slideFound": true,
+    "interactions": [
+     {
+      "type": "multiplechoice",
+      "lmsId": "FreeFormPickOne",
+      "lmstext": "Pick One",
+      "choices": [
+       {
+        "id": "choice_68vbOTRDNhM",
+        "text": null,
+        "label": "Do"
+       },
+       {
+        "id": "choice_5YhLwnbV6uN",
+        "text": null,
+        "label": "Don't"
+       }
+      ],
+      "correct": [
+       {
+        "id": "68vbOTRDNhM",
+        "text": null
+       }
+      ]
+     }
+    ],
+    "texts": [],
+    "questionCandidates": []
+   },
+   {
+    "slideId": "63pj7vRcHoe",
+    "title": "Pick One",
+    "slideFound": true,
+    "interactions": [
+     {
+      "type": "multiplechoice",
+      "lmsId": "FreeFormPickOne",
+      "lmstext": "Pick One",
+      "choices": [
+       {
+        "id": "choice_6hSXTtNtSdn",
+        "text": null,
+        "label": "Do"
+       },
+       {
+        "id": "choice_5glnpsz4TSJ",
+        "text": null,
+        "label": "Don't"
+       }
+      ],
+      "correct": [
+       {
+        "id": "5glnpsz4TSJ",
+        "text": null
+       }
+      ]
+     }
+    ],
+    "texts": [],
+    "questionCandidates": []
+   },
+   {
+    "slideId": "6JODvtqK7V8",
+    "title": "Pick One",
+    "slideFound": true,
+    "interactions": [
+     {
+      "type": "multiplechoice",
+      "lmsId": "FreeFormPickOne",
+      "lmstext": "Pick One",
+      "choices": [
+       {
+        "id": "choice_6diCPuARHll",
+        "text": null,
+        "label": "Do"
+       },
+       {
+        "id": "choice_648ci40VqtI",
+        "text": null,
+        "label": "Don't"
+       }
+      ],
+      "correct": [
+       {
+        "id": "6diCPuARHll",
+        "text": null
+       }
+      ]
+     }
+    ],
+    "texts": [],
+    "questionCandidates": []
+   },
+   {
+    "slideId": "6VENGoQMpvX",
+    "title": "Pick One",
+    "slideFound": true,
+    "interactions": [
+     {
+      "type": "multiplechoice",
+      "lmsId": "FreeFormPickOne",
+      "lmstext": "Pick One",
+      "choices": [
+       {
+        "id": "choice_6bEQp3PZzBT",
+        "text": null,
+        "label": "Do"
+       },
+       {
+        "id": "choice_6YBChh5w1VQ",
+        "text": null,
+        "label": "Don't"
+       }
+      ],
+      "correct": [
+       {
+        "id": "6YBChh5w1VQ",
+        "text": null
+       }
+      ]
+     }
+    ],
+    "texts": [],
+    "questionCandidates": []
+   }
+  ]
+ },
+ {
+  "plugin": "2156315",
+  "content": "14",
+  "courseId": "Menerapkan Proses Orientasi pada Hasil untuk Mencapai Tujuan",
+  "projectId": "6jVuHx1Azxh",
+  "slideCount": 4,
+  "questions": [
+   {
+    "slideId": "5ud99AbnqQr",
+    "title": "Pick One",
+    "slideFound": true,
+    "interactions": [
+     {
+      "type": "multiplechoice",
+      "lmsId": "FreeFormPickOne",
+      "lmstext": "Pick One",
+      "choices": [
+       {
+        "id": "choice_6BWY1nYY9uX",
+        "text": null,
+        "label": "Do"
+       },
+       {
+        "id": "choice_5teQoyoiw0g",
+        "text": null,
+        "label": "Don't"
+       }
+      ],
+      "correct": [
+       {
+        "id": "6BWY1nYY9uX",
+        "text": null
+       }
+      ]
+     }
+    ],
+    "texts": [],
+    "questionCandidates": []
+   },
+   {
+    "slideId": "6JTHsOP07fg",
+    "title": "Pick One",
+    "slideFound": true,
+    "interactions": [
+     {
+      "type": "multiplechoice",
+      "lmsId": "FreeFormPickOne",
+      "lmstext": "Pick One",
+      "choices": [
+       {
+        "id": "choice_6ROjjrt5dWN",
+        "text": null,
+        "label": "Do"
+       },
+       {
+        "id": "choice_5paHQEUWcQN",
+        "text": null,
+        "label": "Don't"
+       }
+      ],
+      "correct": [
+       {
+        "id": "6ROjjrt5dWN",
+        "text": null
+       }
+      ]
+     }
+    ],
+    "texts": [],
+    "questionCandidates": []
+   },
+   {
+    "slideId": "6cJzMKJkLMN",
+    "title": "Pick One",
+    "slideFound": true,
+    "interactions": [
+     {
+      "type": "multiplechoice",
+      "lmsId": "FreeFormPickOne",
+      "lmstext": "Pick One",
+      "choices": [
+       {
+        "id": "choice_5jGaq7cAZzv",
+        "text": null,
+        "label": "Do"
+       },
+       {
+        "id": "choice_6QMwo4f9snT",
+        "text": null,
+        "label": "Don't"
+       }
+      ],
+      "correct": [
+       {
+        "id": "6QMwo4f9snT",
+        "text": null
+       }
+      ]
+     }
+    ],
+    "texts": [],
+    "questionCandidates": []
+   },
+   {
+    "slideId": "5iCy4OdEvvO",
+    "title": "Pick One",
+    "slideFound": true,
+    "interactions": [
+     {
+      "type": "multiplechoice",
+      "lmsId": "FreeFormPickOne",
+      "lmstext": "Pick One",
+      "choices": [
+       {
+        "id": "choice_69n2C0OLOL9",
+        "text": null,
+        "label": "Do"
+       },
+       {
+        "id": "choice_5fREJZGyW4Y",
+        "text": null,
+        "label": "Don't"
+       }
+      ],
+      "correct": [
+       {
+        "id": "5fREJZGyW4Y",
+        "text": null
+       }
+      ]
+     }
+    ],
+    "texts": [],
+    "questionCandidates": []
+   }
+  ]
+ },
+ {
+  "plugin": "2156317",
+  "content": "15",
+  "courseId": "Merencanakan Tugas untuk Mencapai Tujuan - Melakukan",
+  "projectId": "5c8Heuvwadb",
+  "slideCount": 10,
+  "questions": [
+   {
+    "slideId": "5VYBXehdSxf",
+    "title": "Pick One",
+    "slideFound": true,
+    "interactions": [
+     {
+      "type": "multiplechoice",
+      "lmsId": "FreeFormPickOne",
+      "lmstext": "Pick One",
+      "choices": [
+       {
+        "id": "choice_5vFILDNrY84",
+        "text": null,
+        "label": "A 1"
+       },
+       {
+        "id": "choice_6Dz1gS1a8fs",
+        "text": null,
+        "label": "B 1"
+       },
+       {
+        "id": "choice_5wBcQt05zkz",
+        "text": null,
+        "label": "C 1"
+       }
+      ],
+      "correct": [
+       {
+        "id": "5vFILDNrY84",
+        "text": null
+       }
+      ]
+     }
+    ],
+    "texts": [],
+    "questionCandidates": []
+   },
+   {
+    "slideId": "6G4otK9A07g",
+    "title": "Pick One",
+    "slideFound": true,
+    "interactions": [
+     {
+      "type": "multiplechoice",
+      "lmsId": "FreeFormPickOne",
+      "lmstext": "Pick One",
+      "choices": [
+       {
+        "id": "choice_6pSVpcWbbFr",
+        "text": null,
+        "label": "A 1"
+       },
+       {
+        "id": "choice_6Kfiz8TaQas",
+        "text": null,
+        "label": "B 1"
+       },
+       {
+        "id": "choice_69R789IKl0V",
+        "text": null,
+        "label": "C 1"
+       }
+      ],
+      "correct": [
+       {
+        "id": "6pSVpcWbbFr",
+        "text": null
+       }
+      ]
+     }
+    ],
+    "texts": [],
+    "questionCandidates": []
+   },
+   {
+    "slideId": "5riSuMB3ePs",
+    "title": "Pick One",
+    "slideFound": true,
+    "interactions": [
+     {
+      "type": "multiplechoice",
+      "lmsId": "FreeFormPickOne",
+      "lmstext": "Pick One",
+      "choices": [
+       {
+        "id": "choice_6jXXge5FuXe",
+        "text": null,
+        "label": "Picture 1"
+       },
+       {
+        "id": "choice_5rIv0DtfUOw",
+        "text": null,
+        "label": "Picture 2"
+       }
+      ],
+      "correct": [
+       {
+        "id": "6jXXge5FuXe",
+        "text": null
+       }
+      ]
+     }
+    ],
+    "texts": [],
+    "questionCandidates": []
+   },
+   {
+    "slideId": "6HQtYKJklGY",
+    "title": "Pick One",
+    "slideFound": true,
+    "interactions": [
+     {
+      "type": "multiplechoice",
+      "lmsId": "FreeFormPickOne",
+      "lmstext": "Pick One",
+      "choices": [
+       {
+        "id": "choice_6L4mCQkuXKE",
+        "text": null,
+        "label": "A 1"
+       },
+       {
+        "id": "choice_5YqJoueHL0O",
+        "text": null,
+        "label": "B 1"
+       },
+       {
+        "id": "choice_6V2rpoy9meJ",
+        "text": null,
+        "label": "C 1"
+       }
+      ],
+      "correct": [
+       {
+        "id": "6L4mCQkuXKE",
+        "text": null
+       }
+      ]
+     }
+    ],
+    "texts": [],
+    "questionCandidates": []
+   }
+  ]
+ },
+ {
+  "plugin": "2156318",
+  "content": "12",
+  "courseId": "Plan Tasks to Achieve Goals_Explore",
+  "projectId": "6PnDBdKhNMh",
+  "slideCount": 3,
+  "questions": []
+ },
+ {
+  "plugin": "2156321",
+  "content": "14",
+  "courseId": "Menjaga Kualitas  Kinerja Pekerjaan",
+  "projectId": "5zMT7Vz1Be9",
+  "slideCount": 2,
+  "questions": [
+   {
+    "slideId": "6PeLHdl6JUz",
+    "title": "Pick One - WF",
+    "slideFound": true,
+    "interactions": [
+     {
+      "type": "multiplechoice",
+      "lmsId": "FreeFormPickOne",
+      "lmstext": "Pick One",
+      "choices": [
+       {
+        "id": "choice_6IL7QDtmtlH",
+        "text": null,
+        "label": "A  1"
+       },
+       {
+        "id": "choice_5cxM59lWczx",
+        "text": null,
+        "label": "B 1"
+       },
+       {
+        "id": "choice_6ZD7NNr8Ppf",
+        "text": null,
+        "label": "C 1"
+       }
+      ],
+      "correct": [
+       {
+        "id": "6IL7QDtmtlH",
+        "text": null
+       }
+      ]
+     }
+    ],
+    "texts": [],
+    "questionCandidates": []
+   }
+  ]
+ },
+ {
+  "plugin": "2156323",
+  "content": "14",
+  "courseId": "Pentingnya Standar Kualitas dalam Kehidupan Pribadi dan Profesional",
+  "projectId": "5qlqaJGLfHX",
+  "slideCount": 2,
+  "questions": [
+   {
+    "slideId": "5r69CrUhBaR",
+    "title": "Pick One - WF",
+    "slideFound": true,
+    "interactions": [
+     {
+      "type": "multiplechoice",
+      "lmsId": "FreeFormPickOne",
+      "lmstext": "Pick One",
+      "choices": [
+       {
+        "id": "choice_6bZGX9yHV3P",
+        "text": null,
+        "label": "A  1"
+       },
+       {
+        "id": "choice_66p9LIcyJ34",
+        "text": null,
+        "label": "B 1"
+       },
+       {
+        "id": "choice_6QQ6dcMBbpT",
+        "text": null,
+        "label": "C 1"
+       }
+      ],
+      "correct": [
+       {
+        "id": "6QQ6dcMBbpT",
+        "text": null
+       }
+      ]
+     }
+    ],
+    "texts": [],
+    "questionCandidates": []
+   }
+  ]
+ },
+ {
+  "plugin": "2156325",
+  "content": "14",
+  "courseId": "Strategi Menjaga Kualitas",
+  "projectId": "5sDTMBO8KhT",
+  "slideCount": 2,
+  "questions": [
+   {
+    "slideId": "5lSoF1VjT5B",
+    "title": "Pick One - WF",
+    "slideFound": true,
+    "interactions": [
+     {
+      "type": "multiplechoice",
+      "lmsId": "FreeFormPickOne",
+      "lmstext": "Pick One",
+      "choices": [
+       {
+        "id": "choice_6EnQoi1vDOR",
+        "text": null,
+        "label": "A  1"
+       },
+       {
+        "id": "choice_5yRBUF8uLWq",
+        "text": null,
+        "label": "B 1"
+       },
+       {
+        "id": "choice_6DNcWUsb60n",
+        "text": null,
+        "label": "C 1"
+       }
+      ],
+      "correct": [
+       {
+        "id": "6DNcWUsb60n",
+        "text": null
+       }
+      ]
+     }
+    ],
+    "texts": [],
+    "questionCandidates": []
+   }
+  ]
+ },
+ {
+  "plugin": "2156327",
+  "content": "15",
+  "courseId": "Pengantar Kualitas Kerja - Melakukan",
+  "projectId": "6OeWDo3Tuv6",
+  "slideCount": 14,
+  "questions": [
+   {
+    "slideId": "5VYBXehdSxf",
+    "title": "Pick One",
+    "slideFound": true,
+    "interactions": [
+     {
+      "type": "multiplechoice",
+      "lmsId": "FreeFormPickOne",
+      "lmstext": "Pick One",
+      "choices": [
+       {
+        "id": "choice_5vFILDNrY84",
+        "text": null,
+        "label": "A 1"
+       },
+       {
+        "id": "choice_6Dz1gS1a8fs",
+        "text": null,
+        "label": "B 1"
+       },
+       {
+        "id": "choice_5wBcQt05zkz",
+        "text": null,
+        "label": "C 1"
+       }
+      ],
+      "correct": [
+       {
+        "id": "5vFILDNrY84",
+        "text": null
+       }
+      ]
+     }
+    ],
+    "texts": [],
+    "questionCandidates": []
+   },
+   {
+    "slideId": "6G4otK9A07g",
+    "title": "Pick One",
+    "slideFound": true,
+    "interactions": [
+     {
+      "type": "multiplechoice",
+      "lmsId": "FreeFormPickOne",
+      "lmstext": "Pick One",
+      "choices": [
+       {
+        "id": "choice_6pSVpcWbbFr",
+        "text": null,
+        "label": "A 1"
+       },
+       {
+        "id": "choice_6Kfiz8TaQas",
+        "text": null,
+        "label": "B 1"
+       },
+       {
+        "id": "choice_69R789IKl0V",
+        "text": null,
+        "label": "C 1"
+       }
+      ],
+      "correct": [
+       {
+        "id": "6pSVpcWbbFr",
+        "text": null
+       }
+      ]
+     }
+    ],
+    "texts": [],
+    "questionCandidates": []
+   },
+   {
+    "slideId": "5riSuMB3ePs",
+    "title": "Pick One",
+    "slideFound": true,
+    "interactions": [
+     {
+      "type": "multiplechoice",
+      "lmsId": "FreeFormPickOne",
+      "lmstext": "Pick One",
+      "choices": [
+       {
+        "id": "choice_6AyeIGWsn6p",
+        "text": null,
+        "label": "A 1"
+       },
+       {
+        "id": "choice_69JKPtsMmh5",
+        "text": null,
+        "label": "B 1"
+       },
+       {
+        "id": "choice_6PMcMY5GwJX",
+        "text": null,
+        "label": "C 1"
+       }
+      ],
+      "correct": [
+       {
+        "id": "6AyeIGWsn6p",
+        "text": null
+       }
+      ]
+     }
+    ],
+    "texts": [],
+    "questionCandidates": []
+   },
+   {
+    "slideId": "6Vx5uvtG3sB",
+    "title": "Pick Many",
+    "slideFound": true,
+    "interactions": [
+     {
+      "type": "multipleresponse",
+      "lmsId": "FreeFormPickMany",
+      "lmstext": "Pick Many",
+      "choices": [
+       {
+        "id": "choice_6mQ8cNIgmZg",
+        "text": null,
+        "label": "A"
+       },
+       {
+        "id": "choice_6WAzhVPOUtO",
+        "text": null,
+        "label": "B"
+       },
+       {
+        "id": "choice_5jKBBLA0mjW",
+        "text": null,
+        "label": "C"
+       },
+       {
+        "id": "choice_6T0IsdmLjs6",
+        "text": null,
+        "label": "D"
+       },
+       {
+        "id": "choice_5g4I76M7Rpt",
+        "text": null,
+        "label": "E"
+       },
+       {
+        "id": "choice_5jEmoGC8nUy",
+        "text": null,
+        "label": "F"
+       }
+      ],
+      "correct": [
+       {
+        "id": "6mQ8cNIgmZg",
+        "text": null
+       },
+       {
+        "id": "5jKBBLA0mjW",
+        "text": null
+       },
+       {
+        "id": "5g4I76M7Rpt",
+        "text": null
+       },
+       {
+        "id": "5jEmoGC8nUy",
+        "text": null
+       }
+      ]
+     }
+    ],
+    "texts": [],
+    "questionCandidates": []
+   }
+  ]
+ },
+ {
+  "plugin": "2156328",
+  "content": "12",
+  "courseId": "Introduction to Quality_Explore",
+  "projectId": "6fNghqdL5fX",
+  "slideCount": 3,
+  "questions": []
+ },
+ {
+  "plugin": "2156330",
+  "content": "15",
+  "courseId": "Memahami Kesalahan dan Dampaknya",
+  "projectId": "6UPcUxMH246",
+  "slideCount": 4,
+  "questions": [
+   {
+    "slideId": "6PeLHdl6JUz",
+    "title": "Pick One - WF",
+    "slideFound": true,
+    "interactions": [
+     {
+      "type": "multiplechoice",
+      "lmsId": "FreeFormPickOne",
+      "lmstext": "Pick One",
+      "choices": [
+       {
+        "id": "choice_6IL7QDtmtlH",
+        "text": null,
+        "label": "A  1"
+       },
+       {
+        "id": "choice_5cxM59lWczx",
+        "text": null,
+        "label": "B 1"
+       },
+       {
+        "id": "choice_6ZD7NNr8Ppf",
+        "text": null,
+        "label": "C 1"
+       }
+      ],
+      "correct": [
+       {
+        "id": "5cxM59lWczx",
+        "text": null
+       }
+      ]
+     }
+    ],
+    "texts": [],
+    "questionCandidates": []
+   },
+   {
+    "slideId": "6bDEjzNx1ok",
+    "title": "Pick One - WF",
+    "slideFound": true,
+    "interactions": [
+     {
+      "type": "multiplechoice",
+      "lmsId": "FreeFormPickOne",
+      "lmstext": "Pick One",
+      "choices": [
+       {
+        "id": "choice_5YgJHn5p2f1",
+        "text": null,
+        "label": "A  1"
+       },
+       {
+        "id": "choice_6QkEs6WPbhs",
+        "text": null,
+        "label": "B 1"
+       },
+       {
+        "id": "choice_6Q5c9MQjtm6",
+        "text": null,
+        "label": "C 1"
+       }
+      ],
+      "correct": [
+       {
+        "id": "5YgJHn5p2f1",
+        "text": null
+       }
+      ]
+     }
+    ],
+    "texts": [],
+    "questionCandidates": []
+   }
+  ]
+ },
+ {
+  "plugin": "2156332",
+  "content": "15",
+  "courseId": "Cara Menghindari Kesalahan",
+  "projectId": "5mW6lPBy019",
+  "slideCount": 4,
+  "questions": [
+   {
+    "slideId": "6CX2S5ABb9Z",
+    "title": "Pick One - WF",
+    "slideFound": true,
+    "interactions": [
+     {
+      "type": "multiplechoice",
+      "lmsId": "FreeFormPickOne",
+      "lmstext": "Pick One",
+      "choices": [
+       {
+        "id": "choice_5t96Vq9uTkz",
+        "text": null,
+        "label": "A  1"
+       },
+       {
+        "id": "choice_6fkTeIk4qW8",
+        "text": null,
+        "label": "B 1"
+       },
+       {
+        "id": "choice_6KTJCDalxN3",
+        "text": null,
+        "label": "C 1"
+       }
+      ],
+      "correct": [
+       {
+        "id": "6KTJCDalxN3",
+        "text": null
+       }
+      ]
+     }
+    ],
+    "texts": [],
+    "questionCandidates": []
+   },
+   {
+    "slideId": "6CrO1EQlUXs",
+    "title": "Pick One - WF",
+    "slideFound": true,
+    "interactions": [
+     {
+      "type": "multiplechoice",
+      "lmsId": "FreeFormPickOne",
+      "lmstext": "Pick One",
+      "choices": [
+       {
+        "id": "choice_6KL5QJzTXw9",
+        "text": null,
+        "label": "A  1"
+       },
+       {
+        "id": "choice_6bURNPs8mS9",
+        "text": null,
+        "label": "B 1"
+       },
+       {
+        "id": "choice_6qpW9SvcyD5",
+        "text": null,
+        "label": "C 1"
+       }
+      ],
+      "correct": [
+       {
+        "id": "6bURNPs8mS9",
+        "text": null
+       }
+      ]
+     }
+    ],
+    "texts": [],
+    "questionCandidates": []
+   }
+  ]
+ },
+ {
+  "plugin": "2156334",
+  "content": "15",
+  "courseId": "Memahami Dampak dari Kelalaian dalam Bekerja - Melakukan",
+  "projectId": "6WbYjrCtbmb",
+  "slideCount": 10,
+  "questions": [
+   {
+    "slideId": "6YQYvffuBdW",
+    "title": "Pick Many",
+    "slideFound": true,
+    "interactions": [
+     {
+      "type": "multipleresponse",
+      "lmsId": "FreeFormPickMany",
+      "lmstext": "Pick Many",
+      "choices": [
+       {
+        "id": "choice_5X7j8ujoYHO",
+        "text": null,
+        "label": "a 1"
+       },
+       {
+        "id": "choice_6gl379HwrTk",
+        "text": null,
+        "label": "b 1"
+       },
+       {
+        "id": "choice_5Vc1Yp9J9cC",
+        "text": null,
+        "label": "c 1"
+       },
+       {
+        "id": "choice_6OvWt09xYBC",
+        "text": null,
+        "label": "d 1"
+       },
+       {
+        "id": "choice_5V0VGTEvCRG",
+        "text": null,
+        "label": "e 1"
+       }
+      ],
+      "correct": [
+       {
+        "id": "5Vc1Yp9J9cC",
+        "text": null
+       },
+       {
+        "id": "6OvWt09xYBC",
+        "text": null
+       }
+      ]
+     }
+    ],
+    "texts": [],
+    "questionCandidates": []
+   },
+   {
+    "slideId": "6N6zTXwBxAw",
+    "title": "Pick One",
+    "slideFound": true,
+    "interactions": [
+     {
+      "type": "multiplechoice",
+      "lmsId": "FreeFormPickOne",
+      "lmstext": "Pick One",
+      "choices": [
+       {
+        "id": "choice_6IMKQb6BPct",
+        "text": null,
+        "label": "A 1"
+       },
+       {
+        "id": "choice_5lLNGnbVAcS",
+        "text": null,
+        "label": "B 1"
+       },
+       {
+        "id": "choice_5hy7rKCF3jp",
+        "text": null,
+        "label": "C 1"
+       }
+      ],
+      "correct": [
+       {
+        "id": "6IMKQb6BPct",
+        "text": null
+       }
+      ]
+     }
+    ],
+    "texts": [],
+    "questionCandidates": []
+   },
+   {
+    "slideId": "5t1IzTOdikY",
+    "title": "Pick One",
+    "slideFound": true,
+    "interactions": [
+     {
+      "type": "multiplechoice",
+      "lmsId": "FreeFormPickOne",
+      "lmstext": "Pick One",
+      "choices": [
+       {
+        "id": "choice_6eA3PKl5PGf",
+        "text": null,
+        "label": "A 1"
+       },
+       {
+        "id": "choice_5xXnDJImvnZ",
+        "text": null,
+        "label": "B 1"
+       },
+       {
+        "id": "choice_66GedvY5C7c",
+        "text": null,
+        "label": "C 1"
+       }
+      ],
+      "correct": [
+       {
+        "id": "6eA3PKl5PGf",
+        "text": null
+       }
+      ]
+     }
+    ],
+    "texts": [],
+    "questionCandidates": []
+   }
+  ]
+ },
+ {
+  "plugin": "2156335",
+  "content": "12",
+  "courseId": "Understand the Impact of Errors_Explore",
+  "projectId": "6C5uepD3i6C",
+  "slideCount": 3,
+  "questions": []
+ },
+ {
+  "plugin": "2156337",
+  "content": "15",
+  "courseId": "Pengantar Struktur Organisasi, Nilai, dan Budaya",
+  "projectId": "5apjF5pAae2",
+  "slideCount": 2,
+  "questions": [
+   {
+    "slideId": "6Tiuw6En6Pf",
+    "title": "Pick Many",
+    "slideFound": true,
+    "interactions": [
+     {
+      "type": "multipleresponse",
+      "lmsId": "FreeFormPickMany",
+      "lmstext": "Pick Many",
+      "choices": [
+       {
+        "id": "choice_5pBbm7ziVqD",
+        "text": null,
+        "label": "A 1"
+       },
+       {
+        "id": "choice_6G93xZXzhRE",
+        "text": null,
+        "label": "B 1"
+       },
+       {
+        "id": "choice_5rWAJIc02mD",
+        "text": null,
+        "label": "C 1"
+       },
+       {
+        "id": "choice_6mKCgw6x6bu",
+        "text": null,
+        "label": "D 1"
+       },
+       {
+        "id": "choice_6Y4U9RPjGd8",
+        "text": null,
+        "label": "E 1"
+       }
+      ],
+      "correct": [
+       {
+        "id": "5pBbm7ziVqD",
+        "text": null
+       },
+       {
+        "id": "6G93xZXzhRE",
+        "text": null
+       },
+       {
+        "id": "6mKCgw6x6bu",
+        "text": null
+       }
+      ]
+     }
+    ],
+    "texts": [],
+    "questionCandidates": []
+   },
+   {
+    "slideId": "5bBeShMvxss",
+    "title": "Pick One - WF",
+    "slideFound": true,
+    "interactions": [
+     {
+      "type": "multiplechoice",
+      "lmsId": "FreeFormPickOne",
+      "lmstext": "Pick One",
+      "choices": [
+       {
+        "id": "choice_6UURfIrn6h6",
+        "text": null,
+        "label": "A "
+       },
+       {
+        "id": "choice_6JPSQOpYlYj",
+        "text": null,
+        "label": "B"
+       },
+       {
+        "id": "choice_6EHSgMU6jyc",
+        "text": null,
+        "label": "C"
+       },
+       {
+        "id": "choice_6QbsmXXtF85",
+        "text": null,
+        "label": "D"
+       }
+      ],
+      "correct": [
+       {
+        "id": "6JPSQOpYlYj",
+        "text": null
+       }
+      ]
+     }
+    ],
+    "texts": [],
+    "questionCandidates": []
+   }
+  ]
+ },
+ {
+  "plugin": "2156339",
+  "content": "15",
+  "courseId": "Tipe-tipe Struktur Organisasi",
+  "projectId": "68VqyltqBuB",
+  "slideCount": 4,
+  "questions": [
+   {
+    "slideId": "6mGJpeXu8qp",
+    "title": "Pick One - WF",
+    "slideFound": true,
+    "interactions": [
+     {
+      "type": "multiplechoice",
+      "lmsId": "FreeFormPickOne",
+      "lmstext": "Pick One",
+      "choices": [
+       {
+        "id": "choice_5jkVFEQI9Ec",
+        "text": null,
+        "label": "A "
+       },
+       {
+        "id": "choice_6P8XXS6BCzV",
+        "text": null,
+        "label": "B"
+       },
+       {
+        "id": "choice_6ZWxQUVTgNN",
+        "text": null,
+        "label": "C"
+       },
+       {
+        "id": "choice_5wSCMp25sso",
+        "text": null,
+        "label": "D"
+       }
+      ],
+      "correct": [
+       {
+        "id": "5jkVFEQI9Ec",
+        "text": null
+       }
+      ]
+     }
+    ],
+    "texts": [],
+    "questionCandidates": []
+   }
+  ]
+ },
+ {
+  "plugin": "2156341",
+  "content": "16",
+  "courseId": "Struktur dan Nilai Organisasi - Melakukan",
+  "projectId": "6X9b6IoYuJW",
+  "slideCount": 17,
+  "questions": [
+   {
+    "slideId": "5crqpMqgqtR",
+    "title": "Pick One",
+    "slideFound": true,
+    "interactions": [
+     {
+      "type": "multiplechoice",
+      "lmsId": "FreeFormPickOne",
+      "lmstext": "Pick One",
+      "choices": [
+       {
+        "id": "choice_6WCGmcoDATs",
+        "text": null,
+        "label": "B"
+       },
+       {
+        "id": "choice_6BQq5G8d0lL",
+        "text": null,
+        "label": "A"
+       },
+       {
+        "id": "choice_6qI8v908hek",
+        "text": null,
+        "label": "C "
+       }
+      ],
+      "correct": [
+       {
+        "id": "6WCGmcoDATs",
+        "text": null
+       }
+      ]
+     }
+    ],
+    "texts": [],
+    "questionCandidates": []
+   },
+   {
+    "slideId": "5vMXW47Bb4q",
+    "title": "Pick One",
+    "slideFound": true,
+    "interactions": [
+     {
+      "type": "multiplechoice",
+      "lmsId": "FreeFormPickOne",
+      "lmstext": "Pick One",
+      "choices": [
+       {
+        "id": "choice_5tc14w299hh",
+        "text": null,
+        "label": "C"
+       },
+       {
+        "id": "choice_6nwL4c9d1sk",
+        "text": null,
+        "label": "A"
+       },
+       {
+        "id": "choice_66ZEXFR33BN",
+        "text": null,
+        "label": "B"
+       }
+      ],
+      "correct": [
+       {
+        "id": "5tc14w299hh",
+        "text": null
+       }
+      ]
+     }
+    ],
+    "texts": [],
+    "questionCandidates": []
+   },
+   {
+    "slideId": "6FlQKQJPJCV",
+    "title": "Pick One",
+    "slideFound": true,
+    "interactions": [
+     {
+      "type": "multiplechoice",
+      "lmsId": "FreeFormPickOne",
+      "lmstext": "Pick One",
+      "choices": [
+       {
+        "id": "choice_5eDS02u4eLw",
+        "text": null,
+        "label": "B"
+       },
+       {
+        "id": "choice_6ANqArFDIv1",
+        "text": null,
+        "label": "A"
+       },
+       {
+        "id": "choice_6p9eUgHJN2n",
+        "text": null,
+        "label": "C "
+       }
+      ],
+      "correct": [
+       {
+        "id": "5eDS02u4eLw",
+        "text": null
+       }
+      ]
+     }
+    ],
+    "texts": [],
+    "questionCandidates": []
+   },
+   {
+    "slideId": "5zmOAC19kxm",
+    "title": "Pick One",
+    "slideFound": true,
+    "interactions": [
+     {
+      "type": "multiplechoice",
+      "lmsId": "FreeFormPickOne",
+      "lmstext": "Pick One",
+      "choices": [
+       {
+        "id": "choice_6XO4D2086lh",
+        "text": null,
+        "label": "C"
+       },
+       {
+        "id": "choice_5iIWX5hHsrv",
+        "text": null,
+        "label": "A"
+       },
+       {
+        "id": "choice_6F2QhJGfSsl",
+        "text": null,
+        "label": "B"
+       }
+      ],
+      "correct": [
+       {
+        "id": "6XO4D2086lh",
+        "text": null
+       }
+      ]
+     }
+    ],
+    "texts": [],
+    "questionCandidates": []
+   },
+   {
+    "slideId": "5iWY5VQBDnd",
+    "title": "Pick One",
+    "slideFound": true,
+    "interactions": [
+     {
+      "type": "multiplechoice",
+      "lmsId": "FreeFormPickOne",
+      "lmstext": "Pick One",
+      "choices": [
+       {
+        "id": "choice_5zHGgvih9qe",
+        "text": null,
+        "label": "B"
+       },
+       {
+        "id": "choice_6ctASTQpk2c",
+        "text": null,
+        "label": "A"
+       },
+       {
+        "id": "choice_6Fi7aldjNpd",
+        "text": null,
+        "label": "C"
+       }
+      ],
+      "correct": [
+       {
+        "id": "5zHGgvih9qe",
+        "text": null
+       }
+      ]
+     }
+    ],
+    "texts": [],
+    "questionCandidates": []
+   },
+   {
+    "slideId": "6ffsbRBjqLF",
+    "title": "Pick One",
+    "slideFound": true,
+    "interactions": [
+     {
+      "type": "multiplechoice",
+      "lmsId": "FreeFormPickOne",
+      "lmstext": "Pick One",
+      "choices": [
+       {
+        "id": "choice_6rlrdWjpaKR",
+        "text": null,
+        "label": "C"
+       },
+       {
+        "id": "choice_6kQI7884Qbn",
+        "text": null,
+        "label": "A"
+       },
+       {
+        "id": "choice_5hBSY0c11s6",
+        "text": null,
+        "label": "B"
+       }
+      ],
+      "correct": [
+       {
+        "id": "6rlrdWjpaKR",
+        "text": null
+       }
+      ]
+     }
+    ],
+    "texts": [],
+    "questionCandidates": []
+   }
+  ]
+ },
+ {
+  "plugin": "2156342",
+  "content": "12",
+  "courseId": "Struktur dan Nilai Organisasi - Eksplorasi",
+  "projectId": "5Zbqq6rLzEt",
+  "slideCount": 3,
+  "questions": []
+ },
+ {
+  "plugin": "2156344",
+  "content": "15",
+  "courseId": "Memahami Nilai dan Keyakinan",
+  "projectId": "6HcVzQfFDQf",
+  "slideCount": 2,
+  "questions": []
+ }
+]

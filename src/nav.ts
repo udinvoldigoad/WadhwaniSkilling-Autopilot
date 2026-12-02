@@ -14,6 +14,26 @@ const REDO = new Set(
     .filter(Boolean),
 );
 
+// "Ulangi aktivitas ini" dari panel (REDO_ACTIVE=1): cuma item yang lagi aktif di pelajaran awal, sekali.
+// Beda dengan REDO (per nama, berlaku di SEMUA pelajaran → "Pikirkan 2" ikut diulang di tiap pelajaran).
+const REDO_ONCE = new Set<string>();
+const lessonOf = (page: Page) => new URL(page.url()).pathname.split("/course-lesson/")[1]?.split("/")[0] ?? "";
+
+/** Nama item yang sedang aktif (disorot) di sidebar, atau "" kalau nggak ada. */
+export async function activeItemName(page: Page) {
+  const it = page.locator(".toc__children_container.toc__is_active")
+    .or(page.locator(".toc__children_container").filter({ has: page.locator(".toc__is_active") })).first();
+  if (!(await it.count().catch(() => 0))) return "";
+  return itemName(it).catch(() => "");
+}
+
+/** Tandai item aktif di halaman ini untuk diulang sekali walau sudah tercentang. Return namanya. */
+export async function redoActiveItem(page: Page) {
+  const name = await activeItemName(page);
+  if (name) REDO_ONCE.add(`${lessonOf(page)}|${name}`);
+  return name;
+}
+
 /** `redo` = item sudah tercentang tapi dibuka ulang (REDO) → centang nggak boleh dipakai sebagai tanda selesai. */
 export type NavItem = { name: string; kind: "video" | "scorm" | "collaboration" | "feedback"; redo: boolean };
 
@@ -44,6 +64,29 @@ export async function expandLessonSections(page: Page) {
     await t.click({ timeout: 3000 }).catch(() => {});
     await sleep(600);
   }
+}
+
+/**
+ * Seperti `itemDone`, tapi kalau item nggak ada di DOM, buka bagian sidebar SATU PER SATU sampai ketemu.
+ * Accordion bagian saling menutup (225/228, 05.27: setelah refresh "1 item di DOM" → Pikirkan di Pra-Kelas nggak
+ * kebaca → "⚠ Masih belum tercentang" palsu walau expandLessonSections sudah dipanggil).
+ */
+export async function itemDoneAnySection(page: Page, name: string): Promise<boolean | null> {
+  const direct = await itemDone(page, name).catch(() => null);
+  if (direct !== null) return direct;
+  const triggers = page.locator("button.accordion-trigger").filter({ hasNotText: /Pelajaran.*Diselesaika/i });
+  const n = await triggers.count().catch(() => 0);
+  for (let s = 0; s < n; s++) {
+    const t = triggers.nth(s);
+    if (!(await t.isVisible().catch(() => false))) continue;
+    if ((await t.getAttribute("aria-expanded").catch(() => null)) !== "true") {
+      await t.click({ timeout: 3000 }).catch(() => {});
+      await sleep(700);
+    }
+    const r = await itemDone(page, name).catch(() => null);
+    if (r !== null) return r;
+  }
+  return null;
 }
 
 /** Cek centang item berdasarkan nama (null = item nggak kelihatan/ketemu). */
@@ -85,9 +128,14 @@ export async function openNextScormItem(
   skip: Set<string>,
   autoSeen: Set<string> = new Set(),
 ): Promise<NavItem | null> {
-  // Scan dulu yang sudah kelihatan, baru buka accordion kalau perlu
-  const first = await scanVisible(page, skip, autoSeen);
-  if (first) return first;
+  // Bagian dipindai BERURUTAN (Pra-Kelas → Di kelas → Pasca kelas). Dulu yang kelihatan dulu yang dipindai: Pasca kelas
+  // kebetulan terbuka → "Pelajari lebih lanjut" diklik sebelum Pikirkan 2 selesai → item nggak kebuka (dugaan: terkunci
+  // berurutan), konten Pikirkan 1 yang jalan & dicentang atas nama item lain (214, 05.02)
+  const triggersAll = page.locator("button.accordion-trigger").filter({ hasNotText: /Pelajaran.*Diselesaika/i });
+  if (!(await triggersAll.count())) {
+    const only = await scanVisible(page, skip, autoSeen); // tampilan tanpa accordion bagian
+    if (only) return only;
+  }
 
   const allItems = await page.locator(".toc__children_container").count();
   if (!allItems && !page.url().includes("/course-lesson/")) {
@@ -147,7 +195,8 @@ async function scanVisible(page: Page, skip: Set<string>, autoSeen: Set<string>)
     const supported = feedback || collaboration || AUTO_ICON.test(icon);
     if (supported) autoSeen.add(name);
     if (skip.has(name)) continue;
-    if (done && !REDO.has(name.toLowerCase())) continue;
+    const once = REDO_ONCE.delete(`${lesson}|${name}`);
+    if (done && !once && !REDO.has(name.toLowerCase())) continue;
     if (done) log(`Ulang (REDO): ${name} sudah tercentang tapi dibuka lagi`);
     if (!supported) {
       log(`Lewati (manual): ${name}`);
@@ -156,8 +205,32 @@ async function scanVisible(page: Page, skip: Set<string>, autoSeen: Set<string>)
     }
 
     log(`Buka item: ${name}`);
-    await it.locator(".toc-act-container").click();
-    await sleep(3000);
+    // Cek item yang aktif = yang diklik (210 03.48 & 214 05.02: klik item, yang kebuka tetap item lain). Dulu bot tetap
+    // jalan → ngerjain konten item lain & cek centang item aktif (yang sudah ✔) → item yang diklik dikira selesai.
+    // Sekarang: tunggu ≤6 dtk, klik ulang sekali; tetap beda → item dilewati, nggak dikerjakan atas nama yang salah.
+    // Tiap item punya URL sendiri (course-lesson/<pelajaran>/<item>). Sorotan saja nggak cukup: 214 05.06 sorotan pindah
+    // ke Pikirkan 2 tapi URL & konten tetap Pikirkan 1 → klik dianggap berhasil cuma kalau URL ikut berubah
+    // (atau item ini memang sudah yang terbuka sebelum diklik).
+    const wasActive = (await activeItemName(page)).trim() === name;
+    const urlBefore = page.url();
+    let active = "", moved = false;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      await it.locator(".toc-act-container").click().catch(() => {});
+      for (let t = 0; t < 12; t++) {
+        await sleep(500);
+        active = (await activeItemName(page)).trim();
+        moved = wasActive || page.url() !== urlBefore;
+        if (active === name && moved) break;
+      }
+      if (!active || (active === name && moved)) break; // item aktif nggak kebaca → anggap kebuka (perilaku lama)
+    }
+    if (active && (active !== name || !moved)) {
+      const why = active !== name ? `yang aktif tetap "${active}"` : "halaman/konten nggak berganti";
+      log(`⚠ Klik "${name}" tapi ${why} (2× dicoba) → dilewati. Mungkin terkunci sampai item sebelumnya selesai, perlu bantuan`);
+      skip.add(name);
+      continue;
+    }
+    await sleep(1500);
     return { name, kind: feedback ? "feedback" : collaboration ? "collaboration" : VIDEO_ICON.test(icon) ? "video" : "scorm", redo: done };
   }
   return null;

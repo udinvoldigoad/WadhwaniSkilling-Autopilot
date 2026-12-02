@@ -64,6 +64,10 @@
 <body>
 <main>
   <h1><span id="brand">Asisten Belajar</span> <span id="pill" class="pill">Memuat…</span><button id="compact" aria-expanded="true" aria-controls="session" hidden>Ringkas</button></h1>
+  <div class="row" id="configRow">
+    <button id="aiSettings" type="button">Pengaturan AI</button>
+    <span id="aiStatus" class="sub" role="status">Memeriksa konfigurasi…</span>
+  </div>
 
   <section class="card" id="session">
     <div id="now" class="now" role="status">Menghubungkan panel…</div>
@@ -201,6 +205,26 @@ $("resume").onclick = () => start("resume");
 $("choose").onclick = () => start("choose");
 $("stop").onclick = () => { if (confirm("Hentikan bot sekarang? Soal yang sedang dikerjakan bisa terpotong.")) post("/api/stop"); };
 $("enter").onclick = () => post("/api/enter");
+$("aiSettings").onclick = () => {
+  const settings = window.open("/settings", "wadhwani-ai-settings", "popup,width=500,height=700,resizable=yes");
+  if (!settings) $("aiStatus").textContent = "Izinkan popup untuk membuka pengaturan AI.";
+  else settings.focus();
+};
+
+async function refreshAiStatus() {
+  try {
+    const response = await fetch("/api/config", { cache: "no-store" });
+    if (!response.ok) throw new Error("status");
+    const config = await response.json();
+    $("aiStatus").textContent = config.ready ? "AI siap" : "AI perlu disiapkan";
+  } catch {
+    $("aiStatus").textContent = "Pengaturan AI tidak terbaca";
+  }
+}
+window.addEventListener("message", (event) => {
+  if (event.origin === location.origin && event.data?.type === "wadhwani-ai-config-saved") refreshAiStatus();
+});
+window.addEventListener("focus", refreshAiStatus);
 
 async function start(mode) {
   $("startErr").hidden = true;
@@ -226,6 +250,7 @@ function connect() {
   es.onerror = () => { online = false; render(); };
 }
 connect();
+refreshAiStatus();
 setInterval(render, 5000);
 </script>
 </body>

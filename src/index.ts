@@ -5,7 +5,7 @@ import { runScorm } from "./scorm.js";
 import { runFeedback } from "./feedback.js";
 import { runAssessment } from "./quiz.js";
 import { runCollaboration } from "./collaboration.js";
-import { activeItemDone, clickItemByName, expandLessonSections, itemDone, openNextScormItem } from "./nav.js";
+import { clickItemByName, expandLessonSections, itemDone, itemDoneAnySection, openNextScormItem, redoActiveItem } from "./nav.js";
 import { LOG_FILE, log, sleep } from "./log.js";
 import { AiDownError, checkAi } from "./ai.js";
 import { checkpoint, diagnose, note, recap, resumeURL } from './session.js';
@@ -33,10 +33,28 @@ page.on("close", () => {
   log("Browser ditutup → berhenti");
   process.exit(0);
 });
-await page.goto("https://skilling.wadhwanifoundation.org/id/home");
+// "Ulangi aktivitas ini" (panel): pakai halaman yang lagi dibuka pengguna, item aktif diulang walau tercentang
+const REDO_ACTIVE = process.env.REDO_ACTIVE === '1';
+// Lanjutkan dari panel saat Chrome SUDAH di halaman pelajaran (pengguna mengarahkan sendiri) → pakai halaman itu,
+// jangan balik ke beranda + checkpoint (214, 05.05: pengguna buka Pikirkan 1, bot malah ke posisi tersimpan)
+const HERE = !REDO_ACTIVE && !process.env.START_URL && process.env.RESUME !== '0' && page.url().includes("/course-lesson/");
+if (!REDO_ACTIVE && !HERE) await page.goto("https://skilling.wadhwanifoundation.org/id/home");
 
-const START_URL = process.env.START_URL || (process.env.RESUME !== '0' && resumeURL());
-if (START_URL) {
+const START_URL = !REDO_ACTIVE && !HERE && (process.env.START_URL || (process.env.RESUME !== '0' && resumeURL()));
+if (HERE) {
+  log(`Mulai dari halaman pelajaran yang sedang terbuka (${new URL(page.url()).pathname.split("/course-lesson/")[1]})`);
+} else if (REDO_ACTIVE) {
+  if (!page.url().includes("/course-lesson/")) {
+    log('✖ Buka dulu aktivitas yang mau diulang (halaman pelajaran, item disorot di sidebar), lalu klik "Ulangi aktivitas ini" lagi');
+    process.exit(1);
+  }
+  const name = await redoActiveItem(page);
+  if (!name) {
+    log('✖ Aktivitas yang terbuka nggak ketemu di sidebar. Klik dulu aktivitasnya di sidebar, lalu coba lagi');
+    process.exit(1);
+  }
+  log(`Ulangi aktivitas yang terbuka: ${name}`);
+} else if (START_URL) {
   // Mode tanpa interaksi: langsung buka halaman pelajaran (sama kayak ngetik URL di address bar)
   await page.goto(START_URL);
   await page.locator(".toc__children_container").first().waitFor({ timeout: 30_000 }).catch(() => {});
@@ -71,9 +89,9 @@ async function runLesson(manual: Set<string>): Promise<{ opened: number; auto: n
   let opened = 0;
   const autoSeen = new Set<string>();
 
-  const checkPending = async (when: string) => {
+  const checkPending = async (when: string, allSections = false) => {
     for (const [name, t0] of pending) {
-      if (await itemDone(page, name).catch(() => null)) {
+      if (await (allSections ? itemDoneAnySection(page, name) : itemDone(page, name)).catch(() => null)) {
         log(`[centang] ${name} tercentang ${when}, ${Math.round((Date.now() - t0) / 1000)} detik kemudian`);
         pending.delete(name);
         note(page.url(), name, 'terkonfirmasi');
@@ -96,7 +114,7 @@ async function runLesson(manual: Set<string>): Promise<{ opened: number; auto: n
         await page.locator(".toc__children_container").first().waitFor({ timeout: 20_000 }).catch(() => {});
         await sleep(2000);
         await expandLessonSections(page); // item di bagian tertutup nggak ada di DOM
-        await checkPending("setelah refresh");
+        await checkPending("setelah refresh", true);
       }
       if (pending.size) log(`⚠ Masih belum tercentang: ${[...pending.keys()].join(", ")} → cek manual`);
       const post = page.locator('button.accordion-trigger:visible').filter({ hasText: /^\s*pasca[\s-]+kelas/i }).first();
@@ -144,7 +162,10 @@ async function runLesson(manual: Set<string>): Promise<{ opened: number; auto: n
 
     // Item REDO sudah tercentang dari awal → jangan pakai centang sebagai tanda selesai (11.59: langsung "done"
     // dalam 4 dtk tanpa ngerjain apa-apa). Biarin konten sampai Hasil / keluar sendiri.
-    const res = await runScorm(page, redo ? async () => false : () => activeItemDone(page));
+    // Centang dicek per NAMA item, bukan "item yang disorot": sorotan bisa nyangkut di item lain yang sudah ✔
+    // (214 05.06: "✔ Pikirkan 2 tercentang" padahal belum)
+    const res = await runScorm(page, redo ? async () => false : async () => (await itemDone(page, name)) === true,
+      undefined, undefined, !/^praktikkan/i.test(name));
     if (res === "done") { note(page.url(), name, 'terkonfirmasi'); log(`✔ ${name} tercentang`); }
     else if (res === "end") {
       // Centang nggak muncul di tempat; baru setelah pindah item / refresh → langsung lanjut

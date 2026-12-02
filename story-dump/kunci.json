@@ -1,0 +1,512 @@
+{
+ "5crqpMqgqtR": {
+  "course": "Struktur dan Nilai Organisasi - Melakukan",
+  "type": "multiplechoice",
+  "correct": [
+   {
+    "pos": null,
+    "text": "Neil tampak antusias dan bersemangat untuk belajar."
+   }
+  ]
+ },
+ "6FlQKQJPJCV": {
+  "course": "Struktur dan Nilai Organisasi - Melakukan",
+  "type": "multiplechoice",
+  "correct": [
+   {
+    "pos": null,
+    "text": "Neil tampaknya sangat banyak akal dan seorang pemain tim. Dia berkolaborasi dengan timnya untuk menyelesaikan pekerjaan tepat waktu."
+   }
+  ]
+ },
+ "5zmOAC19kxm": {
+  "course": "Struktur dan Nilai Organisasi - Melakukan",
+  "type": "multiplechoice",
+  "correct": [
+   {
+    "pos": null,
+    "text": "Neil mungkin memiliki beberapa masalah lain yang terjadi dalam hidupnya. Lebih baik membiarkannya sendiri."
+   }
+  ]
+ },
+ "61VqsZ7Ntcb": {
+  "course": "Tipe-Tipe Kepribadian di Tempat Kerja - Melakukan",
+  "type": "multiplechoice",
+  "correct": [
+   {
+    "pos": null,
+    "text": "Neil tampak tidak profesional dan kurang memiliki keterampilan manajemen waktu. Dia harus menemukan keseimbangan antara kehidupan pribadi dan profesionalnya."
+   }
+  ]
+ },
+ "6rGujfolJgV": {
+  "course": "Tipe-Tipe Kepribadian di Tempat Kerja - Melakukan",
+  "type": "multiplechoice",
+  "correct": [
+   {
+    "pos": null,
+    "text": "Neil tampaknya sadar diri dan juga sudah menjamin bahwa dia tidak akan mengulanginya lagi."
+   }
+  ]
+ },
+ "6HYuTWt0HYR": {
+  "course": "Berkolaborasi Antarpihak - Melakukan",
+  "type": "multipleresponse",
+  "correct": [
+   {
+    "pos": null,
+    "text": "Berbicara dengan Neil untuk memahami perspektifnya."
+   },
+   {
+    "pos": null,
+    "text": "Membantu Neil memahami pentingnya memercayai kemampuan orang lain"
+   },
+   {
+    "pos": null,
+    "text": "Meminta Kris dan Sophie untuk menyelesaikan pekerjaan mereka tepat waktu."
+   },
+   {
+    "pos": null,
+    "text": "Meminta Kris dan Sophie untuk membagikan status pekerjaan mereka dengan Neil setiap hari."
+   },
+   {
+    "pos": null,
+    "text": "Meminta mereka bertiga untuk saling berkomunikasi."
+   }
+  ]
+ },
+ "63pph514Z8s": {
+  "course": "Berkolaborasi Antarpihak - Melakukan",
+  "type": "multipleresponse",
+  "correct": [
+   {
+    "pos": null,
+    "text": "Berbicara dengan anggota tim dari semua departemen untuk memahami sudut pandang mereka."
+   },
+   {
+    "pos": null,
+    "text": "Berbicara dengan Ron untuk memahami perspektifnya"
+   },
+   {
+    "pos": null,
+    "text": "Membantu Ron memahami pentingnya memberikan apresiasi kepada orang lain atas kontribusi mereka."
+   },
+   {
+    "pos": null,
+    "text": "Meminta semua anggota tim untuk menjaga komunikasi terbuka dan saling membagikan informasi."
+   },
+   {
+    "pos": null,
+    "text": "Meminta Ron untuk menulis surel kepada manajemen senior untuk memberikan apresiasi kepada semua pihak yang telah membantunya menyelesaikan tugas dengan baik."
+   }
+  ]
+ },
+ "5wFEY69pC6t": {
+  "course": "Berkolaborasi Antarpihak - Melakukan",
+  "type": "multipleresponse",
+  "correct": [
+   {
+    "pos": null,
+    "text": "Meminta maaf kepada pelanggan atas ketidaknyamanannya."
+   },
+   {
+    "pos": null,
+    "text": "Meminta Ajay untuk mempercepat pengiriman dan memastikan alamat pengirimannya benar."
+   },
+   {
+    "pos": null,
+    "text": "Meminta tim untuk saling membagikan informasi penting."
+   },
+   {
+    "pos": null,
+    "text": "Memberi pengertian pada Jose dan Ajay tentang pentingnya mencapai tujuan tim."
+   },
+   {
+    "pos": null,
+    "text": "Meminta Jose untuk menghubungi pelanggan dan memberitahunya tanggal serta waktu pasti untuk pengiriman produk."
+   },
+   {
+    "pos": null,
+    "text": "Meminta Jose untuk memantau status pengiriman produk yang sebenarnya."
+   }
+  ]
+ },
+ "5cjtztZlPNy": {
+  "course": "Proses Desain Pemikiran",
+  "type": "multipleresponse",
+  "correct": [
+   {
+    "pos": null,
+    "text": "Survei pelanggan"
+   },
+   {
+    "pos": null,
+    "text": "Wawancara pelanggan"
+   }
+  ]
+ },
+ "5W660AbSxes": {
+  "course": "Pengantar Orientasi pada Hasil - Melakukan",
+  "type": "multiplechoice",
+  "correct": [
+   {
+    "pos": null,
+    "text": "Saya harus mengumpulkan sekitar Rp10.000.000 dalam 7 hari."
+   }
+  ]
+ },
+ "6IW25k55PbE": {
+  "course": "Pengantar Orientasi pada Hasil - Melakukan",
+  "type": "multiplechoice",
+  "correct": [
+   {
+    "pos": null,
+    "text": "Saya harus memastikan diri dapat mengumpulkan tepat Rp10.000.000, atau jika bisa lebih, dari para donatur dalam 7 hari."
+   }
+  ]
+ },
+ "5vri5Sh2CyT": {
+  "course": "Pengantar Orientasi pada Hasil - Melakukan",
+  "type": "multiplechoice",
+  "correct": [
+   {
+    "pos": null,
+    "text": "Saya akan menelepon setiap donatur, menjelaskan tujuan, dan menanyakan jumlah peserta yang akan hadir berikut nilai kontribusi mereka, serta menargetkan pengumpulan Rp3.000.000  per hari di sore hari."
+   }
+  ]
+ },
+ "6joSRkPZoYT": {
+  "course": "Pengantar Orientasi pada Hasil - Melakukan",
+  "type": "sequence",
+  "correct": [
+   {
+    "pos": null,
+    "text": "1             4             6             2             3             5"
+   },
+   {
+    "pos": null,
+    "text": "1             4             6             2             3             5"
+   },
+   {
+    "pos": null,
+    "text": "1             4             6             2             3             5"
+   },
+   {
+    "pos": null,
+    "text": "1             4             6             2             3             5"
+   },
+   {
+    "pos": null,
+    "text": "1             4             6             2             3             5"
+   },
+   {
+    "pos": null,
+    "text": "1             4             6             2             3             5"
+   }
+  ]
+ },
+ "6dnCh2sJTOE": {
+  "course": "Pendekatan Berorientasi Hasil untuk Perencanaan Tugas yang Efektif",
+  "type": "multiplechoice",
+  "correct": [
+   {
+    "pos": null,
+    "text": "Lakukan"
+   }
+  ]
+ },
+ "63pj7vRcHoe": {
+  "course": "Pendekatan Berorientasi Hasil untuk Perencanaan Tugas yang Efektif",
+  "type": "multiplechoice",
+  "correct": [
+   {
+    "pos": null,
+    "text": "Jangan Lakukan"
+   }
+  ]
+ },
+ "6JODvtqK7V8": {
+  "course": "Pendekatan Berorientasi Hasil untuk Perencanaan Tugas yang Efektif",
+  "type": "multiplechoice",
+  "correct": [
+   {
+    "pos": null,
+    "text": "Lakukan"
+   }
+  ]
+ },
+ "6VENGoQMpvX": {
+  "course": "Pendekatan Berorientasi Hasil untuk Perencanaan Tugas yang Efektif",
+  "type": "multiplechoice",
+  "correct": [
+   {
+    "pos": null,
+    "text": "Jangan Lakukan"
+   }
+  ]
+ },
+ "5ud99AbnqQr": {
+  "course": "Menerapkan Proses Orientasi pada Hasil untuk Mencapai Tujuan",
+  "type": "multiplechoice",
+  "correct": [
+   {
+    "pos": null,
+    "text": "Lakukan"
+   }
+  ]
+ },
+ "6JTHsOP07fg": {
+  "course": "Menerapkan Proses Orientasi pada Hasil untuk Mencapai Tujuan",
+  "type": "multiplechoice",
+  "correct": [
+   {
+    "pos": null,
+    "text": "Lakukan"
+   }
+  ]
+ },
+ "6cJzMKJkLMN": {
+  "course": "Menerapkan Proses Orientasi pada Hasil untuk Mencapai Tujuan",
+  "type": "multiplechoice",
+  "correct": [
+   {
+    "pos": null,
+    "text": "Jangan Lakukan"
+   }
+  ]
+ },
+ "5iCy4OdEvvO": {
+  "course": "Menerapkan Proses Orientasi pada Hasil untuk Mencapai Tujuan",
+  "type": "multiplechoice",
+  "correct": [
+   {
+    "pos": null,
+    "text": "Jangan Lakukan"
+   }
+  ]
+ },
+ "5VYBXehdSxf": {
+  "course": "Pengantar Kualitas Kerja - Melakukan",
+  "type": "multiplechoice",
+  "correct": [
+   {
+    "pos": null,
+    "text": "Saya harus menyelesaikan laporan kantor pada hari Jumat sore dan tugas kuliah pada hari Sabtu siang."
+   }
+  ]
+ },
+ "6G4otK9A07g": {
+  "course": "Pengantar Kualitas Kerja - Melakukan",
+  "type": "multiplechoice",
+  "correct": [
+   {
+    "pos": null,
+    "text": "Saya harus menghubungi keempat kantor lainnya untuk pengumpulan data, lalu menyusun data yang telah dikumpulkan untuk  menyelesaikan  laporan. Saya harus menyelesaikan 10 bab tersisa untuk menyelesaikan tugas kuliah."
+   }
+  ]
+ },
+ "5riSuMB3ePs": {
+  "course": "Pengantar Kualitas Kerja - Melakukan",
+  "type": "multiplechoice",
+  "correct": [
+   {
+    "pos": null,
+    "text": null
+   }
+  ]
+ },
+ "6HQtYKJklGY": {
+  "course": "Merencanakan Tugas untuk Mencapai Tujuan - Melakukan",
+  "type": "multiplechoice",
+  "correct": [
+   {
+    "pos": null,
+    "text": "Dalam 3 hari berikutnya, saya perlu membaca setidaknya 3 bab setiap hari guna menyelesaikan 8 bab untuk tugas kuliah."
+   }
+  ]
+ },
+ "6PeLHdl6JUz": {
+  "course": "Memahami Kesalahan dan Dampaknya",
+  "type": "multiplechoice",
+  "correct": [
+   {
+    "pos": null,
+    "text": "Dia seharusnya pulang tepat waktu dan memberi tahu manajernya bahwa dia telah mencapai target, walaupun sebenarnya belum."
+   }
+  ]
+ },
+ "5r69CrUhBaR": {
+  "course": "Pentingnya Standar Kualitas dalam Kehidupan Pribadi dan Profesional",
+  "type": "multiplechoice",
+  "correct": [
+   {
+    "pos": null,
+    "text": "Omar sebaiknya pergi ke toko terdekat dan membeli bahan yang tidak ada itu. Barulah dia bisa membuat kue."
+   }
+  ]
+ },
+ "5lSoF1VjT5B": {
+  "course": "Strategi Menjaga Kualitas",
+  "type": "multiplechoice",
+  "correct": [
+   {
+    "pos": null,
+    "text": "Omar harus menunda pertemuan makan malam setengah jam dan memastikan bahwa laporan ditulis dengan data yang benar."
+   }
+  ]
+ },
+ "6Vx5uvtG3sB": {
+  "course": "Pengantar Kualitas Kerja - Melakukan",
+  "type": "multipleresponse",
+  "correct": [
+   {
+    "pos": null,
+    "text": "Seharusnya saya fokus dan tidak terganggu oleh panggilan Fatima. ​"
+   },
+   {
+    "pos": null,
+    "text": "Seharusnya saya fokus membuat kue daripada berbicara di telepon dengan Fatima.​"
+   },
+   {
+    "pos": null,
+    "text": "Seharusnya saya memberi tahu Fatima dengan sopan bahwa saya sedang membuat kue dan akan meneleponnya kembali nanti.​"
+   },
+   {
+    "pos": null,
+    "text": "Seharusnya saya memeriksa resep dengan cermat sebelum memasukkan adonan kue ke dalam oven.​"
+   }
+  ]
+ },
+ "6bDEjzNx1ok": {
+  "course": "Memahami Kesalahan dan Dampaknya",
+  "type": "multiplechoice",
+  "correct": [
+   {
+    "pos": null,
+    "text": "Cat dinding luar tidak akan tahan lama jika hanya satu lapis. Dinding luar terkena sinar matahari dan hujan, oleh karena itu perlu dua lapis cat."
+   }
+  ]
+ },
+ "6CX2S5ABb9Z": {
+  "course": "Cara Menghindari Kesalahan",
+  "type": "multiplechoice",
+  "correct": [
+   {
+    "pos": null,
+    "text": "Kesalahan ini tidak dapat diperbaiki dan menyebabkan pemborosan sumber daya perusahaan. Sia akan bertanggung jawab."
+   }
+  ]
+ },
+ "6CrO1EQlUXs": {
+  "course": "Cara Menghindari Kesalahan",
+  "type": "multiplechoice",
+  "correct": [
+   {
+    "pos": null,
+    "text": "Mengendarai mobil dengan satu ban yang lebih kecil dari ban lainnya sangat berisiko. Pelanggan harus datang lagi ke bengkel untuk memperbaikinya."
+   }
+  ]
+ },
+ "6YQYvffuBdW": {
+  "course": "Memahami Dampak dari Kelalaian dalam Bekerja - Melakukan",
+  "type": "multipleresponse",
+  "correct": [
+   {
+    "pos": null,
+    "text": "Dia meminta Ajay untuk kembali lagi nanti karena obat yang diresepkan tidak ada."
+   },
+   {
+    "pos": null,
+    "text": "Dia tidak menerima resep obat yang diberikan oleh dokter."
+   }
+  ]
+ },
+ "6N6zTXwBxAw": {
+  "course": "Memahami Dampak dari Kelalaian dalam Bekerja - Melakukan",
+  "type": "multiplechoice",
+  "correct": [
+   {
+    "pos": null,
+    "text": "Juan menghabiskan terlalu banyak waktu untuk menyiapkan obat, sehingga menunda jalannya pengobatan."
+   }
+  ]
+ },
+ "5t1IzTOdikY": {
+  "course": "Memahami Dampak dari Kelalaian dalam Bekerja - Melakukan",
+  "type": "multiplechoice",
+  "correct": [
+   {
+    "pos": null,
+    "text": "Juan tidak meminta apoteker junior untuk melakukan pengecekan ulang terkait daftar inventaris obat yang akan dibeli."
+   }
+  ]
+ },
+ "6Tiuw6En6Pf": {
+  "course": "Pengantar Struktur Organisasi, Nilai, dan Budaya",
+  "type": "multipleresponse",
+  "correct": [
+   {
+    "pos": null,
+    "text": "Beroperasinya sebuah perusahaan"
+   },
+   {
+    "pos": null,
+    "text": "Membuat keputusan"
+   },
+   {
+    "pos": null,
+    "text": "Menerapkan keputusan"
+   }
+  ]
+ },
+ "5bBeShMvxss": {
+  "course": "Pengantar Struktur Organisasi, Nilai, dan Budaya",
+  "type": "multiplechoice",
+  "correct": [
+   {
+    "pos": null,
+    "text": "Tidak. Dia harus selalu memberi tahu manajer pelaporannya tentang tugas tambahan apa pun yang dia lakukan."
+   }
+  ]
+ },
+ "6mGJpeXu8qp": {
+  "course": "Tipe-tipe Struktur Organisasi",
+  "type": "multiplechoice",
+  "correct": [
+   {
+    "pos": null,
+    "text": "Pemutusan hubungan kerja"
+   }
+  ]
+ },
+ "5vMXW47Bb4q": {
+  "course": "Struktur dan Nilai Organisasi - Melakukan",
+  "type": "multiplechoice",
+  "correct": [
+   {
+    "pos": null,
+    "text": "Tidak. Staf tata gerha hotel tidak perlu memeriksa lampu dan peralatan, semuanya dikontrol secara terpusat oleh departemen administrasi."
+   }
+  ]
+ },
+ "5iWY5VQBDnd": {
+  "course": "Struktur dan Nilai Organisasi - Melakukan",
+  "type": "multiplechoice",
+  "correct": [
+   {
+    "pos": null,
+    "text": "Omar harus meyakinkan pelanggan untuk mengambil kamar bagus yang lain."
+   }
+  ]
+ },
+ "6ffsbRBjqLF": {
+  "course": "Struktur dan Nilai Organisasi - Melakukan",
+  "type": "multiplechoice",
+  "correct": [
+   {
+    "pos": null,
+    "text": "Portir tidak yakin dengan tugasnya sebagai portir, sehingga dia menunggu seseorang untuk membimbingnya."
+   }
+  ]
+ }
+}
