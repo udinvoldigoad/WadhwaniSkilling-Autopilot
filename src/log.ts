@@ -11,7 +11,8 @@ const d = new Date();
 const stamp = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}_${pad(d.getHours())}-${pad(d.getMinutes())}-${pad(d.getSeconds())}`;
 export const LOG_FILE = path.join("logs", `run-${stamp}.log`);
 
-let fileOk = true;
+// `npm test` (node --test set NODE_TEST_CONTEXT) jangan nulis run palsu ke logs/ asli
+let fileOk = !process.env.NODE_TEST_CONTEXT;
 try {
   mkdirSync("logs", { recursive: true });
 } catch {
