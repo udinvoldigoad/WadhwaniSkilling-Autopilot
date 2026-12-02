@@ -1,0 +1,1570 @@
+[
+ {
+  "lesson": "Jenis-Jenis Pelanggan I",
+  "options": [
+   "Pelanggan Saat Ini",
+   "Pelanggan Lama",
+   "Pelanggan Potensial"
+  ],
+  "wrong": [
+   [
+    "Pelanggan Potensial"
+   ]
+  ],
+  "at": "2026-12-01T23:11:09.348Z",
+  "correct": [
+   "Pelanggan Potensial"
+  ]
+ },
+ {
+  "lesson": "Jenis-Jenis Pelanggan I",
+  "options": [
+   "#dropdown",
+   "Question-1.png",
+   "Efektif",
+   "Efisien",
+   "Ekonomis"
+  ],
+  "wrong": [
+   [
+    "Efisien"
+   ]
+  ],
+  "at": "2026-12-01T23:03:40.345Z",
+  "correct": [
+   "Efektif"
+  ]
+ },
+ {
+  "lesson": "Jenis-Jenis Pelanggan I",
+  "options": [
+   "#dropdown",
+   "Question-2.png",
+   "Efektif",
+   "Efisien",
+   "Ekonomis"
+  ],
+  "wrong": [
+   [
+    "Efisien"
+   ]
+  ],
+  "at": "2026-12-01T23:04:08.694Z",
+  "correct": [
+   "Ekonomis"
+  ]
+ },
+ {
+  "lesson": "Jenis-Jenis Pelanggan I",
+  "options": [
+   "#dropdown",
+   "Question-3.png",
+   "Efektif",
+   "Efisien",
+   "Ekonomis"
+  ],
+  "wrong": [
+   [
+    "Ekonomis"
+   ],
+   [
+    "Efisien"
+   ]
+  ],
+  "at": "2026-12-01T23:04:49.706Z",
+  "correct": [
+   "Efektif"
+  ]
+ },
+ {
+  "lesson": "Jenis-Jenis Pelanggan I",
+  "options": [
+   "Pelanggan Saat Ini",
+   "Pelanggan Lama",
+   "Pelanggan Potensial"
+  ],
+  "wrong": [],
+  "at": "2026-12-01T23:14:00.417Z",
+  "qid": "Pelanggan Saat Ini|Pelanggan Lama|Pelanggan Potensial|Sebuah salon rambut baru telah dibuka di kota. Saat pameran tahunan di kota tersebut, pemilik salon rambut membagikan kupon diskon kepada orang-orang yang menghadiri pameran tersebut. Setelah beberapa hari, karena penasaran, banyak orang di kota tersebut mengunjungi salon rambut untuk menggunakan kupon diskon mereka.",
+  "correct": [
+   "Pelanggan Potensial"
+  ]
+ },
+ {
+  "lesson": "Jenis-Jenis Pelanggan I",
+  "options": [
+   "Pelanggan Saat Ini",
+   "Pelanggan Lama",
+   "Pelanggan Potensial"
+  ],
+  "wrong": [],
+  "at": "2026-12-01T23:14:06.990Z",
+  "qid": "Pelanggan Saat Ini|Pelanggan Lama|Pelanggan Potensial|Kris dan Omar bertemu setelah sekian lama. Selama percakapan mereka, Omar bertanya apakah Kris masih mengunjungi toko tempat mereka biasa membeli sepatu bersama. Kris menjawab bahwa menurutnya toko itu sudah tidak bergaya lagi. Oleh karena itu, dia sudah lama berhenti membeli sepatu dan mengunjungi toko tersebut.",
+  "correct": [
+   "Pelanggan Lama"
+  ]
+ },
+ {
+  "lesson": "Jenis-Jenis Pelanggan I",
+  "options": [
+   "Pelanggan Saat Ini",
+   "Pelanggan Lama",
+   "Pelanggan Potensial"
+  ],
+  "wrong": [
+   [
+    "Pelanggan Lama"
+   ]
+  ],
+  "at": "2026-12-01T23:14:22.684Z",
+  "qid": "Pelanggan Saat Ini|Pelanggan Lama|Pelanggan Potensial|Anya mengunjungi gerai es krim setiap akhir pekan. Dia juga mengajak keluarga dan teman-temannya. Anya merasa es krimnya enak dan pelayannya menyajikannya dengan sangat cepat.",
+  "correct": [
+   "Pelanggan Saat Ini"
+  ]
+ },
+ {
+  "lesson": "Jenis-Jenis Pelanggan II",
+  "options": [
+   "Terbuka",
+   "Negatif",
+   "Teliti"
+  ],
+  "wrong": [],
+  "at": "2026-12-01T23:15:58.126Z",
+  "qid": "Rita bekerja di toko kosmetik di mal. Dia berinteraksi dengan banyak pelanggan setiap hari. Seorang pelanggan mendekati Rita.|Terbuka|Negatif",
+  "correct": [
+   "Teliti"
+  ]
+ },
+ {
+  "lesson": "Jenis-Jenis Pelanggan II",
+  "options": [
+   "Tenaga penjualan harus menghubungi keamanan toko karena pelanggan mungkin akan melakukan kekerasan.",
+   "Tenaga penjualan harus mengabaikan pelanggan karena dia berperilaku buruk.",
+   "Tenaga penjualan harus menenangkan pelanggan dengan mendengarkan masalahnya secara penuh perhatian.",
+   "Tenaga penjualan harus menghubungi manajer untuk segera mengatasi situasi ini."
+  ],
+  "wrong": [
+   [
+    "Tenaga penjualan harus menghubungi manajer untuk segera mengatasi situasi ini."
+   ]
+  ],
+  "at": "2026-12-01T23:17:14.899Z",
+  "qid": "Amati situasinya dan pilih opsi yang paling efektif.|Tenaga penjualan harus menghubungi keamanan toko karena pelanggan mungkin akan melakukan kekerasan.|Tenaga penjualan harus mengabaikan pelanggan karena dia berperilaku buruk.",
+  "correct": [
+   "Tenaga penjualan harus menenangkan pelanggan dengan mendengarkan masalahnya secara penuh perhatian."
+  ]
+ },
+ {
+  "lesson": "Jenis-Jenis Pelanggan II",
+  "options": [
+   "Tiga pizza ukuran sedang dan diskon? Benar? Tapi itu yang baru saja Anda pesan!",
+   "Maaf, bisakah Anda mengulangi pesanannya? Saya tidak bisa mencatatnya."
+  ],
+  "wrong": [
+   [
+    "Tiga pizza ukuran sedang dan diskon? Benar? Tapi itu yang baru saja Anda pesan!"
+   ],
+   [
+    "Maaf, bisakah Anda mengulangi pesanannya? Saya tidak bisa mencatatnya."
+   ]
+  ],
+  "at": "2026-12-01T23:20:11.967Z",
+  "qid": "Bagaimana seharusnya tanggapan Asma?|Tiga pizza ukuran sedang dan diskon? Benar? Tapi itu yang baru saja Anda pesan!|Maaf, bisakah Anda mengulangi pesanannya? Saya tidak bisa mencatatnya."
+ },
+ {
+  "lesson": "Membentuk Pola Pikir yang Berfokus pada Pelanggan",
+  "options": [
+   "Karyawan: \"Selamat datang di toko kami! Ada yang bisa saya bantu hari ini?\" Pelanggan: \"Saya mencari barang tertentu, tapi sepertinya saya tidak dapat menemukannya.\" Karyawan: \"Maaf, kami tidak memiliki stok barang tersebut. Anda dapat memeriksa toko terdekat lainnya untuk mengetahui apakah mereka memilikinya.\"",
+   "Karyawan: \"Halo! Ada yang bisa saya bantu?\" Pelanggan: “Saya tertarik untuk membeli produk ini, namun saya mempunyai beberapa pertanyaan.” Karyawan: \"Tentu saja! Silakan bertanya . Saya ada di sini untuk memberikan semua informasi yang Anda butuhkan.\"",
+   "Karyawan: “Selamat pagi! Apa yang bisa saya bantu hari ini?” Pelanggan: “Saya ingin membeli jam tangan pintar dengan harga terjangkau yang memiliki fitur dasar.” Karyawan: \"Bagus sekali! Tapi saat ini, kami memiliki jam tangan pintar dengan fitur-fitur canggih. Anda bisa melihatnya. Tapi harganya sedikit mahal.\"",
+   "Berikut tiga situasi di tempat kerja di mana seorang karyawan berinteraksi dengan pelanggan.Identifikasi situasi yang tepat yang menunjukkan pentingnya memiliki pola pikir yang berorientasi pada pelanggan.",
+   "Situasi 1",
+   "Situasi 2",
+   "Situasi 3"
+  ],
+  "wrong": [],
+  "at": "2026-12-01T23:21:50.062Z",
+  "qid": "Karyawan: \"Selamat datang di toko kami! Ada yang bisa saya bantu hari ini?\" Pelanggan: \"Saya mencari barang tertentu, tapi sepertinya saya tidak dapat menemukannya.\" Karyawan: \"Maaf, kami tidak memiliki stok barang tersebut. Anda dapat memeriksa toko terdekat lainnya untuk mengetahui apakah mereka memilikinya.\"|Karyawan: \"Halo! Ada yang bisa saya bantu?\" Pelanggan: “Saya tertarik untuk membeli produk ini, namun saya mempunyai beberapa pertanyaan.” Karyawan: \"Tentu saja! Silakan bertanya . Saya ada di sini untuk memberikan semua informasi yang Anda butuhkan.\"|Karyawan: “Selamat pagi! Apa yang bisa saya bantu hari ini?” Pelanggan: “Saya ingin membeli jam tangan pintar dengan harga terjangkau yang memiliki fitur dasar.” Karyawan: \"Bagus sekali! Tapi saat ini, kami memiliki jam tangan pintar dengan fitur-fitur canggih. Anda bisa melihatnya. Tapi harganya sedikit mahal.\"",
+  "correct": [
+   "Karyawan: \"Halo! Ada yang bisa saya bantu?\" Pelanggan: “Saya tertarik untuk membeli produk ini, namun saya mempunyai beberapa pertanyaan.” Karyawan: \"Tentu saja! Silakan bertanya . Saya ada di sini untuk memberikan semua informasi yang Anda butuhkan.\""
+  ]
+ },
+ {
+  "lesson": "Membentuk Pola Pikir yang Berfokus pada Pelanggan",
+  "options": [
+   "Membangun hubungan yang kuat dengan pelanggan",
+   "Memecahkan masalah pelanggan lebih cepat",
+   "Tempatkan diri Anda pada posisi pelanggan",
+   "Menunjukkan empati kepada pelanggan",
+   "Menunjukkan layanan pelanggan yang sangat baik"
+  ],
+  "wrong": [
+   [
+    "Menunjukkan empati kepada pelanggan"
+   ],
+   [
+    "Tempatkan diri Anda pada posisi pelanggan"
+   ],
+   [
+    "Memecahkan masalah pelanggan lebih cepat"
+   ]
+  ],
+  "at": "2026-12-01T23:22:46.675Z",
+  "qid": "Berikut adalah beberapa skenario kantor yang mengikuti pola pikir yang berfokus pada pelanggan. Bacalah skenario ini dan identifikasi langkah tepat yang digunakan dalam skenario tersebut untuk membentuk pola pikir yang berorientasi pada pelanggan sebagai individu.|Membangun hubungan yang kuat dengan pelanggan|Memecahkan masalah pelanggan lebih cepat",
+  "correct": [
+   "Membangun hubungan yang kuat dengan pelanggan"
+  ]
+ },
+ {
+  "lesson": "Membentuk Pola Pikir yang Berfokus pada Pelanggan",
+  "options": [
+   "Berinvestasi dalam pertumbuhan karyawan Anda",
+   "Melampaui layanan pelanggan",
+   "Menjadikan pelanggan sebagai bagian dari merek",
+   "Selalu mengupayakan peningkatan produk",
+   "Mengidentifikasi kebutuhan pelanggan tertentu"
+  ],
+  "wrong": [],
+  "at": "2026-12-01T23:23:28.745Z",
+  "qid": "Berikut adalah situasi kantor yang mengikuti pola pikir yang berorientasi pada pelanggan. Baca skenarionya dan identifikasi langkah yang tepat untuk membentuk pola pikir yang berorientasi pada pelanggan sebagai sebuah organisasi.|Berinvestasi dalam pertumbuhan karyawan Anda|Melampaui layanan pelanggan",
+  "correct": [
+   "Mengidentifikasi kebutuhan pelanggan tertentu"
+  ]
+ },
+ {
+  "lesson": "Membentuk Pola Pikir yang Berfokus pada Pelanggan",
+  "options": [
+   "Anya sebaiknya menyarankan penurunan harga, karena hal ini akan membantu menarik lebih banyak pelanggan.",
+   "Anya harus menekankan pada pertimbangan preferensi dan keterjangkauan pelanggan mereka dan menyarankan untuk menemukan keseimbangan antara fitur produk dan harga.",
+   "Anya harus setuju untuk menaikkan harga karena fitur unggulan saja adalah alasan yang cukup untuk harga yang lebih tinggi."
+  ],
+  "wrong": [],
+  "at": "2026-12-01T23:25:37.839Z",
+  "qid": "Bantu Anya menanggapi saran Joy.|Anya sebaiknya menyarankan penurunan harga, karena hal ini akan membantu menarik lebih banyak pelanggan.|Anya harus menekankan pada pertimbangan preferensi dan keterjangkauan pelanggan mereka dan menyarankan untuk menemukan keseimbangan antara fitur produk dan harga.",
+  "correct": [
+   "Anya harus menekankan pada pertimbangan preferensi dan keterjangkauan pelanggan mereka dan menyarankan untuk menemukan keseimbangan antara fitur produk dan harga."
+  ]
+ },
+ {
+  "lesson": "Membentuk Pola Pikir yang Berfokus pada Pelanggan",
+  "options": [
+   "Anya sebaiknya menyarankan kenaikan harga yang lebih tinggi. Harga yang lebih tinggi akan membuat produk mereka lebih diminati.",
+   "Anya harus menekankan pentingnya memprioritaskan nilai pelanggan dibandingkan keuntungan, karena hal ini dapat menimbulkan konsekuensi negatif.",
+   "Anya harus setuju untuk memprioritaskan keuntungan dan memotong biaya jika memungkinkan, karena hal ini akan membantu mereka mencapai tujuan keuangan mereka."
+  ],
+  "wrong": [],
+  "at": "2026-12-01T23:26:09.985Z",
+  "qid": "Bagaimana seharusnya Anya menanggapi saran Ron?|Anya sebaiknya menyarankan kenaikan harga yang lebih tinggi. Harga yang lebih tinggi akan membuat produk mereka lebih diminati.|Anya harus menekankan pentingnya memprioritaskan nilai pelanggan dibandingkan keuntungan, karena hal ini dapat menimbulkan konsekuensi negatif.",
+  "correct": [
+   "Anya harus menekankan pentingnya memprioritaskan nilai pelanggan dibandingkan keuntungan, karena hal ini dapat menimbulkan konsekuensi negatif."
+  ]
+ },
+ {
+  "lesson": "Membentuk Pola Pikir yang Berfokus pada Pelanggan",
+  "options": [
+   "Anya harus menyarankan strategi pemasaran, seperti iklan TV dan iklan cetak, dibandingkan pemasaran media sosial.",
+   "Anya harus menyarankan strategi seperti membuat konten yang menarik menggunakan media sosial, dan kampanye pemasaran berbasis data.",
+   "Anya harus menganggap strategi pemasaran tidak penting, karena produk mereka secara alami akan menarik pelanggan berdasarkan kualitas dan fiturnya."
+  ],
+  "wrong": [],
+  "at": "2026-12-01T23:26:59.654Z",
+  "qid": "Anya harus menyarankan strategi pemasaran, seperti iklan TV dan iklan cetak, dibandingkan pemasaran media sosial.|Anya harus menyarankan strategi seperti membuat konten yang menarik menggunakan media sosial, dan kampanye pemasaran berbasis data.|Anya harus menganggap strategi pemasaran tidak penting, karena produk mereka secara alami akan menarik pelanggan berdasarkan kualitas dan fiturnya.",
+  "correct": [
+   "Anya harus menyarankan strategi seperti membuat konten yang menarik menggunakan media sosial, dan kampanye pemasaran berbasis data."
+  ]
+ },
+ {
+  "lesson": "Membangun Hubungan Baik dengan Pelanggan",
+  "options": [
+   "Menatap pelanggan dan menunggu sampai mereka memulai berbicara.",
+   "Menanyakan pelanggan bagaimana kabar mereka, dan mengapa mereka datang ke toko.",
+   "Menyapa pelanggan dengan \"halo\" bernada monoton, dan mengarahkan mereka ke produk yang mereka cari.",
+   "Mengabaikan pelanggan dan tetap fokus pada pekerjaannya."
+  ],
+  "wrong": [],
+  "at": "2026-12-01T23:28:10.384Z",
+  "qid": "Neil bekerja sebagai pekerja layanan pelanggan di toko ritel. Dia ingin membangun hubungan baik dengan pelanggan yang baru saja memasuki toko.|Menatap pelanggan dan menunggu sampai mereka memulai berbicara.|Menanyakan pelanggan bagaimana kabar mereka, dan mengapa mereka datang ke toko.",
+  "correct": [
+   "Menanyakan pelanggan bagaimana kabar mereka, dan mengapa mereka datang ke toko."
+  ]
+ },
+ {
+  "lesson": "Membangun Hubungan Baik dengan Pelanggan",
+  "options": [
+   "Bolehkah saya meminta Anda untuk mencoba rasa baru ini dan mengisi formulir masukan?",
+   "Ya, produk ini memiliki semua yang Anda minta dan juga berada dalam kisaran harga Anda.",
+   "Saya tahu di luar itu sangat panas. Bolehkah saya mengambilkan Anda segelas air?",
+   "Apakah Anda menikmati hidangannya? Bisakah Anda menyarankan apa yang bisa kami lakukan untuk meningkatkannya?",
+   "Kami memiliki beberapa menu spesial baru yang menarik hari ini! Apakah Anda ingin mencobanya?"
+  ],
+  "wrong": [],
+  "at": "2026-12-01T23:28:53.251Z",
+  "qid": "Lima tipe pelanggan dan lima pernyataan telah ditampilkan di layar. Identifikasi pernyataan yang paling tepat untuk setiap jenis pelanggan.|Bolehkah saya meminta Anda untuk mencoba rasa baru ini dan mengisi formulir masukan?|Ya, produk ini memiliki semua yang Anda minta dan juga berada dalam kisaran harga Anda.",
+  "correct": [
+   "Saya tahu di luar itu sangat panas. Bolehkah saya mengambilkan Anda segelas air?"
+  ]
+ },
+ {
+  "lesson": "Membangun Hubungan Baik dengan Pelanggan",
+  "options": [
+   "Berikan pelanggan tersebut pilihan menu standar yang sama. Beri mereka waktu untuk memutuskan apa yang ingin mereka pilih dan tinggalkan mereka sendiri.",
+   "Membanjiri pelanggan dengan pilihan yang banyak. Ini dapat membantu mereka dalam memilih apa yang mereka inginkan dengan cepat. Mereka akan segera mengambil keputusan.",
+   "Mengabaikan keraguan pelanggan dan berikan mereka layanan secepat mungkin, untuk mempercepat mereka dalam mengambil keputusan.",
+   "Menyapa pelanggan dan menanyakan apakah mereka memerlukan bantuan terkait menu. Dengarkan kebutuhan spesifik mereka dan berikan saran berdasarkan kebutuhan mereka."
+  ],
+  "wrong": [],
+  "at": "2026-12-01T23:29:11.840Z",
+  "qid": "Anda bekerja di sebuah restoran cepat saji, dan seorang pelanggan sedang masuk, mencari makanan cepat saji untuk disantap. Namun, saat Anda mendekati mereka, mereka tampak ragu-ragu dan tidak dapat memutuskan apa yang harus dipesan.|Berikan pelanggan tersebut pilihan menu standar yang sama. Beri mereka waktu untuk memutuskan apa yang ingin mereka pilih dan tinggalkan mereka sendiri.|Membanjiri pelanggan dengan pilihan yang banyak. Ini dapat membantu mereka dalam memilih apa yang mereka inginkan dengan cepat. Mereka akan segera mengambil keputusan.",
+  "correct": [
+   "Menyapa pelanggan dan menanyakan apakah mereka memerlukan bantuan terkait menu. Dengarkan kebutuhan spesifik mereka dan berikan saran berdasarkan kebutuhan mereka."
+  ]
+ },
+ {
+  "lesson": "Membangun Hubungan Baik dengan Pelanggan",
+  "options": [
+   "Halo, Bu!",
+   "Ya, Bu! Apa yang Anda butuhkan?",
+   "Halo, Bu! Ada yang bisa saya bantu?"
+  ],
+  "wrong": [],
+  "at": "2026-12-01T23:30:40.974Z",
+  "qid": "Bagaimana sebaiknya Ali menjawab?|Halo, Bu!|Ya, Bu! Apa yang Anda butuhkan?",
+  "correct": [
+   "Halo, Bu! Ada yang bisa saya bantu?"
+  ]
+ },
+ {
+  "lesson": "Membangun Hubungan Baik dengan Pelanggan",
+  "options": [
+   "Oke! Jadi, apa yang sudah Anda putuskan sekarang ini? Apa pesanan Anda? Tolong beri tahu saya secepatnya, karena pelanggan lain juga menunggu.",
+   "Maafkan saya atas keterlambatan ini, Bu. Hari ini panas sekali, dan restorannya penuh. Tolong beritahu saya apa yang ingin Anda pesan."
+  ],
+  "wrong": [],
+  "at": "2026-12-01T23:30:58.757Z",
+  "qid": "Menurut Anda, bagaimana sebaiknya Ali menjawab?|Pilih opsi yang tepat dan klik Kirim.|Maaf atas keterlambatannya. Ada banyak kesibukan di restoran saat ini. Ngomong-ngomong, Anda mau pesan apa?",
+  "correct": [
+   "Maafkan saya atas keterlambatan ini, Bu. Hari ini panas sekali, dan restorannya penuh. Tolong beritahu saya apa yang ingin Anda pesan."
+  ]
+ },
+ {
+  "lesson": "Membangun Hubungan Baik dengan Pelanggan",
+  "options": [
+   "Bu, saya itu baru bekerja di sini. Saya belum yakin dengan hidangannya. Namun, bahan-bahannya disebutkan di bawah setiap hidangan. Anda dapat merujuk ke mereka untuk membuat keputusan. Saya harap Anda tidak keberatan.",
+   "Bu, izinkan saya untuk bertanya kepada koki tentang hidangan yang ringan. Dia dapat memberi tahu Anda lebih baik tentang hidangan yang tersedia. Tugas saya hanya menyajikan hidangan, jadi saya tidak punya banyak ide. Tolong beri saya 10 menit. Saya akan kembali ke Anda."
+  ],
+  "wrong": [
+   [
+    "Bu, saya itu baru bekerja di sini. Saya belum yakin dengan hidangannya. Namun, bahan-bahannya disebutkan di bawah setiap hidangan. Anda dapat merujuk ke mereka untuk membuat keputusan. Saya harap Anda tidak keberatan."
+   ],
+   [
+    "Bu, izinkan saya untuk bertanya kepada koki tentang hidangan yang ringan. Dia dapat memberi tahu Anda lebih baik tentang hidangan yang tersedia. Tugas saya hanya menyajikan hidangan, jadi saya tidak punya banyak ide. Tolong beri saya 10 menit. Saya akan kembali ke Anda."
+   ]
+  ],
+  "at": "2026-12-01T23:31:55.057Z",
+  "qid": "Bu, saya itu baru bekerja di sini. Saya belum yakin dengan hidangannya. Namun, bahan-bahannya disebutkan di bawah setiap hidangan. Anda dapat merujuk ke mereka untuk membuat keputusan. Saya harap Anda tidak keberatan.|Bu, izinkan saya untuk bertanya kepada koki tentang hidangan yang ringan. Dia dapat memberi tahu Anda lebih baik tentang hidangan yang tersedia. Tugas saya hanya menyajikan hidangan, jadi saya tidak punya banyak ide. Tolong beri saya 10 menit. Saya akan kembali ke Anda.|Baik, Bu. Kami memiliki hidangan pembuka yang luar biasa berisi sayuran dan saus ringan. Untuk hidangan utama, saya sarankan Anda memilih sepiring sayur dengan selada. Makanan ini ringan, sehat, dan cocok untuk hari yang panas. Bisakah saya mencatat pesanan ini, Bu?"
+ },
+ {
+  "lesson": "Membangun Hubungan Baik dengan Pelanggan",
+  "options": [
+   "Baik, saya akan meminta seseorang untuk memperbaiki pendingin ruangan. Tapi saya tidak yakin apakah ada masalah dengan pendingin ruangannya. Hari ini sangat panas. Tapi izinkan saya bertanya kepada mekanik secepat mungkin.",
+   "Bu, suhu pendingin ruangannya sudah rendah. Ini karena di luar itu sangat panas. Kami tidak bisa berbuat banyak mengenai hal ini. Bisakah Anda menyesuaikannya untuk hari ini? Itu akan sangat membantu.",
+   "Hari ini adalah hari yang panas. Saya akan usahakan terkait pendingin ruangannya. Sementara itu, saya akan mengambilkan air dingin untuk Anda. Namun, jika mau, Anda bisa menambahkan lemon dingin ke dalam pesanan. Ini adalah minuman yang menyegarkan dan sejuk. Sempurna untuk hari seperti ini."
+  ],
+  "wrong": [],
+  "at": "2026-12-01T23:32:16.308Z",
+  "qid": "Baik, saya akan meminta seseorang untuk memperbaiki pendingin ruangan. Tapi saya tidak yakin apakah ada masalah dengan pendingin ruangannya. Hari ini sangat panas. Tapi izinkan saya bertanya kepada mekanik secepat mungkin.|Bu, suhu pendingin ruangannya sudah rendah. Ini karena di luar itu sangat panas. Kami tidak bisa berbuat banyak mengenai hal ini. Bisakah Anda menyesuaikannya untuk hari ini? Itu akan sangat membantu.|Hari ini adalah hari yang panas. Saya akan usahakan terkait pendingin ruangannya. Sementara itu, saya akan mengambilkan air dingin untuk Anda. Namun, jika mau, Anda bisa menambahkan lemon dingin ke dalam pesanan. Ini adalah minuman yang menyegarkan dan sejuk. Sempurna untuk hari seperti ini.",
+  "correct": [
+   "Hari ini adalah hari yang panas. Saya akan usahakan terkait pendingin ruangannya. Sementara itu, saya akan mengambilkan air dingin untuk Anda. Namun, jika mau, Anda bisa menambahkan lemon dingin ke dalam pesanan. Ini adalah minuman yang menyegarkan dan sejuk. Sempurna untuk hari seperti ini."
+  ]
+ },
+ {
+  "lesson": "Membangun Hubungan Baik dengan Pelanggan",
+  "options": [
+   "Bu, saya tidak yakin tentang membungkus makanan. Izinkan saya untuk bertanya kepada manajer saya apakah kami bisa membungkus makanan. Saya akan segera kembali ke Anda mengenai hal ini.",
+   "Bisa, Bu. Roti lapis mana yang ingin Anda bungkus? Saya menyarankan bahwa roti lapis sayuran segar akan menjadi pilihan yang baik untuk camilan malam."
+  ],
+  "wrong": [
+   [
+    "Bu, saya tidak yakin tentang membungkus makanan. Izinkan saya untuk bertanya kepada manajer saya apakah kami bisa membungkus makanan. Saya akan segera kembali ke Anda mengenai hal ini."
+   ]
+  ],
+  "at": "2026-12-01T23:32:48.114Z",
+  "qid": "Apa yang sebaiknya Ali katakan dalam situasi ini?|Pilih opsi yang tepat dan klik Kirim.|Ok, baik! Saya akan mencoba untuk membungkus roti lapis enak untuk Anda yang bisa Anda nikmati di malam hari. Apakah Anda memerlukan yang lain, atau apakah ini cukup?|Bu, saya tidak yakin tentang membungkus makanan. Izinkan saya untuk bertanya kepada manajer saya apakah kami bisa membungkus makanan. Saya akan segera kembali ke Anda mengenai hal ini.",
+  "correct": [
+   "Bisa, Bu. Roti lapis mana yang ingin Anda bungkus? Saya menyarankan bahwa roti lapis sayuran segar akan menjadi pilihan yang baik untuk camilan malam."
+  ]
+ },
+ {
+  "lesson": "Menanggapi Pelanggan dengan Efektif",
+  "options": [
+   "Eksekutif resepsionis bersikap kasar dan tidak menyambut tamu dengan baik.",
+   "Eksekutif resepsionis telah menyiratkan bahwa kesalahan itu ada di pihak sekretaris pelanggan.",
+   "Pelanggan tersebut telah menginap di hotel itu sebelumnya, tetapi eksekutif resepsionis tidak mengenalinya atau memberinya perlakuan khusus.",
+   "Eksekutif resepsionis terus meminta maaf tetapi ia tidak menawarkan solusi yang tepat untuk masalah tamu tersebut."
+  ],
+  "wrong": [
+   [
+    "Eksekutif resepsionis telah menyiratkan bahwa kesalahan itu ada di pihak sekretaris pelanggan."
+   ]
+  ],
+  "at": "2026-12-01T23:34:18.980Z",
+  "qid": "Eksekutif resepsionis bersikap kasar dan tidak menyambut tamu dengan baik.|Eksekutif resepsionis telah menyiratkan bahwa kesalahan itu ada di pihak sekretaris pelanggan.|Pelanggan tersebut telah menginap di hotel itu sebelumnya, tetapi eksekutif resepsionis tidak mengenalinya atau memberinya perlakuan khusus.|Eksekutif resepsionis terus meminta maaf tetapi ia tidak menawarkan solusi yang tepat untuk masalah tamu tersebut.",
+  "correct": [
+   "Eksekutif resepsionis terus meminta maaf tetapi ia tidak menawarkan solusi yang tepat untuk masalah tamu tersebut."
+  ]
+ },
+ {
+  "lesson": "Menanggapi Pelanggan dengan Efektif",
+  "options": [
+   "Terima kasih karena telah menghubungi kami. Sayangnya, kami tidak menawarkan pertukaran. Namun, kami dapat memberikan pengembalian dana untuk pembelian tersebut, dan bayaran penuh akan dikembalikan ke rekening Anda.",
+   "Terima kasih karena telah menghubungi kami. Kami mohon maaf atas ketidaknyamanan yang kami timbulkan. Kami akan dengan senang hati memproses penukaran ukuran yang benar. Kami akan memastikan bahwa ukuran yang benar akan dikirimkan kepada Anda sesegera mungkin. Saya harap bahwa saya telah membantu dalam memecahkan masalah Anda. Terima kasih!",
+   "Terima kasih karena telah menghubungi kami. Sayangnya, kami tidak dapat memproses pertukaran apa pun. Anda harus membeli ukuran yang benar dengan harga penuh. Kami akan memastikan bahwa ukuran yang benar akan dikirimkan sesegera mungkin."
+  ],
+  "wrong": [],
+  "at": "2026-12-01T23:34:45.986Z",
+  "qid": "Anda bekerja sebagai petugas layanan pelanggan untuk toko merek pakaian. Seorang pelanggan menghubungi Anda untuk mengeluh bahwa pakaian yang mereka terima ukurannya salah. Mereka telah memesan ukuran yang benar, dan mereka ingin menukarnya dengan ukuran yang sama.|Terima kasih karena telah menghubungi kami. Sayangnya, kami tidak menawarkan pertukaran. Namun, kami dapat memberikan pengembalian dana untuk pembelian tersebut, dan bayaran penuh akan dikembalikan ke rekening Anda.|Terima kasih karena telah menghubungi kami. Kami mohon maaf atas ketidaknyamanan yang kami timbulkan. Kami akan dengan senang hati memproses penukaran ukuran yang benar. Kami akan memastikan bahwa ukuran yang benar akan dikirimkan kepada Anda sesegera mungkin. Saya harap bahwa saya telah membantu dalam memecahkan masalah Anda. Terima kasih!|Terima kasih karena telah menghubungi kami. Sayangnya, kami tidak dapat memproses pertukaran apa pun. Anda harus membeli ukuran yang benar dengan harga penuh. Kami akan memastikan bahwa ukuran yang benar akan dikirimkan sesegera mungkin.",
+  "correct": [
+   "Terima kasih karena telah menghubungi kami. Kami mohon maaf atas ketidaknyamanan yang kami timbulkan. Kami akan dengan senang hati memproses penukaran ukuran yang benar. Kami akan memastikan bahwa ukuran yang benar akan dikirimkan kepada Anda sesegera mungkin. Saya harap bahwa saya telah membantu dalam memecahkan masalah Anda. Terima kasih!"
+  ]
+ },
+ {
+  "lesson": "Menanggapi Pelanggan dengan Efektif",
+  "options": [
+   "Maaf, sepertinya bagian dapur telah keliru dalam memberikan pesanan Anda. Saya akan kembali dengan susu hangat dan teh panas.",
+   "Oke. Saya akan kembali dengan teh panas dan susu hangat. Anda bisa menunggu sebentar.",
+   "Saya minta maaf atas kekeliruan ini, Bu. Saya akan segera membawakan susu hangat dan teh panas untuk Anda."
+  ],
+  "wrong": [],
+  "at": "2026-12-01T23:36:39.455Z",
+  "qid": "Bagian dapur telah mengacaukan pesanan dan telah memberikan susu panas dan teh hangat. Apa yang sebaiknya Anda katakan?|Pilih jawaban yang tepat dan klik Kirim.|Maaf, sepertinya bagian dapur telah keliru dalam memberikan pesanan Anda. Saya akan kembali dengan susu hangat dan teh panas.|Oke. Saya akan kembali dengan teh panas dan susu hangat. Anda bisa menunggu sebentar.",
+  "correct": [
+   "Saya minta maaf atas kekeliruan ini, Bu. Saya akan segera membawakan susu hangat dan teh panas untuk Anda."
+  ]
+ },
+ {
+  "lesson": "Menanggapi Pelanggan dengan Efektif",
+  "options": [
+   "Saya benar-benar minta maaf, Bu. Kursi bayinya masih digunakan.",
+   "Kursi bayinya masih digunakan, Bu. Apakah Anda ingin duduk di dekat area bermain? Dengan begitu, Anda bisa minum teh sementara bayi Anda bermain."
+  ],
+  "wrong": [],
+  "at": "2026-12-01T23:36:53.390Z",
+  "qid": "Kursi bayinya masih digunakan Bu. Bolehkah saya membawa kursi makan bayi - seperti yang Anda lihat di bar?|Saya benar-benar minta maaf, Bu. Kursi bayinya masih digunakan.|Kursi bayinya masih digunakan, Bu. Apakah Anda ingin duduk di dekat area bermain? Dengan begitu, Anda bisa minum teh sementara bayi Anda bermain.|Ups! Kursi bayinya masih digunakan! Apa yang sebaiknya Anda katakan?",
+  "correct": [
+   "Kursi bayinya masih digunakan, Bu. Apakah Anda ingin duduk di dekat area bermain? Dengan begitu, Anda bisa minum teh sementara bayi Anda bermain."
+  ]
+ },
+ {
+  "lesson": "Pengantar Sistem Manajemen Hubungan Pelanggan",
+  "options": [
+   "Pemindai kode batang",
+   "Kalkulator",
+   "Kode batang",
+   "Daftar barang yang dibeli pada kunjungan terakhir"
+  ],
+  "wrong": [],
+  "at": "2026-12-01T23:38:06.895Z",
+  "qid": "Silakan klik ikon audio untuk mendengarkan opsi. Pilih opsi yang tepat dan klik Kirim.|Anita bekerja sebagai seorang kasir di pasar swalayan populer. Dia cepat dalam mengorganisir barang dan mengeluarkan tagihan.|Pemindai kode batang|Manakah dari bagian berikut yang merupakan bagian penting dari alat poin penjualan (POS) di pasar swalayannya?",
+  "correct": [
+   "Pemindai kode batang"
+  ]
+ },
+ {
+  "lesson": "Pengantar Sistem Manajemen Hubungan Pelanggan",
+  "options": [
+   "Ron harus menerapkan sistem Manajemen Hubungan Pelanggan (CRM) di tokonya untuk menganalisis pembelian pelanggan.",
+   "Ron harus menyimpan satu buku log dan memasukkan semua rincian pembelian pelanggan.",
+   "Ron harus memasukkan pesanan pembelian pelanggan secara manual melalui lembar kerja Excel."
+  ],
+  "wrong": [],
+  "at": "2026-12-01T23:38:37.824Z",
+  "qid": "Bagaimana cara Ron untuk bisa mencapai tujuannya?|Ron harus menerapkan sistem Manajemen Hubungan Pelanggan (CRM) di tokonya untuk menganalisis pembelian pelanggan.|Ron harus menyimpan satu buku log dan memasukkan semua rincian pembelian pelanggan.|Ron harus memasukkan pesanan pembelian pelanggan secara manual melalui lembar kerja Excel.",
+  "correct": [
+   "Ron harus menerapkan sistem Manajemen Hubungan Pelanggan (CRM) di tokonya untuk menganalisis pembelian pelanggan."
+  ]
+ },
+ {
+  "lesson": "Pengantar Sistem Manajemen Hubungan Pelanggan",
+  "options": [
+   "CRM Kolaboratif",
+   "CRM Operasional",
+   "CRM Analitik"
+  ],
+  "wrong": [],
+  "at": "2026-12-01T23:39:02.892Z",
+  "qid": "Sebuah perusahaan ingin meningkatkan komunikasi dan kolaborasi antara tim penjualan dan tim layanan pelanggannya.|CRM Kolaboratif|CRM Operasional|Jenis sistem Manajemen Hubungan Pelanggan (CRM) manakah yang sebaiknya mereka gunakan?",
+  "correct": [
+   "CRM Kolaboratif"
+  ]
+ },
+ {
+  "lesson": "Pengantar Sistem Manajemen Hubungan Pelanggan",
+  "options": [
+   "CRM Kolaboratif",
+   "CRM Operasional",
+   "CRM Analitik"
+  ],
+  "wrong": [],
+  "at": "2026-12-01T23:39:08.978Z",
+  "qid": "Sebuah bisnis ingin mengidentifikasi pola dan tren data pelanggan untuk meningkatkan kampanye pemasarannya.|CRM Kolaboratif|CRM Operasional|Jenis sistem Manajemen Hubungan Pelanggan (CRM) manakah yang sebaiknya mereka gunakan?",
+  "correct": [
+   "CRM Analitik"
+  ]
+ },
+ {
+  "lesson": "Pengantar Sistem Manajemen Hubungan Pelanggan",
+  "options": [
+   "CRM Kolaboratif",
+   "CRM Operasional",
+   "CRM Analitik"
+  ],
+  "wrong": [],
+  "at": "2026-12-01T23:39:16.164Z",
+  "qid": "Suatu perusahaan ingin meningkatkan layanan pelanggannya dengan mengotomatisasi proses penanganan keluhan pelanggan.|CRM Kolaboratif|CRM Operasional|Jenis sistem Manajemen Hubungan Pelanggan (CRM) manakah yang sebaiknya mereka gunakan?",
+  "correct": [
+   "CRM Operasional"
+  ]
+ },
+ {
+  "lesson": "Pengantar Sistem Manajemen Hubungan Pelanggan",
+  "options": [
+   "Beritahu pelanggan untuk berkunjung lagi nanti, karena stok akan diisi ulang besok.",
+   "Sarankan merek roti lain dengan rasa serupa dan tawarkan diskon kepada pelanggan.",
+   "Masukkan kode batang secara manual ke dalam sistem penagihan."
+  ],
+  "wrong": [],
+  "at": "2026-12-01T23:40:46.295Z",
+  "qid": "Klik ikon audio untuk mendengarkan opsi.|Pilih opsi yang tepat dan klik Kirim.|Karena roti itu adalah bungkus terakhir yang tersedia di toko, sebaiknya apa yang harus Jon lakukan?|Beritahu pelanggan untuk berkunjung lagi nanti, karena stok akan diisi ulang besok.",
+  "correct": [
+   "Masukkan kode batang secara manual ke dalam sistem penagihan."
+  ]
+ },
+ {
+  "lesson": "Pengantar Sistem Manajemen Hubungan Pelanggan",
+  "options": [
+   "Katakan padanya bahwa jika dia tidak membayar dengan uang tunai atau kartu lain, akan menjadi sulit untuk membantunya.",
+   "Sarankan dia untuk menggunakan kartu kredit lain jika dia memilikinya.",
+   "Coba memasukkan kartu kredit tersebut daripada menggeseknya."
+  ],
+  "wrong": [],
+  "at": "2026-12-01T23:41:29.011Z",
+  "qid": "Bagaimana sebaiknya Jon menyikapi situasi ini tanpa membuat Ria semakin marah?|Katakan padanya bahwa jika dia tidak membayar dengan uang tunai atau kartu lain, akan menjadi sulit untuk membantunya.|Sarankan dia untuk menggunakan kartu kredit lain jika dia memilikinya.|Coba memasukkan kartu kredit tersebut daripada menggeseknya.",
+  "correct": [
+   "Coba memasukkan kartu kredit tersebut daripada menggeseknya."
+  ]
+ },
+ {
+  "lesson": "Pengantar Sistem Manajemen Hubungan Pelanggan",
+  "options": [
+   "Jon memasukkan nomor telepon Bapak Smith, dan tidak ada riwayat catatan tentang dirinya yang muncul.",
+   "Bapak Smith sepertinya tidak terbiasa dengan toko ritel itu.",
+   "Bapak Smith terlihat bersemangat dan sedang mencari banyak pilihan diskon yang berbeda."
+  ],
+  "wrong": [],
+  "at": "2026-12-01T23:42:12.843Z",
+  "qid": "Bagaimana Jon mengetahui bahwa Bapak Smith bukan anggota jaringan ritelnya?|Jon memasukkan nomor telepon Bapak Smith, dan tidak ada riwayat catatan tentang dirinya yang muncul.|Bapak Smith sepertinya tidak terbiasa dengan toko ritel itu.|Bapak Smith terlihat bersemangat dan sedang mencari banyak pilihan diskon yang berbeda.",
+  "correct": [
+   "Jon memasukkan nomor telepon Bapak Smith, dan tidak ada riwayat catatan tentang dirinya yang muncul."
+  ]
+ },
+ {
+  "lesson": "Dasar-Dasar Komputer",
+  "options": [
+   "Pintar dalam matematika.",
+   "Kemampuan menggunakan komputer, laptop, tablet, atau ponsel pintar untuk melakukan tugas secara daring.",
+   "Kemampuan membaca dan menulis dalam bahasa Inggris.",
+   "Mengetahui cara memperbaiki perangkat digital."
+  ],
+  "wrong": [],
+  "at": "2026-12-01T23:49:13.107Z",
+  "qid": "Pintar dalam matematika.|Kemampuan menggunakan komputer, laptop, tablet, atau ponsel pintar untuk melakukan tugas secara daring.|Kemampuan membaca dan menulis dalam bahasa Inggris.",
+  "correct": [
+   "Kemampuan menggunakan komputer, laptop, tablet, atau ponsel pintar untuk melakukan tugas secara daring."
+  ]
+ },
+ {
+  "lesson": "Dasar-Dasar Komputer",
+  "options": [
+   "Untuk melakukan berbagai tugas dengan mudah di tempat kerja.",
+   "Untuk bermain permainan luar ruangan dengan lebih baik",
+   "Untuk pamer kepada teman",
+   "Untuk menjadi orang terkenal"
+  ],
+  "wrong": [],
+  "at": "2026-12-01T23:49:19.730Z",
+  "qid": "Untuk melakukan berbagai tugas dengan mudah di tempat kerja.|Untuk bermain permainan luar ruangan dengan lebih baik|Untuk pamer kepada teman",
+  "correct": [
+   "Untuk melakukan berbagai tugas dengan mudah di tempat kerja."
+  ]
+ },
+ {
+  "lesson": "Dasar-Dasar Komputer",
+  "options": [
+   "Mesin ketik",
+   "Komputer, laptop, ponsel pintar, dan tablet",
+   "Dompet kulit dan tas kerja",
+   "Map"
+  ],
+  "wrong": [],
+  "at": "2026-12-01T23:49:50.975Z",
+  "qid": "Mesin ketik|Komputer, laptop, ponsel pintar, dan tablet|Dompet kulit dan tas kerja",
+  "correct": [
+   "Komputer, laptop, ponsel pintar, dan tablet"
+  ]
+ },
+ {
+  "lesson": "Dasar-Dasar Komputer",
+  "options": [
+   "Memanjat pohon",
+   "Menonton video",
+   "Mengobrol dengan teman",
+   "Mengirim surel"
+  ],
+  "wrong": [],
+  "at": "2026-12-01T23:49:58.638Z",
+  "qid": "Memanjat pohon|Menonton video|Mengobrol dengan teman|Manakah dari tugas-tugas berikut ini yang tidak dapat dilakukan dengan teknologi digital?",
+  "correct": [
+   "Memanjat pohon"
+  ]
+ },
+ {
+  "lesson": "Dasar-Dasar Komputer",
+  "options": [
+   "Berolahraga",
+   "Mengikuti instruksi dan mengelola data",
+   "Membuat kopi",
+   "Membuat kue kering"
+  ],
+  "wrong": [],
+  "at": "2026-12-01T23:50:27.078Z",
+  "qid": "Berolahraga|Mengikuti instruksi dan mengelola data|Membuat kopi",
+  "correct": [
+   "Mengikuti instruksi dan mengelola data"
+  ]
+ },
+ {
+  "lesson": "Dasar-Dasar Komputer",
+  "options": [
+   "Memberikan atau menampilkan informasi",
+   "Membersihkan rumah",
+   "Memasak makanan",
+   "Mengendarai mobil"
+  ],
+  "wrong": [],
+  "at": "2026-12-01T23:50:33.577Z",
+  "qid": "Memberikan atau menampilkan informasi|Membersihkan rumah|Memasak makanan",
+  "correct": [
+   "Memberikan atau menampilkan informasi"
+  ]
+ },
+ {
+  "lesson": "Dasar-Dasar Komputer",
+  "options": [
+   "Mencetak halaman",
+   "Menghidupkan atau mematikan komputer",
+   "Menghemat energi",
+   "Mengubah warna pada komputer"
+  ],
+  "wrong": [],
+  "at": "2026-12-01T23:51:01.754Z",
+  "qid": "Mencetak halaman|Menghidupkan atau mematikan komputer|Menghemat energi",
+  "correct": [
+   "Menghidupkan atau mematikan komputer"
+  ]
+ },
+ {
+  "lesson": "Dasar-Dasar Komputer",
+  "options": [
+   "Secara nirkabel atau menggunakan kabel",
+   "Dengan menyimpannya di komputer",
+   "Menggunakan kunci ajaib",
+   "Dengan berbicara pada komputer"
+  ],
+  "wrong": [],
+  "at": "2026-12-01T23:51:09.120Z",
+  "qid": "Secara nirkabel atau menggunakan kabel|Dengan menyimpannya di komputer|Menggunakan kunci ajaib|Bagaimana cara untuk menghubungkan perangkat lain ke komputer?",
+  "correct": [
+   "Secara nirkabel atau menggunakan kabel"
+  ]
+ },
+ {
+  "lesson": "Membuat Dokumen Menggunakan MS Word",
+  "options": [
+   "Pisahkan paragraf menjadi subjudul.",
+   "Meningkatkan pengetahuan tentang subjek.",
+   "Memperbaiki kesalahan ejaan dan struktur kalimat.",
+   "Untuk konten, gunakan ukuran huruf yang sama.",
+   "Berikan jeda baris."
+  ],
+  "wrong": [
+   [
+    "Pisahkan paragraf menjadi subjudul."
+   ],
+   [
+    "Berikan jeda baris."
+   ]
+  ],
+  "at": "2026-12-01T23:52:00.941Z",
+  "qid": "Silakan klik ikon audio untuk mendengarkan opsi. Pilih semua pemformatan yang perlu dilakukan dan klik kirim.|Pisahkan paragraf menjadi subjudul.|Meningkatkan pengetahuan tentang subjek."
+ },
+ {
+  "lesson": "Membuat Dokumen Menggunakan MS Word",
+  "options": [
+   "Buletin",
+   "Brosur",
+   "Surat",
+   "Buku panduan"
+  ],
+  "wrong": [],
+  "at": "2026-12-01T23:52:56.233Z",
+  "qid": "Berbagai skenario, di mana dokumen Word yang dapat membantu, diberikan. Berdasarkan situasi, pilihlah jenis dokumen yang tepat untuk digunakan.|Buletin|Brosur",
+  "correct": [
+   "Brosur"
+  ]
+ },
+ {
+  "lesson": "Membuat Dokumen Menggunakan MS Word",
+  "options": [
+   "Surat",
+   "Brosur",
+   "Laporan",
+   "Presentasi"
+  ],
+  "wrong": [],
+  "at": "2026-12-01T23:53:03.781Z",
+  "qid": "Berbagai skenario, di mana dokumen Word yang dapat membantu, diberikan. Berdasarkan situasi, pilihlah jenis dokumen yang tepat untuk digunakan.|Surat|Brosur|Seorang karyawan ingin meminta biaya penggantian atas pengeluarannya.",
+  "correct": [
+   "Surat"
+  ]
+ },
+ {
+  "lesson": "Membuat Dokumen Menggunakan MS Word",
+  "options": [
+   "Buku panduan",
+   "Laporan",
+   "Presentasi",
+   "Buletin"
+  ],
+  "wrong": [],
+  "at": "2026-12-01T23:53:12.334Z",
+  "qid": "Berbagai skenario, di mana dokumen Word yang dapat membantu, diberikan. Berdasarkan situasi, pilihlah jenis dokumen yang tepat untuk digunakan.|Buku panduan|Laporan|Seorang manajer ingin mengadakan sesi pengenalan untuk karyawan baru.",
+  "correct": [
+   "Presentasi"
+  ]
+ },
+ {
+  "lesson": "Membuat Dokumen Menggunakan MS Word",
+  "options": [
+   "CTRL+Z",
+   "CTRL+R",
+   "CTRL+Y",
+   "CTRL+N"
+  ],
+  "wrong": [],
+  "at": "2026-12-01T23:55:12.619Z",
+  "qid": "Silakan klik ikon audio untuk mendengarkan opsi. Pilih pintasan yang tepat untuk menjalankan fungsi dan klik Kirim.|Pada layar terdapat tiga tugas yang perlu dilakukan di Microsoft Word.|CTRL+Z|Ulangi langkah terakhir menambahkan baris untuk mendapatkan beberapa baris dalam tabel.",
+  "correct": [
+   "CTRL+Y"
+  ]
+ },
+ {
+  "lesson": "Membuat Dokumen Menggunakan MS Word",
+  "options": [
+   "CTRL+A",
+   "CTRL+1",
+   "CTRL+Enter",
+   "CTRL+N"
+  ],
+  "wrong": [],
+  "at": "2026-12-01T23:55:17.519Z",
+  "qid": "Silakan klik ikon audio untuk mendengarkan opsi. Pilih pintasan yang tepat untuk menjalankan fungsi dan klik kirim.|Pada layar terdapat tiga tugas yang perlu dilakukan di Microsoft Word. Pilih pintasan yang tepat untuk menjalankan fungsi dan klik Kirim.|CTRL+A|Membuat dokumen baru tanpa menutup dokumen yang sedang dibuka.",
+  "correct": [
+   "CTRL+N"
+  ]
+ },
+ {
+  "lesson": "Membuat Dokumen Menggunakan MS Word",
+  "options": [
+   "Bantu Sara mengevaluasi langkah-langkah berikut yang akan membantunya membuat dokumen baru dengan pemformatan tertentu di Microsoft Word.",
+   "Gunakan aplikasi pihak ketiga untuk membuat dokumen dengan aturan pemformatan yang diinginkan, lalu mengimpornya ke Microsoft Word.",
+   "Buka dokumen kosong dan ketik teks yang diinginkan. Kemudian, sorot teks dan pilih ukuran huruf dan spasi garis yang diinginkan pada bagian \"Font\" dan \"Paragraf\" di tab \"Beranda\"."
+  ],
+  "wrong": [],
+  "at": "2026-12-01T23:56:57.228Z",
+  "qid": "Pilih opsi yang tepat dan klik Kirim.|Silakan klik ikon audio untuk mendengarkan opsi.|Bantu Sara mengevaluasi langkah-langkah berikut yang akan membantunya membuat dokumen baru dengan pemformatan tertentu di Microsoft Word.|Gunakan aplikasi pihak ketiga untuk membuat dokumen dengan aturan pemformatan yang diinginkan, lalu mengimpornya ke Microsoft Word.|Bantu Sara mengevaluasi langkah-langkah berikut yang akan membantunya membuat dokumen baru dengan pemformatan tertentu di Microsoft Word.",
+  "correct": [
+   "Buka dokumen kosong dan ketik teks yang diinginkan. Kemudian, sorot teks dan pilih ukuran huruf dan spasi garis yang diinginkan pada bagian \"Font\" dan \"Paragraf\" di tab \"Beranda\"."
+  ]
+ },
+ {
+  "lesson": "Membuat Dokumen Menggunakan MS Word",
+  "options": [
+   "Ctrl+C untuk memilih semua teks, Ctrl+A untuk menyalin, dan Ctrl+X untuk menempelkan.",
+   "Ctrl+X untuk memotong, Ctrl+Z untuk menyalin, dan Ctrl+Y untuk menempelkan.",
+   "Ctrl+A untuk memilih semua teks, Ctrl+C untuk menyalin, dan Ctrl+V untuk menempelkan."
+  ],
+  "wrong": [],
+  "at": "2026-12-01T23:57:18.617Z",
+  "qid": "Bantu Sara menemukan pintasan papan tombol yang dapat digunakan untuk menyelesaikan tugas yang diberikan.|Ctrl+C untuk memilih semua teks, Ctrl+A untuk menyalin, dan Ctrl+X untuk menempelkan.|Ctrl+X untuk memotong, Ctrl+Z untuk menyalin, dan Ctrl+Y untuk menempelkan.|Ctrl+A untuk memilih semua teks, Ctrl+C untuk menyalin, dan Ctrl+V untuk menempelkan.",
+  "correct": [
+   "Ctrl+A untuk memilih semua teks, Ctrl+C untuk menyalin, dan Ctrl+V untuk menempelkan."
+  ]
+ },
+ {
+  "lesson": "Membuat Dokumen Menggunakan MS Word",
+  "options": [
+   "Bantu Sara menemukan cara yang tepat untuk menyisipkan gambar ke dalam dokumen Microsoft Word.",
+   "Klik \"Desain\" pada panel di bagian atas jendela Word, kemudian pilih \"Sisipkan Gambar\", lalu pilih gambar yang diinginkan.",
+   "Klik ”Sisipkan\" pada menu \"File\", lalu pilih \"Gambar\", kemudian pilih gambar yang diinginkan dari File Explorer.",
+   "Klik “Sisipkan\" pada panel di bagian atas jendela Word, lalu pilih “Gambar\" dan sisipkan gambar dari “Perangkat Ini\", \"Gambar Stok\", dan \"Gambar Online\".",
+   "Pilih opsi yang tepat dan klik Kirim.",
+   "Silakan klik ikon audio untuk mendengarkan opsi."
+  ],
+  "wrong": [],
+  "at": "2026-12-01T23:57:42.662Z",
+  "qid": "Bantu Sara menemukan cara yang tepat untuk menyisipkan gambar ke dalam dokumen Microsoft Word.|Klik \"Desain\" pada panel di bagian atas jendela Word, kemudian pilih \"Sisipkan Gambar\", lalu pilih gambar yang diinginkan.|Klik ”Sisipkan\" pada menu \"File\", lalu pilih \"Gambar\", kemudian pilih gambar yang diinginkan dari File Explorer.|Bantu Sara menemukan cara yang tepat untuk menyisipkan gambar ke dalam dokumen Microsoft Word.",
+  "correct": [
+   "Klik “Sisipkan\" pada panel di bagian atas jendela Word, lalu pilih “Gambar\" dan sisipkan gambar dari “Perangkat Ini\", \"Gambar Stok\", dan \"Gambar Online\"."
+  ]
+ },
+ {
+  "lesson": "Membuat Dokumen Menggunakan MS Word",
+  "options": [
+   "Bantu Sara dengan cara memberitahu langkah-langkah yang tepat untuk memeriksa kesalahan pengejaan dan tata bahasa dalam dokumen.",
+   "Klik tab \"File\" dan pilih \"Cetak\" untuk memeriksa kesalahan bahasa dan ejaan dalam dokumen.",
+   "Klik tab \"Alat\" dan pilih “Koreksi Otomatis\" untuk memeriksa kesalahan bahasa dan ejaan dalam dokumen.",
+   "Klik tab ”Peninjauan\" dan pilih \"Ejaan & Tata Bahasa\" untuk memeriksa kesalahan ejaan dan tata bahasa dalam dokumen.",
+   "Pilih opsi yang tepat dan klik Kirim.",
+   "Silakan klik ikon audio untuk mendengarkan opsi."
+  ],
+  "wrong": [],
+  "at": "2026-12-01T23:59:05.263Z",
+  "qid": "Bantu Sara dengan cara memberitahu langkah-langkah yang tepat untuk memeriksa kesalahan pengejaan dan tata bahasa dalam dokumen.|Klik tab \"File\" dan pilih \"Cetak\" untuk memeriksa kesalahan bahasa dan ejaan dalam dokumen.|Klik tab \"Alat\" dan pilih “Koreksi Otomatis\" untuk memeriksa kesalahan bahasa dan ejaan dalam dokumen.|Bantu Sara dengan cara memberitahu langkah-langkah yang tepat untuk memeriksa kesalahan pengejaan dan tata bahasa dalam dokumen.",
+  "correct": [
+   "Klik tab ”Peninjauan\" dan pilih \"Ejaan & Tata Bahasa\" untuk memeriksa kesalahan ejaan dan tata bahasa dalam dokumen."
+  ]
+ },
+ {
+  "lesson": "Membuat Lembar Kerja Menggunakan MS Excel",
+  "options": [
+   "Text Entry",
+   "Text Entry",
+   "Text Entry",
+   "Text Entry"
+  ],
+  "wrong": [
+   [
+    "Text Entry"
+   ]
+  ],
+  "at": "2026-12-02T00:00:15.377Z",
+  "qid": "Buatlah bagan di setiap kategori produk untuk menganalisis data.|Monica bekerja di sebuah toko ritel. Manajernya memintanya untuk menyiapkan laporan penjualan dari berbagai kategori produk di toko tersebut. Monica menerapkan empat faktor dan menggunakan alat bantu analisis data untuk menyiapkan laporan tersebut.|Identifikasi tujuan dari data yang akan dianalisis.|Bantu Monica dengan menyusun langkah-langkah dalam urutan yang benar yang harus dia ikuti."
+ },
+ {
+  "lesson": "Membuat Lembar Kerja Menggunakan MS Excel",
+  "options": [
+   "Ana harus membuka sebuah penyunting teks dan menggunakannya untuk menulis sebuah naskah guna mengimpor data penjualan dari pangkalan data.",
+   "Ana harus membuka Excel dan mulai mengetikkan data penjualan secara manual ke dalam lembar kerja yang baru.",
+   "Ana harus membuka Excel dan gunakan tab \"Data\" untuk mengimpor data penjualan dari berkas dalam format yang kompatibel."
+  ],
+  "wrong": [],
+  "at": "2026-12-02T00:05:50.831Z",
+  "qid": "Pilih opsi yang tepat dan klik kirim.|Klik ikon audio untuk mendengarkan opsi.|Manakah dari langkah-langkah berikut ini yang harus dilakukan Ana untuk mengimpor data penjualan?|Ana harus membuka sebuah penyunting teks dan menggunakannya untuk menulis sebuah naskah guna mengimpor data penjualan dari pangkalan data.",
+  "correct": [
+   "Ana harus membuka Excel dan gunakan tab \"Data\" untuk mengimpor data penjualan dari berkas dalam format yang kompatibel."
+  ]
+ },
+ {
+  "lesson": "Membuat Lembar Kerja Menggunakan MS Excel",
+  "options": [
+   "Urutkan",
+   "Bekukan Panel",
+   "Hapus Duplikat"
+  ],
+  "wrong": [],
+  "at": "2026-12-02T00:06:29.971Z",
+  "qid": "Manakah dari alat pembersihan data berikut ini yang harus digunakan untuk menghapus beberapa entri dengan data yang sama?|Urutkan|Bekukan Panel",
+  "correct": [
+   "Hapus Duplikat"
+  ]
+ },
+ {
+  "lesson": "Membuat Lembar Kerja Menggunakan MS Excel",
+  "options": [
+   "Alat teks-ke-kolom",
+   "Alat Filter",
+   "Alat PivotTable"
+  ],
+  "wrong": [],
+  "at": "2026-12-02T00:06:56.781Z",
+  "qid": "Manakah dari alat berikut ini yang dapat membantu meringkas data penjualan Ana?|Alat teks-ke-kolom|Alat Filter",
+  "correct": [
+   "Alat PivotTable"
+  ]
+ },
+ {
+  "lesson": "Keterampilan Penggunaan MS Excel untuk Meningkatkan Produktivitas Anda",
+  "options": [
+   "Hlookup digunakan untuk mengalikan nilai secara horizontal dalam baris, dan Vlookup digunakan untuk mengalikan nilai secara vertikal dalam kolom.",
+   "Hlookup digunakan untuk menjumlahkan nilai secara horizontal dalam baris, dan Vlookup digunakan untuk menjumlahkan nilai secara vertikal dalam kolom.",
+   "Hlookup digunakan untuk mencari secara horizontal dalam baris, dan Vlookup digunakan untuk mencari secara vertikal dalam kolom."
+  ],
+  "wrong": [],
+  "at": "2026-12-02T00:09:13.215Z",
+  "qid": "Anya mencoba mengingat kembali kursus pelatihan komputernya, di mana dia mempelajari fungsi-fungsi lanjutan Excel. Dia kebingungan dalam menggunakan fungsi Vlookup dan Hlookup di Excel. Mari kita bantu Anya mengidentifikasi tujuan yang benar dari keduanya.|Silakan klik ikon audio untuk mendengarkan opsi. Pilih opsi yang tepat dan klik Kirim.|Hlookup digunakan untuk mengalikan nilai secara horizontal dalam baris, dan Vlookup digunakan untuk mengalikan nilai secara vertikal dalam kolom.|Hlookup digunakan untuk menjumlahkan nilai secara horizontal dalam baris, dan Vlookup digunakan untuk menjumlahkan nilai secara vertikal dalam kolom.",
+  "correct": [
+   "Hlookup digunakan untuk mencari secara horizontal dalam baris, dan Vlookup digunakan untuk mencari secara vertikal dalam kolom."
+  ]
+ },
+ {
+  "lesson": "Keterampilan Penggunaan MS Excel untuk Meningkatkan Produktivitas Anda",
+  "options": [
+   "Dia harus memilih semua sel nama undangan dan kemudian menggunakan fungsi SUM dengan mengetik =SUM(Sel1,Sel2) untuk mendapatkan nama tamu yang dia cari.",
+   "Dia dapat mengurutkan daftar undangan dalam urutan menaik dengan memilih dan mengklik alfabet kolom dan memilih 'Data' pada menu bar utama. Dia kemudian harus memilih 'Urutkan'. Sebuah jendela akan muncul di mana dia harus memilih 'Urutkan berdasarkan' dan klik Diurutkan. Di jendela baru, dia harus memilih 'A-Z' di bawah tab 'Urutan' dan klik 'OK'.",
+   "Dia dapat mengurutkan daftar dengan memilih header kolom, membuka 'Data', dan memilih 'Filter'. Dia kemudian dapat memfilter tamu menurut abjad berdasarkan menu tarik turun yang tersedia."
+  ],
+  "wrong": [],
+  "at": "2026-12-02T00:09:44.704Z",
+  "qid": "Silakan klik ikon audio untuk mendengarkan opsi. Pilih opsi yang tepat dan klik Kirim.|Pilih opsi yang tepat dan klik Kirim.|Silakan klik ikon audio untuk mendengarkan opsi.|Sid sedang mengerjakan daftar undangan untuk undangan pembukaan ruang pamer baru perusahaannya. Daftarnya panjang, dan untuk setiap undangan, Sid memiliki nomor kontak dan nomor tamu yang mendampingi undangan tersebut. Sid merasa kesulitan untuk terus menggulir ke atas dan ke bawah untuk menemukan orang tertentu di daftar. Dia ingin daftarnya disusun berdasarkan abjad. Bantu Sid mengidentifikasi tindakan yang tepat untuk dilakukan.",
+  "correct": [
+   "Dia dapat mengurutkan daftar undangan dalam urutan menaik dengan memilih dan mengklik alfabet kolom dan memilih 'Data' pada menu bar utama. Dia kemudian harus memilih 'Urutkan'. Sebuah jendela akan muncul di mana dia harus memilih 'Urutkan berdasarkan' dan klik Diurutkan. Di jendela baru, dia harus memilih 'A-Z' di bawah tab 'Urutan' dan klik 'OK'."
+  ]
+ },
+ {
+  "lesson": "Keterampilan Penggunaan MS Excel untuk Meningkatkan Produktivitas Anda",
+  "options": [
+   "CTRL + F",
+   "CTRL + C",
+   "CTRL + Z"
+  ],
+  "wrong": [],
+  "at": "2026-12-02T00:10:23.547Z",
+  "qid": "Maya ingin membuat laporan data penjualan untuk dipresentasikan kepada manajernya. Dia perlu menyalin data penjualan dari beberapa lembar Excel ke dalam satu lembar untuk dianalisis.|Silakan klik ikon audio untuk mendengarkan opsi. Pilih opsi yang tepat dan klik Kirim.|Pintasan Excel mana yang harus dia gunakan?",
+  "correct": [
+   "CTRL + C"
+  ]
+ },
+ {
+  "lesson": "Keterampilan Penggunaan MS Excel untuk Meningkatkan Produktivitas Anda",
+  "options": [
+   "CTRL+Z",
+   "CTRL+A",
+   "CTRL+F"
+  ],
+  "wrong": [],
+  "at": "2026-12-02T00:10:29.302Z",
+  "qid": "Ron ingin menghapus semua pada lembar. Namun, lembar tersebut sangat panjang, dan dia tidak dapat menelusurinya untuk memilih lembar tersebut.|Silakan klik ikon audio untuk mendengarkan opsi. Pilih opsi yang tepat dan klik Kirim.|Dengan menggunakan pintasan manakah dia dapat memilih semua komponen lembar?",
+  "correct": [
+   "CTRL+A"
+  ]
+ },
+ {
+  "lesson": "Keterampilan Penggunaan MS Excel untuk Meningkatkan Produktivitas Anda",
+  "options": [
+   "CTRL + Shift + =",
+   "CTRL + N",
+   "ALT + F1"
+  ],
+  "wrong": [],
+  "at": "2026-12-02T00:10:36.831Z",
+  "qid": "Jo ingin menambahkan baris ke Excel miliknya. Dia bekerja dengan tenggat waktu yang ketat, dan dia harus menggunakan jalan pintas agar bisa lebih cepat.|Silakan klik ikon audio untuk mendengarkan opsi. Pilih opsi yang tepat dan klik Kirim.|Pintasan apa yang bisa dia gunakan untuk membuka tab serta menambahkan baris atau kolom?",
+  "correct": [
+   "CTRL + Shift + ="
+  ]
+ },
+ {
+  "lesson": "Keterampilan Penggunaan MS Excel untuk Meningkatkan Produktivitas Anda",
+  "options": [
+   "Saya akan mengimpor seluruh lembar Excel tahun lalu ke dalam lembar Excel tahun ini.",
+   "Saya akan mencari dan menyalin data secara manual.",
+   "Saya akan menggunakan fungsi VLOOKUP dan menentukan rentang sel untuk mencari data."
+  ],
+  "wrong": [],
+  "at": "2026-12-02T00:11:46.200Z",
+  "qid": "Silakan klik ikon audio untuk mendengarkan opsi.|Pilih opsi yang tepat, dan klik Kirim.|Bantu Ron menjawab pertanyaan ini dengan benar.|Saya akan mengimpor seluruh lembar Excel tahun lalu ke dalam lembar Excel tahun ini.",
+  "correct": [
+   "Saya akan menggunakan fungsi VLOOKUP dan menentukan rentang sel untuk mencari data."
+  ]
+ },
+ {
+  "lesson": "Keterampilan Penggunaan MS Excel untuk Meningkatkan Produktivitas Anda",
+  "options": [
+   "Dengan memfilter data untuk menampilkan nilai tertentu dan menggunakan diagram lingkaran.",
+   "Dengan mengurutkan data dalam urutan menaik dan menyorot kolomnya.",
+   "Dengan menggunakan tabel pivot untuk merangkum data dan histogram untuk memvisualisasikan data."
+  ],
+  "wrong": [],
+  "at": "2026-12-02T00:12:57.125Z",
+  "qid": "Bantu Ron menjawab pertanyaan ini dengan benar.|Dengan memfilter data untuk menampilkan nilai tertentu dan menggunakan diagram lingkaran.|Dengan mengurutkan data dalam urutan menaik dan menyorot kolomnya.|Dengan menggunakan tabel pivot untuk merangkum data dan histogram untuk memvisualisasikan data.",
+  "correct": [
+   "Dengan menggunakan tabel pivot untuk merangkum data dan histogram untuk memvisualisasikan data."
+  ]
+ },
+ {
+  "lesson": "Keterampilan Penggunaan MS Excel untuk Meningkatkan Produktivitas Anda",
+  "options": [
+   "Saya akan gunakan 'Ctrl + Shift + C'.",
+   "Saya akan gunakan ‘Ctrl + N.’",
+   "Saya akan gunakan ‘Ctrl + spasi.’"
+  ],
+  "wrong": [],
+  "at": "2026-12-02T00:13:32.670Z",
+  "qid": "Bantu Ron menjawab pertanyaan ini dengan benar.|Saya akan gunakan 'Ctrl + Shift + C'.|Saya akan gunakan ‘Ctrl + N.’",
+  "correct": [
+   "Saya akan gunakan ‘Ctrl + spasi.’"
+  ]
+ },
+ {
+  "lesson": "Fitur-Fitur MS Excel yang Berguna di Tempat Kerja",
+  "options": [
+   "Berikut adalah beberapa tugas yang berkaitan dengan pemformatan tabel. Pilih langkah yang tepat tentang cara melakukan tugas ini.",
+   "Tab Beranda > Format sebagai Tabel > Pilih gaya tabel > Pilih rentang sel > Klik OK",
+   "Pikirkan​​",
+   "Tugas 1 : Ubah data yang ada menjadi tabel.",
+   "​​​Sisa Percobaan​​"
+  ],
+  "wrong": [],
+  "at": "2026-12-02T00:15:30.806Z",
+  "qid": "Berikut adalah beberapa tugas yang berkaitan dengan pemformatan tabel. Pilih langkah yang tepat tentang cara melakukan tugas ini.|Pilih semua sel > klik kanan > Pilih Konversi ke Tabel|Pilih seluruh tabel > Desain Tabel > Format sebagai Tabel > Klik OK|Tab Beranda > Format sebagai Tabel > Pilih gaya tabel > Pilih rentang sel > Klik OK",
+  "correct": [
+   "Tab Beranda > Format sebagai Tabel > Pilih gaya tabel > Pilih rentang sel > Klik OK"
+  ]
+ },
+ {
+  "lesson": "Fitur-Fitur MS Excel yang Berguna di Tempat Kerja",
+  "options": [
+   "Dia harus memuat lembar lainnya dengan data yang perlu dimasukkan ke dalam lembar kerja utama.",
+   "Dia bisa memilih untuk menyertakan bidang yang dibutuhkan dan SUM atau penghitungan data lainnya menggunakan PivotTable.",
+   "Dia harus menghitung datanya terlebih dahulu menggunakan rumus ​​Excel​. Kemudian dia harus membuat tabel kecil tempat dia ingin memasukkan data. Dia harus menempelkan perhitungannya di sini."
+  ],
+  "wrong": [],
+  "at": "2026-12-02T00:19:26.246Z",
+  "qid": "Lee sedang mencoba merangkum tabel pada lembar kerja Excel utamanya. Bantu dia dengan metode dan langkah-langkah yang tepat untuk melakukannya.|Dia harus memuat lembar lainnya dengan data yang perlu dimasukkan ke dalam lembar kerja utama.|Dia bisa memilih untuk menyertakan bidang yang dibutuhkan dan SUM atau penghitungan data lainnya menggunakan PivotTable.|Dia harus menghitung datanya terlebih dahulu menggunakan rumus ​​Excel​. Kemudian dia harus membuat tabel kecil tempat dia ingin memasukkan data. Dia harus menempelkan perhitungannya di sini.",
+  "correct": [
+   "Dia bisa memilih untuk menyertakan bidang yang dibutuhkan dan SUM atau penghitungan data lainnya menggunakan PivotTable."
+  ]
+ },
+ {
+  "lesson": "Fitur-Fitur MS Excel yang Berguna di Tempat Kerja",
+  "options": [
+   "Ro juga harus menyorot semua sel di bawah 'Diskon', yang bernilai kurang dari sepuluh dengan warna merah.",
+   "Masuk ke tab Beranda pilih Pemformatan Bersyarat, pilih Sorot Sel, pilih Kurang dari, dan pilih data yang perlu diwarnai berdasarkan kondisi.",
+   "Buka tab Beranda, pilih Format sebagai Tabel, pilih aturan Kurang dari, dan masukkan kondisi IF untuk menyorot sel."
+  ],
+  "wrong": [],
+  "at": "2026-12-02T00:20:11.447Z",
+  "qid": "Ro juga harus menyorot semua sel di bawah 'Diskon', yang bernilai kurang dari sepuluh dengan warna merah.|Masuk ke tab Beranda pilih Pemformatan Bersyarat, pilih Sorot Sel, pilih Kurang dari, dan pilih data yang perlu diwarnai berdasarkan kondisi.|Pilih setiap sel yang kurang dari sepuluh dan isi sel dengan warna merah dari Opsi Pilihan di tab Beranda.|Buka tab Beranda, pilih Format sebagai Tabel, pilih aturan Kurang dari, dan masukkan kondisi IF untuk menyorot sel.",
+  "correct": [
+   "Masuk ke tab Beranda pilih Pemformatan Bersyarat, pilih Sorot Sel, pilih Kurang dari, dan pilih data yang perlu diwarnai berdasarkan kondisi."
+  ]
+ },
+ {
+  "lesson": "Fitur-Fitur MS Excel yang Berguna di Tempat Kerja",
+  "options": [
+   "Cek ejaan",
+   "Hapus duplikat",
+   "Ubah Huruf"
+  ],
+  "wrong": [],
+  "at": "2026-12-02T00:20:43.254Z",
+  "qid": "Pilih opsi yang tepat dan klik Kirim.|Silakan klik ikon audio untuk mendengarkan opsi.|Manakah dari alat pembersihan data berikut yang harus digunakan untuk menghapus banyak entri di Excel?",
+  "correct": [
+   "Hapus duplikat"
+  ]
+ },
+ {
+  "lesson": "Fitur-Fitur MS Excel yang Berguna di Tempat Kerja",
+  "options": [
+   "=B2>C2+​​​​TIME(0,30,0)",
+   "=IF(B2<C2,\"Terlambat\",\"Tepat waktu\")",
+   "=IF(B2>C2,\"Tepat waktu\", \"Terlambat\")",
+   "Manakah dari rumus berikut yang akan membantu menampilkan rincian hanya tamu yang terlambat saat keluar? (Asumsikan waktu keluar ada di sel B2 dan waktu keluar yang diharapkan ada di sel C2)"
+  ],
+  "wrong": [
+   [
+    "=IF(B2>C2,\"Tepat waktu\", \"Terlambat\")"
+   ]
+  ],
+  "at": "2026-12-02T00:21:21.345Z",
+  "qid": "=B2>C2+​​​​TIME(0,30,0)|=IF(B2<C2,\"Terlambat\",\"Tepat waktu\")|=IF(B2>C2,\"Tepat waktu\", \"Terlambat\")|Manakah dari rumus berikut yang akan membantu menampilkan rincian hanya tamu yang terlambat saat keluar? (Asumsikan waktu keluar ada di sel B2 dan waktu keluar yang diharapkan ada di sel C2)"
+ },
+ {
+  "lesson": "Membuat Presentasi Visual menggunakan MS Powerpoint",
+  "options": [
+   "#dropdown",
+   "Pilih fitur yang tepat dari menu tarik-turun dan klik Kirim.|down arrow icon 1 / Pikirkan​​ / ​​​Sisa Percobaan​​",
+   "Sisipkan bagan dan tabel.",
+   "Tambahkan gambar dan bentuk.",
+   "Tambahkan tema.",
+   "Periksa ejaan dan tata bahasa.",
+   "Tambahkan animasi."
+  ],
+  "wrong": [
+   [
+    "Sisipkan bagan dan tabel."
+   ]
+  ],
+  "at": "2026-12-02T00:22:51.932Z",
+  "correct": [
+   "Tambahkan tema."
+  ]
+ },
+ {
+  "lesson": "Membuat Presentasi Visual menggunakan MS Powerpoint",
+  "options": [
+   "#dropdown",
+   "Anda harus menyajikan nomor absen, nilai, dan nama teman sekelas Anda. Bagaimana Anda dapat menyajikannya dengan menggunakan PowerPoint?|down arrow icon 1 / Pikirkan​​ / ​​​Sisa Percobaan​​",
+   "Sisipkan bagan dan tabel.",
+   "Tambahkan gambar dan bentuk.",
+   "Tambahkan tema.",
+   "Periksa ejaan dan tata bahasa.",
+   "Tambahkan animasi."
+  ],
+  "wrong": [],
+  "at": "2026-12-02T00:23:14.264Z",
+  "correct": [
+   "Sisipkan bagan dan tabel."
+  ]
+ },
+ {
+  "lesson": "Membuat Presentasi Visual menggunakan MS Powerpoint",
+  "options": [
+   "Tambahkan animasi.",
+   "Tambahkan gambar.",
+   "Gunakan poin-poin.",
+   "Gunakan bagan."
+  ],
+  "wrong": [],
+  "at": "2026-12-02T00:23:27.044Z",
+  "qid": "Anya telah menambahkan detail proyek dalam bentuk paragraf pada setiap slide.|Fitur mana yang sebaiknya dia gunakan untuk menghindari penggunaan paragraf dan membuat presentasinya lebih ringkas?|Tambahkan animasi.",
+  "correct": [
+   "Gunakan poin-poin."
+  ]
+ },
+ {
+  "lesson": "Membuat Presentasi Visual menggunakan MS Powerpoint",
+  "options": [
+   "Tambahkan tema.",
+   "Tambahkan animasi.",
+   "Tambahkan bagan dan tabel.",
+   "Tambahkan gambar proyek yang berbeda."
+  ],
+  "wrong": [],
+  "at": "2026-12-02T00:23:34.430Z",
+  "qid": "Fitur PowerPoint mana yang harus dia gunakan untuk mempresentasikan dan membandingkan kemajuannya?|Tambahkan tema.|Tambahkan animasi.|Anya harus membandingkan kemajuan proyek bulan sebelumnya dan bulan ini.",
+  "correct": [
+   "Tambahkan bagan dan tabel."
+  ]
+ },
+ {
+  "lesson": "Membuat Presentasi Visual menggunakan MS Powerpoint",
+  "options": [
+   "Presentasi dapat meningkatkan keterlibatan audiens dan pemahaman tentang konsep-konsep yang kompleks.",
+   "Alat bantu visual tidak membantu dalam menyampaikan ide selama presentasi.",
+   "Isi presentasi lebih penting daripada penyampaiannya.",
+   "Presentasi hanya diperlukan untuk lingkungan akademis atau profesional."
+  ],
+  "wrong": [],
+  "at": "2026-12-02T00:24:00.680Z",
+  "qid": "Manakah dari pernyataan berikut ini yang benar tentang nilai presentasi sebagai alat untuk mengomunikasikan ide kita?|Presentasi dapat meningkatkan keterlibatan audiens dan pemahaman tentang konsep-konsep yang kompleks.|Alat bantu visual tidak membantu dalam menyampaikan ide selama presentasi.|Presentasi hanya diperlukan untuk lingkungan akademis atau profesional.",
+  "correct": [
+   "Presentasi dapat meningkatkan keterlibatan audiens dan pemahaman tentang konsep-konsep yang kompleks."
+  ]
+ },
+ {
+  "lesson": "Membuat Presentasi Visual menggunakan MS Powerpoint",
+  "options": [
+   "Dia dapat mengisi semua salindia dengan warna yang sama. Untuk melakukannya, Aisha dapat membuka Sisipkan -> Bentuk -> Memilih kotak teks -> Mengisi kotak teks dengan satu warna dan memperbesarnya di seluruh salindia.",
+   "Dia dapat menggunakan templat PowerPoint yang sudah ada. Aisha dapat mengarahkan ke Salindia Baru -> Presentasi Kosong -> Desain -> Tema dan memilih tema yang sesuai dengan tujuan presentasinya.",
+   "Dia dapat menambahkan gambar latar belakang yang sama ke semua salindia. Untuk melakukannya, Aisha dapat membuka Sisipkan -> Gambar -> Perangkat ini -> Sisipkan Gambar dari Perangkat Ini -> Buka."
+  ],
+  "wrong": [],
+  "at": "2026-12-02T00:25:17.083Z",
+  "qid": "Langkah-langkah apa yang harus Aisha ambil untuk mencapai konsistensi dalam desain presentasinya, dan bagaimana ia bisa mencapai tujuan ini?|Dia dapat mengisi semua salindia dengan warna yang sama. Untuk melakukannya, Aisha dapat membuka Sisipkan -> Bentuk -> Memilih kotak teks -> Mengisi kotak teks dengan satu warna dan memperbesarnya di seluruh salindia.|Dia dapat menggunakan templat PowerPoint yang sudah ada. Aisha dapat mengarahkan ke Salindia Baru -> Presentasi Kosong -> Desain -> Tema dan memilih tema yang sesuai dengan tujuan presentasinya.|Dia dapat menambahkan gambar latar belakang yang sama ke semua salindia. Untuk melakukannya, Aisha dapat membuka Sisipkan -> Gambar -> Perangkat ini -> Sisipkan Gambar dari Perangkat Ini -> Buka.",
+  "correct": [
+   "Dia dapat menggunakan templat PowerPoint yang sudah ada. Aisha dapat mengarahkan ke Salindia Baru -> Presentasi Kosong -> Desain -> Tema dan memilih tema yang sesuai dengan tujuan presentasinya."
+  ]
+ },
+ {
+  "lesson": "Membuat Presentasi Visual menggunakan MS Powerpoint",
+  "options": [
+   "Aisha dapat mencari gambar secara daring dan menyeret serta melepaskannya ke dalam salindia. Kemudian, ia dapat mengubah ukuran atau menyesuaikan gambar yang dipilih sesuai kebutuhannya.",
+   "Aisha dapat menambahkan gambar ke salindia PowerPointnya dengan menyalin dan menempelkannya langsung dari peramban webnya. Setelah selesai, dia dapat mengubah ukurannya sesuai kebutuhan.",
+   "Aisha dapat menambahkan gambar ke salindia PowerPoint-nya dengan mengklik tab \" Sisipkan \", pilih \" Gambar \", pilih gambar yang ingin dia gunakan dari komputernya dari pilihan \" Perangkat Ini\", lalu ubah ukuran dan posisikan gambar tersebut sesuai yang diinginkan pada salindia."
+  ],
+  "wrong": [],
+  "at": "2026-12-02T00:25:57.398Z",
+  "qid": "Dapatkah Anda memberikan panduan tentang langkah-langkah yang tepat yang harus dilakukan Aisha untuk menyisipkan gambar ke dalam salindianya?|Aisha dapat mencari gambar secara daring dan menyeret serta melepaskannya ke dalam salindia. Kemudian, ia dapat mengubah ukuran atau menyesuaikan gambar yang dipilih sesuai kebutuhannya.|Aisha dapat menambahkan gambar ke salindia PowerPointnya dengan menyalin dan menempelkannya langsung dari peramban webnya. Setelah selesai, dia dapat mengubah ukurannya sesuai kebutuhan.|Aisha dapat menambahkan gambar ke salindia PowerPoint-nya dengan mengklik tab \" Sisipkan \", pilih \" Gambar \", pilih gambar yang ingin dia gunakan dari komputernya dari pilihan \" Perangkat Ini\", lalu ubah ukuran dan posisikan gambar tersebut sesuai yang diinginkan pada salindia.",
+  "correct": [
+   "Aisha dapat menambahkan gambar ke salindia PowerPoint-nya dengan mengklik tab \" Sisipkan \", pilih \" Gambar \", pilih gambar yang ingin dia gunakan dari komputernya dari pilihan \" Perangkat Ini\", lalu ubah ukuran dan posisikan gambar tersebut sesuai yang diinginkan pada salindia."
+  ]
+ },
+ {
+  "lesson": "Membuat Presentasi Visual menggunakan MS Powerpoint",
+  "options": [
+   "Aisha dapat membuat bagan atau grafik untuk menyajikan data survei secara visual dalam presentasi PowerPoint-nya. Dia dapat menggunakan tab Sisipkan untuk memilih jenis bagan atau grafik yang paling sesuai dengan datanya.",
+   "Aisha dapat menyampaikan data survei dalam presentasinya sebagai teks tanpa alat bantu visual.",
+   "Aisha dapat memformat teks dengan warna dan ukuran huruf yang berbeda untuk membuatnya menarik secara visual. Dia juga dapat menambahkan beberapa gambar untuk membuat datanya lebih menarik."
+  ],
+  "wrong": [],
+  "at": "2026-12-02T00:26:12.453Z",
+  "qid": "Aisha dapat membuat bagan atau grafik untuk menyajikan data survei secara visual dalam presentasi PowerPoint-nya. Dia dapat menggunakan tab Sisipkan untuk memilih jenis bagan atau grafik yang paling sesuai dengan datanya.|Aisha dapat menyampaikan data survei dalam presentasinya sebagai teks tanpa alat bantu visual.|Aisha dapat memformat teks dengan warna dan ukuran huruf yang berbeda untuk membuatnya menarik secara visual. Dia juga dapat menambahkan beberapa gambar untuk membuat datanya lebih menarik.|Apa cara terbaik untuk menyajikan data ini di dalam PowerPoint?",
+  "correct": [
+   "Aisha dapat membuat bagan atau grafik untuk menyajikan data survei secara visual dalam presentasi PowerPoint-nya. Dia dapat menggunakan tab Sisipkan untuk memilih jenis bagan atau grafik yang paling sesuai dengan datanya."
+  ]
+ },
+ {
+  "lesson": "Membuat Presentasi Visual menggunakan MS Powerpoint",
+  "options": [
+   "Aisha dapat menggunakan fitur \" Animasi\" di PowerPoint untuk mengontrol kecepatan penyajian informasi kepada audiensnya.",
+   "Aisha dapat menggunakan fitur \"Desain\" pada PowerPoint untuk mengontrol kecepatan penyajian informasi kepada audiensnya.",
+   "Aisha dapat menggunakan fitur \"Transisi\" di PowerPoint untuk mengontrol kecepatan penyajian informasi kepada audiensnya."
+  ],
+  "wrong": [],
+  "at": "2026-12-02T00:26:36.237Z",
+  "qid": "Aisha dapat menggunakan fitur \" Animasi\" di PowerPoint untuk mengontrol kecepatan penyajian informasi kepada audiensnya.|Aisha dapat menggunakan fitur \"Desain\" pada PowerPoint untuk mengontrol kecepatan penyajian informasi kepada audiensnya.|Aisha dapat menggunakan fitur \"Transisi\" di PowerPoint untuk mengontrol kecepatan penyajian informasi kepada audiensnya.|Untuk mengatasi masalah ini, fitur PowerPoint apa yang dapat digunakan Aisha?",
+  "correct": [
+   "Aisha dapat menggunakan fitur \" Animasi\" di PowerPoint untuk mengontrol kecepatan penyajian informasi kepada audiensnya."
+  ]
+ },
+ {
+  "lesson": "Keterampilan Penggunaan MS PowerPoint untuk meningkatkan Produktivitas Anda",
+  "options": [
+   "SmartArt",
+   "Pewarna Format",
+   "Master Slide"
+  ],
+  "wrong": [],
+  "at": "2026-12-02T00:27:44.068Z",
+  "qid": "Juan mengikuti kursus pelatihan komputer selama liburan. Dia mencoba mengingat kembali fungsi penting pada PowerPoint, yang memungkinkannya untuk mengerjakan beberapa salindia sekaligus dengan mudah.|SmartArt|Pewarna Format",
+  "correct": [
+   "Master Slide"
+  ]
+ },
+ {
+  "lesson": "Keterampilan Penggunaan MS PowerPoint untuk meningkatkan Produktivitas Anda",
+  "options": [
+   "Sisipkan kotak teks dan tambahkan catatan pidato ke dalamnya.",
+   "Gunakan WordArt untuk menambahkan teks ke salindia.",
+   "Tambahkan catatan di bawah setiap salindia secara terpisah."
+  ],
+  "wrong": [],
+  "at": "2026-12-02T00:28:23.273Z",
+  "qid": "Maya sedang menyiapkan pidato untuk presentasinya. Dia perlu menambahkan catatan di setiap salindia.|Sisipkan kotak teks dan tambahkan catatan pidato ke dalamnya.|Gunakan WordArt untuk menambahkan teks ke salindia.",
+  "correct": [
+   "Tambahkan catatan di bawah setiap salindia secara terpisah."
+  ]
+ },
+ {
+  "lesson": "Keterampilan Penggunaan MS PowerPoint untuk meningkatkan Produktivitas Anda",
+  "options": [
+   "Fitur SmartArt",
+   "Fitur Animasi",
+   "Fitur Master Slide"
+  ],
+  "wrong": [],
+  "at": "2026-12-02T00:30:39.119Z",
+  "qid": "Manakah dari fitur berikut ini yang sebaiknya digunakan Zayn untuk membuat templat desain yang konsisten dan sederhana untuk semua salindia?|Fitur SmartArt|Fitur Animasi",
+  "correct": [
+   "Fitur Master Slide"
+  ]
+ },
+ {
+  "lesson": "Fitur-Fitur MS Powerpoint yang Berguna di Tempat Kerja",
+  "options": [
+   "Warna merek suatu perusahaan ditampilkan.",
+   "Kinerja Triwulan",
+   "Kinerja Triwulan",
+   "Kinerja Triwulan",
+   "Berdasarkan palet warna tersebut, identifikasi salindia yang sesuai dengan palet warna merek tersebut dengan tepat."
+  ],
+  "wrong": [
+   [
+    "Kinerja Triwulan"
+   ]
+  ],
+  "at": "2026-12-02T00:34:18.745Z",
+  "qid": "Warna merek suatu perusahaan ditampilkan.|Kinerja Triwulan|Kinerja Triwulan|Berdasarkan palet warna tersebut, identifikasi salindia yang sesuai dengan palet warna merek tersebut dengan tepat."
+ },
+ {
+  "lesson": "Fitur-Fitur MS Powerpoint yang Berguna di Tempat Kerja",
+  "options": [
+   "Ajay perlu membuat presentasi untuk rapat perusahaan yang akan datang. Dia telah merancang satu salindia dalam tiga format berbeda tetapi tidak yakin mana yang paling cocok.",
+   "Rapat Tahunan",
+   "Rapat Tahunan",
+   "Rapat Tahunan",
+   "Rapat Tahunan",
+   "Bantu Ajay memilih salindia yang paling tepat dari opsi yang diberikan."
+  ],
+  "wrong": [
+   [
+    "Rapat Tahunan"
+   ]
+  ],
+  "at": "2026-12-02T00:35:05.296Z",
+  "qid": "Ajay perlu membuat presentasi untuk rapat perusahaan yang akan datang. Dia telah merancang satu salindia dalam tiga format berbeda tetapi tidak yakin mana yang paling cocok.|Rapat Tahunan|Rapat Tahunan|Bantu Ajay memilih salindia yang paling tepat dari opsi yang diberikan."
+ },
+ {
+  "lesson": "Fitur-Fitur MS Powerpoint yang Berguna di Tempat Kerja",
+  "options": [
+   "Ctrl + N",
+   "Ctrl + M",
+   "Ctrl + Z"
+  ],
+  "wrong": [],
+  "at": "2026-12-02T00:35:44.593Z",
+  "qid": "Silakan klik ikon audio untuk mendengarkan opsi. Pilih opsi yang tepat dan klik Kirim.|Berikut tiga tugas berbeda yang perlu dilakukan di MS PowerPoint. Pilih pintasan yang tepat untuk menjalankan fungsi tersebut.|Ctrl + N",
+  "correct": [
+   "Ctrl + M"
+  ]
+ },
+ {
+  "lesson": "Fitur-Fitur MS Powerpoint yang Berguna di Tempat Kerja",
+  "options": [
+   "Alt + Tombol panah kanan",
+   "Ctrl + Tombol panah kiri",
+   "Ctrl + Shift + Kurung Kiri ([)"
+  ],
+  "wrong": [],
+  "at": "2026-12-02T00:35:50.586Z",
+  "qid": "Alt + Tombol panah kanan|Ctrl + Tombol panah kiri|Ctrl + Shift + Kurung Kiri ([)|Berikut tiga tugas berbeda yang perlu dilakukan di MS PowerPoint. Pilih pintasan yang tepat untuk menjalankan fungsi tersebut.",
+  "correct": [
+   "Alt + Tombol panah kanan"
+  ]
+ },
+ {
+  "lesson": "Fitur-Fitur MS Powerpoint yang Berguna di Tempat Kerja",
+  "options": [
+   "Ctrl + G",
+   "Ctrl + S",
+   "Ctrl + N"
+  ],
+  "wrong": [],
+  "at": "2026-12-02T00:35:58.089Z",
+  "qid": "Silakan klik ikon audio untuk mendengarkan opsi. Pilih opsi yang tepat dan klik Kirim.|Ctrl + G|Ctrl + S|Berikut tiga tugas berbeda yang perlu dilakukan di MS PowerPoint. Pilih pintasan yang tepat untuk menjalankan fungsi tersebut.",
+  "correct": [
+   "Ctrl + G"
+  ]
+ },
+ {
+  "lesson": "Fitur-Fitur MS Powerpoint yang Berguna di Tempat Kerja",
+  "options": [
+   "Proses",
+   "Hierarki",
+   "Daftar"
+  ],
+  "wrong": [],
+  "at": "2026-12-02T00:36:23.466Z",
+  "qid": "Silakan klik ikon audio untuk mendengarkan opsi. Pilih opsi yang tepat dan klik Kirim.|Omar sedang membuat presentasi untuk perusahaannya. Dalam salah satu salindia, dia perlu memperkenalkan timnya dan mengilustrasikan hubungan pelaporan.|Proses",
+  "correct": [
+   "Hierarki"
+  ]
+ },
+ {
+  "lesson": "Fitur-Fitur MS Powerpoint yang Berguna di Tempat Kerja",
+  "options": [
+   "Hubungan",
+   "Siklus",
+   "Proses"
+  ],
+  "wrong": [],
+  "at": "2026-12-02T00:36:29.243Z",
+  "qid": "Silakan klik ikon audio untuk mendengarkan opsi. Pilih opsi yang tepat dan klik Kirim.|Hubungan|Siklus|Monica ditugaskan membuat presentasi PowerPoint untuk menyajikan berbagai tahapan siklus pengembangan produk.",
+  "correct": [
+   "Siklus"
+  ]
+ },
+ {
+  "lesson": "Fitur-Fitur MS Powerpoint yang Berguna di Tempat Kerja",
+  "options": [
+   "Bagan dapat digunakan untuk menyajikan data pada PowerPoint. Jenis bagan yang kamu pilih tidak harus relevan dengan jenis data yang ingin kamu sajikan.",
+   "Bagan menyajikan data dengan cara yang menarik secara visual. Kamu dapat menemukan 2 hingga 3 jenis bagan untuk digunakan di bawah opsi 'Bagan' di MS PowerPoint. Kamu dapat memilih salah satu bagan dan mulai menggunakannya.",
+   "Bagan adalah cara terbaik untuk menyajikan data dengan cara yang menarik secara visual. Gunakan opsi 'Bagan' di bawah tab 'Sisipkan'. Pilih jenis bagan untuk mewakili data yang akan kamu sajikan."
+  ],
+  "wrong": [],
+  "at": "2026-12-02T00:38:28.329Z",
+  "qid": "Bantu Nancy, dalam memandu Farah menggunakan bagan pada PowerPoint.|Pilih opsi yang tepat dan klik Kirim.|Bagan dapat digunakan untuk menyajikan data pada PowerPoint. Jenis bagan yang kamu pilih tidak harus relevan dengan jenis data yang ingin kamu sajikan.|Bagan menyajikan data dengan cara yang menarik secara visual. Kamu dapat menemukan 2 hingga 3 jenis bagan untuk digunakan di bawah opsi 'Bagan' di MS PowerPoint. Kamu dapat memilih salah satu bagan dan mulai menggunakannya.",
+  "correct": [
+   "Bagan adalah cara terbaik untuk menyajikan data dengan cara yang menarik secara visual. Gunakan opsi 'Bagan' di bawah tab 'Sisipkan'. Pilih jenis bagan untuk mewakili data yang akan kamu sajikan."
+  ]
+ },
+ {
+  "lesson": "Fitur-Fitur MS Powerpoint yang Berguna di Tempat Kerja",
+  "options": [
+   "Judul, subjudul, dan isi teks semuanya harus memiliki ukuran fon yang sama. Badan teks dapat disejajarkan dengan cara apa pun. Penyelarasan teks tidak penting.",
+   "Judul harus memiliki ukuran fon yang lebih besar, dan subjudul harus memiliki ukuran fon yang sedikit lebih kecil. Untuk isi teks, ukuran fon harus lebih kecil dari yang lain. Badan teks harus selalu rata kanan. Hal ini memudahkan karyawan untuk membaca dan memahaminya.",
+   "Judul harus memiliki ukuran fon yang lebih besar, dan subjudul harus memiliki ukuran fon yang sedikit lebih kecil. Untuk isi teks, ukuran fon sebaiknya antara 18 hingga 24. Pastikan untuk meratakan semuanya baik rata kiri atau tengah, tergantung pada preferensi Anda."
+  ],
+  "wrong": [],
+  "at": "2026-12-02T00:38:38.346Z",
+  "qid": "Bantu Nancy menunjukkan cara yang benar untuk memformat teks.|Pilih opsi yang tepat dan klik Kirim.|Judul, subjudul, dan isi teks semuanya harus memiliki ukuran fon yang sama. Badan teks dapat disejajarkan dengan cara apa pun. Penyelarasan teks tidak penting.|Judul harus memiliki ukuran fon yang lebih besar, dan subjudul harus memiliki ukuran fon yang sedikit lebih kecil. Untuk isi teks, ukuran fon harus lebih kecil dari yang lain. Badan teks harus selalu rata kanan. Hal ini memudahkan karyawan untuk membaca dan memahaminya.",
+  "correct": [
+   "Judul harus memiliki ukuran fon yang lebih besar, dan subjudul harus memiliki ukuran fon yang sedikit lebih kecil. Untuk isi teks, ukuran fon sebaiknya antara 18 hingga 24. Pastikan untuk meratakan semuanya baik rata kiri atau tengah, tergantung pada preferensi Anda."
+  ]
+ },
+ {
+  "lesson": "Cara Mencari Informasi Daring yang Efektif",
+  "options": [
+   "Tina telah menulis esai yang berisi referensi dari buku penulis lain. Dia menyalin dan menempelkan kalimat dari buku tersebut dan menambahkan tanda kutip di sekelilingnya.",
+   "Ya, itu menunjukkan kalau itu bukan teks aslinya.",
+   "Tidak, itu adalah kutipan yang tidak lengkap."
+  ],
+  "wrong": [],
+  "at": "2026-12-02T00:39:43.738Z",
+  "qid": "Tina telah menulis esai yang berisi referensi dari buku penulis lain. Dia menyalin dan menempelkan kalimat dari buku tersebut dan menambahkan tanda kutip di sekelilingnya.|Ya, itu menunjukkan kalau itu bukan teks aslinya.|Tidak, itu adalah kutipan yang tidak lengkap.",
+  "correct": [
+   "Tidak, itu adalah kutipan yang tidak lengkap."
+  ]
+ },
+ {
+  "lesson": "Cara Mencari Informasi Daring yang Efektif",
+  "options": [
+   "Merokok ​​AND​ “efek kesehatan”",
+   "“Kesehatan merokok”",
+   "Informasi ​​AND​ merokok",
+   "Merokok ​​OR​ tembakau ​​OR​ kesehatan"
+  ],
+  "wrong": [],
+  "at": "2026-12-02T00:39:55.146Z",
+  "qid": "Dev harus bersiap menghadapi debat kelas tentang dampak merokok bagi kesehatan.|Merokok ​​AND​ “efek kesehatan”|“Kesehatan merokok”|Bisakah Anda membantunya memilih kumpulan kata kunci yang paling tepat untuk menemukan informasi yang relevan?",
+  "correct": [
+   "Merokok ​​AND​ “efek kesehatan”"
+  ]
+ },
+ {
+  "lesson": "Cara Mencari Informasi Daring yang Efektif",
+  "options": [
+   "Dinosaurus/Kepunahan",
+   "Dinosaurus/Punah/Mengapa",
+   "Dinosaurus/Punah/Penyebab",
+   "​​​​​Dinosaurus/Punah"
+  ],
+  "wrong": [],
+  "at": "2026-12-02T00:40:32.922Z",
+  "qid": "Ali adalah seorang guru sains yang harus mengajari murid-muridnya tentang sejarah dan kepunahan dinosaurus. Jadi dia melakukan riset secara daring untuk mendapatkan semua informasi yang relevan. Bisakah Anda membantunya memilih kumpulan kata kunci terbaik untuk menemukan jawaban atas pertanyaan:|Dinosaurus/Kepunahan|Dinosaurus/Punah/Mengapa",
+  "correct": [
+   "Dinosaurus/Punah/Penyebab"
+  ]
+ },
+ {
+  "lesson": "Membentuk Pola Pikir yang Berfokus pada Pelanggan",
+  "options": [
+   "Membangun hubungan yang kuat dengan pelanggan",
+   "Memecahkan masalah pelanggan lebih cepat",
+   "Tempatkan diri Anda pada posisi pelanggan",
+   "Menunjukkan empati kepada pelanggan",
+   "Menunjukkan layanan pelanggan yang sangat baik"
+  ],
+  "wrong": [
+   [
+    "Menunjukkan empati kepada pelanggan"
+   ]
+  ],
+  "at": "2026-12-02T00:43:44.622Z",
+  "qid": "Berikut adalah beberapa skenario kantor yang mengikuti pola pikir yang berfokus pada pelanggan. Bacalah skenario ini dan identifikasi langkah tepat yang digunakan dalam skenario tersebut untuk membentuk pola pikir yang berorientasi pada pelanggan sebagai individu.|Membangun hubungan yang kuat dengan pelanggan|Memecahkan masalah pelanggan lebih cepat|Skenario 1 Pelanggan: Saya memerlukan reservasi dadakan untuk malam ini di restoran Anda, namun saya melihat di situs Anda, bahwa Anda sudah penuh terpesan. Karyawan: Saya memahami urgensi Anda. Izinkan saya memeriksa apakah ada pembatalan atau apakah kami dapat membuat pengaturan khusus. Mohon tunggu sebentar."
+ },
+ {
+  "lesson": "Pengantar Perangkat Komunikasi Daring",
+  "options": [
+   "Sia harus membuat laman Facebook dan mengundang kontak-kontaknya untuk mengunjungi lamannya",
+   "Sia bisa mengirim detil produk kepada semua grup WhatsApp yang ada di akunnya",
+   "Sia bisa mengirim surel kepada seluruh kontaknya dan mengirim detil produk setiap stok barang tiba"
+  ],
+  "wrong": [],
+  "at": "2026-12-02T03:46:59.623Z",
+  "qid": "Sia sudah memulai bisnis kecilnya di bidang produk bayi. Dia ingin mengiklankan usaha barunya pada teman-teman dan keluarganya. Dia bahkan ingin membagikan gambar dan detil harga produknya.|Sia harus membuat laman Facebook dan mengundang kontak-kontaknya untuk mengunjungi lamannya|Sia bisa mengirim detil produk kepada semua grup WhatsApp yang ada di akunnya|Sia bisa mengirim surel kepada seluruh kontaknya dan mengirim detil produk setiap stok barang tiba",
+  "correct": [
+   "Sia harus membuat laman Facebook dan mengundang kontak-kontaknya untuk mengunjungi lamannya"
+  ]
+ },
+ {
+  "lesson": "Pengantar Perangkat Komunikasi Daring",
+  "options": [
+   "WhatsApp",
+   "Slack",
+   "Zoom"
+  ],
+  "wrong": [
+   [
+    "Slack"
+   ]
+  ],
+  "at": "2026-12-02T03:47:35.209Z",
+  "qid": "Klik ikon audio untuk mendengarkan opsi. Pilih jawaban yang tepat dan klik ‘Kirim’.|Pilih jawaban yang tepat dan klik ‘Kirim’.|Klik ikon audio untuk mendengarkan opsi.|Perangkat apa yang seharusnya dia pilih untuk mengatasi tantangan ini?",
+  "correct": [
+   "Zoom"
+  ]
+ },
+ {
+  "lesson": "Pengantar Perangkat Komunikasi Daring",
+  "options": [
+   "Mengevaluasi perangkat komunikasi daring yang ada",
+   "Memilih perangkat yang sesuai",
+   "Mengidentifikasi tujuan komunikasi"
+  ],
+  "wrong": [],
+  "at": "2026-12-02T03:47:42.036Z",
+  "qid": "Klik ikon audio untuk mendengarkan opsi. Pilih jawaban yang tepat dan klik ‘Kirim’.|Mengevaluasi perangkat komunikasi daring yang ada|Memilih perangkat yang sesuai|Manakah dari pilihan berikut ini yang merupakan langkah awal dalam mengembangkan strategi komunikasi yang efektif?",
+  "correct": [
+   "Mengidentifikasi tujuan komunikasi"
+  ]
+ },
+ {
+  "lesson": "Pengantar Perangkat Komunikasi Daring",
+  "options": [
+   "Rita harus menelepon Ajay dan mendapatkan informasi detail darinya.",
+   "Rita harus melakukan panggilan video dengan Ajay menggunakan Google Hangouts.",
+   "Rita harus menjadwalkan rapat Zoom dengan Ajay."
+  ],
+  "wrong": [
+   [
+    "Rita harus menelepon Ajay dan mendapatkan informasi detail darinya."
+   ]
+  ],
+  "at": "2026-12-02T03:48:59.362Z",
+  "qid": "Pilih opsi yang tepat dan klik Kirim.|Klik ikon audio untuk mendengarkan opsi.|Rita bersemangat karena mendapatkan tanggung jawab untuk aktivitas penting. Bersemangat untuk melakukan pekerjaannya dengan baik, dia mencari cara terbaik untuk menghubungi dan mendapat nasihat dari Ajay.|Rita harus menelepon Ajay dan mendapatkan informasi detail darinya."
+ },
+ {
+  "lesson": "Pengantar Perangkat Komunikasi Daring",
+  "options": [
+   "Rita harus mengirim berkas lewat perangkat berbagi gratis – ShareIt.",
+   "Rita harus mengunggah berkas pada server kantor dan membagikan tautannya dengan Ajay.",
+   "Rita harus mengirim berkas melalui surel dari alamat resmi kantornya."
+  ],
+  "wrong": [],
+  "at": "2026-12-02T03:49:43.714Z",
+  "qid": "ply intro|Rita ingin membagikan berkas dengan Ajay, tapi ukuran berkasnya cukup besar.|Rita harus mengirim berkas lewat perangkat berbagi gratis – ShareIt.|Rita harus mengunggah berkas pada server kantor dan membagikan tautannya dengan Ajay.",
+  "correct": [
+   "Rita harus mengunggah berkas pada server kantor dan membagikan tautannya dengan Ajay."
+  ]
+ },
+ {
+  "lesson": "Pengantar Perangkat Komunikasi Daring",
+  "options": [
+   "Rita harus mengirim surel kepada temannya dan menanyakan detail waktu makan siang.",
+   "Rita harus menghubungi temannya lewat forum obrolan perusahaan.",
+   "Rita harus menghubungi temannya lewat laman Facebook perusahaan dan Facebook Messenger."
+  ],
+  "wrong": [],
+  "at": "2026-12-02T03:51:14.653Z",
+  "qid": "Cara apa yang terbaik bagi Rita untuk menghubungi temannya?|Rita harus mengirim surel kepada temannya dan menanyakan detail waktu makan siang.|Rita harus menghubungi temannya lewat forum obrolan perusahaan.|Rita harus menghubungi temannya lewat laman Facebook perusahaan dan Facebook Messenger.",
+  "correct": [
+   "Rita harus menghubungi temannya lewat forum obrolan perusahaan."
+  ]
+ },
+ {
+  "lesson": "Pengantar Perangkat Komunikasi Daring",
+  "options": [
+   "Menelepon manajernya dan memberi tahu tentang izin cutinya.",
+   "Mengirim surel formal yang berisi permintaan izin cuti kepada manajernya dari akun surel resminya.",
+   "Mengirim pesan WhatsApp kepada manajernya untuk mengajukan izin cuti."
+  ],
+  "wrong": [],
+  "at": "2026-12-02T03:51:47.795Z",
+  "qid": "Menelepon manajernya dan memberi tahu tentang izin cutinya.|Mengirim surel formal yang berisi permintaan izin cuti kepada manajernya dari akun surel resminya.|Mengirim pesan WhatsApp kepada manajernya untuk mengajukan izin cuti.|Bagaimana seharusnya Rita menyampaikan permintaannya kepada manajer?",
+  "correct": [
+   "Mengirim surel formal yang berisi permintaan izin cuti kepada manajernya dari akun surel resminya."
+  ]
+ }
+]
