@@ -4,9 +4,36 @@ Alat bantu lokal untuk mengoperasikan Wadhwani Skilling melalui browser. Panel *
 
 > **Sebelum menjalankan:** bot dapat memilih dan **mengirim jawaban atas nama akun yang sedang login**, termasuk pada kuis dengan percobaan terbatas. Untuk mencoba alurnya tanpa menggunakan akun atau percobaan kuis, jalankan `npm test` setelah instalasi.
 
-## Instalasi pertama (Windows)
+## Instalasi otomatis (Windows, disarankan)
 
-Siapkan Node.js 22 LTS atau lebih baru, npm, dan layanan 9Router yang sudah berjalan. Buka PowerShell di folder proyek, lalu jalankan:
+1. Pastikan koneksi internet tersedia. Jika Node.js 22+ belum ada, installer akan memasang Node.js LTS melalui WinGet atau mengunduh MSI resmi Node.js (Windows mungkin meminta izin administrator).
+2. Klik dua kali **`Pasang Bot Windows.bat`**. Installer akan memasang dependensi proyek (`npm ci`), Chromium untuk Playwright, dan paket 9Router (`npm install --global 9router`) jika perintah `9router` belum tersedia. Installer juga membuat `.env` dari `.env.example` dan meminta `AI_BASE_URL`, `AI_API_KEY`, dan `AI_MODEL` (tekan Enter untuk memakai nilai lama).
+3. Jika baru memasang 9Router, jalankan `9router` untuk membuka dashboard, hubungkan penyedia/model di sana, lalu isi `.env` dengan API key dan nama model yang tersedia. Paket 9Router bisa dipasang otomatis, tetapi akun/kredensial penyedia model tidak dapat dibuat oleh installer.
+4. Alternatif lewat PowerShell tanpa pertanyaan:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\install-windows.ps1 -NonInteractive `
+  -AiBaseUrl "http://localhost:20128/v1" -AiApiKey "KUNCI_KAMU" -AiModel "NAMA-MODEL"
+```
+
+Opsi lain: `-SkipTests` (lewati tes regresi), `-SkipBrowser` (lewati unduh Chromium), `-AiVisionModel` (model pembaca gambar). Installer aman dijalankan ulang: langkah yang sudah selesai dilewati. Proses instalasi memerlukan internet untuk mengunduh komponen yang belum ada.
+
+**Verifikasi instalasi:** biarkan installer sampai tahap 6/6 — ia menjalankan `npm run typecheck` dan `npm test` (halaman simulasi lokal, tidak menyentuh akun kursus) dan mencetak `Instalasi selesai`. Untuk memeriksa ulang kapan saja jalankan `npm run typecheck` dan `npm test`, lalu klik dua kali `Mulai Bot.bat` dan pastikan panel terbuka di `http://127.0.0.1:4317`.
+
+## Pengaturan AI dari panel
+
+Saat Chromium dan panel mengambang terbuka, klik **Pengaturan AI** untuk membuka jendela konfigurasi terpisah. Isi endpoint, model utama, model pembaca gambar (opsional), dan API key. Pengaturan disimpan lokal di `.env`; key yang sudah ada tidak ditampilkan kembali, dan membiarkan kolom key kosong akan mempertahankan key tersebut. Perubahan berlaku saat sesi bot berikutnya dimulai.
+
+## Instalasi Manual (Windows)
+
+Siapkan Node.js 22 LTS atau lebih baru dan npm. Jika 9Router belum ada, pasang paket resminya dan jalankan dashboard:
+
+```powershell
+npm install --global 9router
+9router
+```
+
+Setelah menghubungkan penyedia/model di dashboard 9Router, buka PowerShell di folder proyek dan jalankan:
 
 ```powershell
 npm ci

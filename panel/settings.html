@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pengaturan AI | Wadhwani Autopilot</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f5f5f2; --surface: #fff; --ink: #1d1f1e; --muted: #626864; --line: #d9ddd9;
+    --accent: #1f6f5c; --accent-ink: #fff; --success-bg: #e5f3ee; --success: #155d4b;
+    --error-bg: #fdecea; --error: #9c2822;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161817; --surface: #1f2221; --ink: #e9ebe9; --muted: #a4aaa6; --line: #393e3b;
+      --accent: #62c2a5; --accent-ink: #10231d; --success-bg: #1a2e28; --success: #8bd8bd;
+      --error-bg: #3a1f1d; --error: #ffaaa3;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.5 "Segoe UI", system-ui, sans-serif; }
+  main { width: min(100%, 520px); margin: 0 auto; padding: 22px 20px 28px; }
+  header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 20px; }
+  h1 { font-size: 22px; line-height: 1.2; margin: 0 0 5px; letter-spacing: -.025em; }
+  header p { color: var(--muted); margin: 0; }
+  .surface { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+  .fields { display: grid; gap: 16px; }
+  .field { display: grid; gap: 5px; }
+  label { font-weight: 650; }
+  input {
+    width: 100%; min-height: 40px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 7px;
+    background: var(--bg); color: var(--ink); font: inherit;
+  }
+  input:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  input::placeholder { color: var(--muted); opacity: 1; }
+  .hint { margin: 0; color: var(--muted); font-size: 12px; }
+  .key-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+  button {
+    min-height: 38px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 7px;
+    background: var(--surface); color: var(--ink); font: inherit; font-weight: 650; cursor: pointer;
+  }
+  button:active { transform: translateY(1px); }
+  button.primary { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
+  button:disabled { opacity: .58; cursor: wait; }
+  .checkbox { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; font-weight: 500; }
+  .checkbox input { width: 16px; min-height: 16px; margin: 2px 0 0; accent-color: var(--accent); }
+  .status { min-height: 22px; margin: 14px 0 0; font-size: 13px; }
+  .status.success { padding: 8px 10px; border-radius: 7px; background: var(--success-bg); color: var(--success); }
+  .status.error { padding: 8px 10px; border-radius: 7px; background: var(--error-bg); color: var(--error); }
+  .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+  [hidden] { display: none !important; }
+  @media (max-width: 380px) {
+    main { padding: 16px 12px 20px; }
+    .surface { padding: 14px; }
+    h1 { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Pengaturan AI</h1>
+      <p>Pengaturan disimpan lokal di file .env proyek.</p>
+    </div>
+  </header>
+
+  <form class="surface" id="settingsForm" autocomplete="off">
+    <div class="fields">
+      <div class="field">
+        <label for="baseUrl">Endpoint API</label>
+        <input id="baseUrl" name="baseUrl" type="url" required spellcheck="false" placeholder="http://localhost:20128/v1">
+        <p class="hint">Alamat API yang kompatibel dengan OpenAI, misalnya endpoint lokal 9Router.</p>
+      </div>
+
+      <div class="field">
+        <label for="model">Model utama</label>
+        <input id="model" name="model" type="text" required maxlength="200" spellcheck="false" placeholder="Nama model dari dashboard router">
+      </div>
+
+      <div class="field">
+        <label for="visionModel">Model untuk membaca gambar <span class="hint">(opsional)</span></label>
+        <input id="visionModel" name="visionModel" type="text" maxlength="200" spellcheck="false" placeholder="Kosongkan untuk memakai model utama">
+      </div>
+
+      <div class="field">
+        <label for="apiKey">API key</label>
+        <div class="key-row">
+          <input id="apiKey" name="apiKey" type="password" maxlength="4096" autocomplete="new-password" spellcheck="false" placeholder="Tempel key baru, atau kosongkan untuk mempertahankan key tersimpan">
+          <button id="toggleKey" type="button" aria-label="Tampilkan API key" aria-pressed="false">Tampilkan</button>
+        </div>
+        <p class="hint" id="keyState">Memeriksa status API key…</p>
+        <label class="checkbox"><input id="clearApiKey" type="checkbox"> Hapus API key yang tersimpan</label>
+      </div>
+    </div>
+
+    <p class="hint">Key tidak ditampilkan kembali di panel. Perubahan berlaku saat sesi bot berikutnya dimulai.</p>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <div class="actions">
+      <button id="close" type="button">Tutup</button>
+      <button id="save" class="primary" type="submit">Simpan pengaturan</button>
+    </div>
+  </form>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const form = $("settingsForm");
+const status = $("status");
+
+function showStatus(message, kind) {
+  status.textContent = message;
+  status.className = "status" + (kind ? " " + kind : "");
+}
+
+function updateKeyState(config) {
+  $("keyState").textContent = config.hasApiKey
+    ? "API key sudah tersimpan. Isi hanya jika ingin menggantinya."
+    : "Belum ada API key. Hubungkan penyedia di 9Router lalu tempel key di sini.";
+}
+
+async function loadConfig() {
+  try {
+    const response = await fetch("/api/config", { cache: "no-store" });
+    if (!response.ok) throw new Error("Pengaturan tidak bisa dibaca.");
+    const config = await response.json();
+    $("baseUrl").value = config.baseUrl;
+    $("model").value = config.model;
+    $("visionModel").value = config.visionModel;
+    updateKeyState(config);
+  } catch (error) {
+    showStatus(error.message || "Panel tidak bisa membaca pengaturan.", "error");
+  }
+}
+
+$("toggleKey").onclick = () => {
+  const reveal = $("apiKey").type === "password";
+  $("apiKey").type = reveal ? "text" : "password";
+  $("toggleKey").textContent = reveal ? "Sembunyikan" : "Tampilkan";
+  $("toggleKey").setAttribute("aria-label", reveal ? "Sembunyikan API key" : "Tampilkan API key");
+  $("toggleKey").setAttribute("aria-pressed", String(reveal));
+};
+$("apiKey").addEventListener("input", () => {
+  if ($("apiKey").value) $("clearApiKey").checked = false;
+});
+$("close").onclick = () => window.close();
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (!form.reportValidity()) return;
+
+  const save = $("save");
+  save.disabled = true;
+  showStatus("Menyimpan pengaturan…", "");
+  try {
+    const response = await fetch("/api/config", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-Panel": "1" },
+      body: JSON.stringify({
+        baseUrl: $("baseUrl").value,
+        model: $("model").value,
+        visionModel: $("visionModel").value,
+        apiKey: $("apiKey").value,
+        clearApiKey: $("clearApiKey").checked,
+      }),
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || "Pengaturan gagal disimpan.");
+
+    $("apiKey").value = "";
+    $("clearApiKey").checked = false;
+    updateKeyState(result.config);
+    showStatus("Pengaturan tersimpan. Berlaku untuk sesi bot berikutnya.", "success");
+    if (window.opener && !window.opener.closed) {
+      window.opener.postMessage({ type: "wadhwani-ai-config-saved" }, location.origin);
+    }
+  } catch (error) {
+    showStatus(error.message || "Pengaturan gagal disimpan.", "error");
+  } finally {
+    save.disabled = false;
+  }
+});
+
+loadConfig();
+</script>
+</body>
+</html>
