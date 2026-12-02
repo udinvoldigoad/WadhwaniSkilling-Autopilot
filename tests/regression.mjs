@@ -13,6 +13,7 @@ import * as panelSum from '../src/panel-summary.ts';
 import { runCollaboration } from '../src/collaboration.ts';
 import { refreshAndOpenPost } from '../src/post.ts';
 import { nextModule } from '../src/modules.ts';
+import { lessonURL } from '../src/session.ts';
 import { getAiConfig, PanelConfigError, saveAiConfig } from '../src/panel-config.ts';
 
 let browser;
@@ -337,4 +338,11 @@ test('hasil teramati per soal: skenario beda dgn opsi sama nggak saling pakai; y
   assert.equal(keyAnswer(O, [['Pelanggan Potensial']], key, L, seenList, 'salon'), null); // barusan salah
   // entri lama tanpa qid nggak dipakai kalau soal sekarang punya qid
   assert.equal(keyAnswer(O, [], key, L, [{ ...seenList[0], qid: undefined }], 'kris'), null);
+});
+
+test('alamat pelajaran versi UI Inggris (/en/) tetap dikenali', () => {
+  const u = l => `https://skilling.wadhwanifoundation.org/${l}/courses/abc/course-lesson/53/174032`;
+  assert.equal(lessonURL(u('id')), u('id'));
+  assert.equal(lessonURL(u('en')), u('en'));
+  assert.equal(lessonURL('https://contoh.com/en/courses/abc/course-lesson/53/174032'), undefined);
 });

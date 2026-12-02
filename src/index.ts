@@ -192,7 +192,7 @@ async function runLesson(manual: Set<string>): Promise<{ opened: number; auto: n
 
 /** Klik tombol "Pelajaran Selanjutnya" (button.arrow-btns, terverifikasi). Return false kalau gagal. */
 async function goNextLesson(): Promise<boolean> {
-  const btn = page.locator("button.arrow-btns", { hasText: "Pelajaran Selanjutnya" });
+  const btn = page.locator("button.arrow-btns", { hasText: /Pelajaran Selanjutnya|Next Lesson/i });
   const missing = async () => !(await btn.count()) || (await btn.first().isDisabled().catch(() => true));
   // Perangkat baru (02-12 11.5x): langsung menyerah di detik yang sama setelah kuis/umpan balik → tunggu tombol dulu
   for (let t = 0; t < 10 && (await missing()); t++) await sleep(1000);

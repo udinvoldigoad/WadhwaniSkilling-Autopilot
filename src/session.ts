@@ -6,7 +6,7 @@ const path = 'logs/checkpoint.json';
 export function lessonURL(raw: string) {
   try {
     const u = new URL(raw);
-    if (u.origin === 'https://skilling.wadhwanifoundation.org' && /^\/id\/courses\/[\w-]+\/course-lesson\/\d+\/\d+\/?$/.test(u.pathname)) return u.origin + u.pathname;
+    if (u.origin === 'https://skilling.wadhwanifoundation.org' && /^\/[a-z]{2}\/courses\/[\w-]+\/course-lesson\/\d+\/\d+\/?$/.test(u.pathname)) return u.origin + u.pathname;
   } catch {}
 }
 export function resumeURL() {

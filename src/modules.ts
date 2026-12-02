@@ -13,7 +13,8 @@ export async function nextModule(page: Page): Promise<boolean> {
     await catalog.goto(course);
     const modules = catalog.locator('button.accordion-trigger:visible');
     await modules.first().waitFor({timeout: 8000});
-    const progress = /(\d+)\s*\/\s*(\d+)\s*Pelajaran\s+(?:yang\s+)?Telah Diselesaikan/i;
+    // Teks Inggris = perkiraan (belum di-recon); nggak cocok → alasan + teks aslinya tercatat di log
+    const progress = /(\d+)\s*\/\s*(\d+)\s*(?:Pelajaran\s+(?:yang\s+)?Telah Diselesaikan|Lessons?\s+(?:Have Been\s+)?Completed)/i;
     const titles = await modules.allInnerTexts();
     let current = -1;
     for (const [i, text] of titles.entries()) {
